@@ -1,0 +1,9 @@
+<resources>
+    <style name="Theme.Trip" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/washi</item>
+        <item name="android:statusBarColor">@color/washi</item>
+        <item name="android:navigationBarColor">@color/paper</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar">true</item>
+    </style>
+</resources>

@@ -1,0 +1,30 @@
+# ---- Your trips are private. Only the fake sample is committed. ----
+trips/*
+!trips/sample-trip.json
+!trips/sample-trip.packed.json
+*.trip.json
+*.packed.json
+!trips/sample-trip.packed.json
+private/
+# private single-file builds made with --embed
+*_Trip.html
+*-private.html
+
+# ---- signing keys and secrets ----
+*.jks
+*.keystore
+*.p12
+keystore.properties
+local.properties
+.env
+
+# ---- build output ----
+android/.gradle/
+android/build/
+android/app/build/
+android/.idea/
+android/.kotlin/
+*.apk
+*.aab
+__pycache__/
+.DS_Store

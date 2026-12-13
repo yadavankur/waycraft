@@ -1,0 +1,4 @@
+#!/bin/sh
+# Blocks a commit if any personal value from your private trip files shows up in it.
+python3 "$(git rev-parse --show-toplevel)/tools/privacy_check.py" || {
+  echo "Commit blocked. Remove the personal data above (or move it into your private trip JSON)."; exit 1; }

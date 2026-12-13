@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name">Waycraft</string>
+    <string name="channel_name">Trip reminders</string>
+    <string name="channel_desc">Leave times, wake-up times and timed slots from your trip</string>
+</resources>
