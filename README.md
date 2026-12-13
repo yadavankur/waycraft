@@ -2,7 +2,7 @@
 
 A phone-first, offline trip companion. **The app is generic; every trip is a JSON file that stays on your own devices and never goes into this repo.** One app, any destination.
 
-The repo ships one made-up example, a three-day London trip (`trips/sample-trip.json`), so you can see every feature without any real data.
+The repo ships one made-up example, so you can see every feature without any real data: Don Quixote and Sancho Panza spend three days in modern Barcelona (`trips/sample-trip.json`).
 
 ```
 web/       the app (one HTML page); build_web.py → web/dist/ (safe to publish)
@@ -30,7 +30,7 @@ trips/     your trips live here locally (git-ignored); only the sample is commit
 
 ## What the Android shell adds
 - 🔔 **Reminders**: "leave in 10 min" for each travel leg, wake-up alerts, and 15 min before booked time slots. They follow the day choices and skipped stops, use the right time zone per day or stop, and survive restarts.
-- ⏰ **Phone alarm**: "Set a phone alarm for 7:30" under tonight's bar puts it in the Clock app.
+- ⏰ **Phone alarm**: "Set a phone alarm for 7:45" under tonight's bar puts it in the Clock app.
 - 🔆 **Show cards stay bright**: full brightness and no screen lock while a card or SOS is open.
 - 🔊 **Read aloud**: place names and phrases in the local language, using the phone's own voices.
 - 📂 Opens trip files from other apps; the back button closes cards.
