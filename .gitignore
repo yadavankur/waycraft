@@ -28,3 +28,6 @@ android/.kotlin/
 *.aab
 __pycache__/
 .DS_Store
+
+# shared dev signing key (public on purpose)
+!android/app/dev.keystore

@@ -3,7 +3,9 @@ plugins {
     id("org.jetbrains.kotlin.android")
 }
 
-// Release signing comes from environment variables (GitHub secrets in CI). The keystore never goes in git.
+// Release signing comes from environment variables (GitHub secrets in CI) when set.
+// Otherwise builds use the shared dev key in this folder, so each build installs over the last.
+// The dev key is public: fine for personal sideloading, not for publishing.
 val ksFile = System.getenv("KEYSTORE_FILE")
 
 android {
@@ -19,6 +21,12 @@ android {
     }
 
     signingConfigs {
+        create("dev") {
+            storeFile = file("dev.keystore")
+            storePassword = "waycraft-dev"
+            keyAlias = "dev"
+            keyPassword = "waycraft-dev"
+        }
         if (ksFile != null && file(ksFile).exists()) {
             create("release") {
                 storeFile = file(ksFile)
@@ -32,7 +40,7 @@ android {
     buildTypes {
         release {
             isMinifyEnabled = false
-            signingConfig = signingConfigs.findByName("release") ?: signingConfigs.getByName("debug")
+            signingConfig = signingConfigs.findByName("release") ?: signingConfigs.getByName("dev")
         }
     }
     compileOptions {
