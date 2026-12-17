@@ -156,7 +156,7 @@ class TripWidget : AppWidgetProvider() {
             if (next.day == 0 && items.firstOrNull() === next && now.isBefore(nextDayStart)) {
                 val n = ChronoUnit.DAYS.between(now.withZoneSameInstant(d.zone).toLocalDate(), nextDayStart.toLocalDate())
                 val big = if (n <= 1) "Tomorrow: ${d.title}" else "$n days to go"
-                show(v, "Waycraft · ${trip.optJSONObject("trip")?.optString("title") ?: ""}".trimEnd(' ', '·'), big,
+                show(v, "Waycraft · ${trip.optJSONObject("trip")?.optString("name") ?: ""}".trimEnd(' ', '·'), big,
                     d.wake?.let { "⏰ Get up at ${fmt(it)}" } ?: "${next.emoji} First: ${next.title} · ${fmt(next.arrive)}",
                     LocalDate.parse(next.date).format(dayFmt))
                 return nextDayStart.toInstant().toEpochMilli()
