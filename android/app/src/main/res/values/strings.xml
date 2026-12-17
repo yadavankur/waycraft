@@ -2,4 +2,5 @@
     <string name="app_name">Waycraft</string>
     <string name="channel_name">Trip reminders</string>
     <string name="channel_desc">Leave times, wake-up times and timed slots from your trip</string>
+    <string name="widget_desc">What's next, when to leave, and tomorrow's wake-up</string>
 </resources>

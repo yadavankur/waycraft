@@ -118,7 +118,7 @@ object Reminders {
         val am = ctx.getSystemService(AlarmManager::class.java)
         val before = TripStore.lastScheduled(ctx)
         for (i in 0 until before) am.cancel(pending(ctx, i, null))
-        val trip = TripStore.tripJson(ctx) ?: run { TripStore.setLastScheduled(ctx, 0); return 0 }
+        val trip = TripStore.tripJson(ctx) ?: run { TripStore.setLastScheduled(ctx, 0); TripWidget.refresh(ctx); return 0 }
         val now = System.currentTimeMillis()
         val list = events(trip, TripStore.state(ctx)).filter { it.atMillis > now }.take(MAX)
         val exact = Build.VERSION.SDK_INT < Build.VERSION_CODES.S || am.canScheduleExactAlarms()
@@ -128,6 +128,7 @@ object Reminders {
             else am.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, e.atMillis, pi)
         }
         TripStore.setLastScheduled(ctx, list.size)
+        TripWidget.refresh(ctx)
         return list.size
     }
 
