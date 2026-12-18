@@ -331,6 +331,11 @@ html.hc .pill.timed { background: #fff; color: #000; border: 2px solid #000; }
 .xchip.on { background: var(--ink); color: #fff; border-color: var(--ink); }
 .xbtns { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .xbtns .bigbtn { margin: 0; text-decoration: none; display: flex; align-items: center; justify-content: center; }
+.xlist { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.xlist li { display: flex; gap: 12px; align-items: flex-start; background: var(--washi); border-radius: 14px; padding: 12px 14px; }
+.xlist .e { font-size: 22px; line-height: 1.2; }
+.xlist b { display: block; font-size: 17px; }
+.xlist small { display: block; color: var(--muted); font-size: 15px; font-weight: 700; }
 .xerr { margin: 0; padding-left: 20px; font: 14px/1.45 ui-monospace, Menlo, monospace; color: #8a1c14; word-break: break-word; }
 .linkbtn { display: block; margin: 10px auto 0; background: none; border: 0; color: var(--muted); text-decoration: underline; font: inherit; font-size: 15px; cursor: pointer; }
 .exp textarea { width: 100%; min-height: 50vh; font: 13px/1.4 ui-monospace, Menlo, monospace; border: 2px solid var(--line); border-radius: 12px; padding: 10px; background: #fff; color: var(--ink); }
@@ -951,7 +956,7 @@ function showHtml() {
 let awake = false;
 function renderLayer() {
   const wantAwake = !!(S.show || S.sos); if (wantAwake !== awake) { awake = wantAwake; nat('keepAwake', awake); }
-  document.getElementById('layer').innerHTML = storyHtml() + sheetHtml() + sosHtml() + showHtml() + exportHtml() + impErrHtml() + (S.toast ? '<div class="toast" role="status">' + esc(S.toast) + '</div>' : '');
+  document.getElementById('layer').innerHTML = storyHtml() + sheetHtml() + sosHtml() + showHtml() + exportHtml() + impErrHtml() + confirmHtml() + (S.toast ? '<div class="toast" role="status">' + esc(S.toast) + '</div>' : '');
 }
 const TABS = [['day', 'Day', 'CalendarDays'], ['bookings', 'Bookings', 'Ticket'], ['flights', 'Flights', 'Plane'], ['food', 'Food', 'UtensilsCrossed'], ['packing', 'Packing', 'Luggage']]
   .filter(t => (t[0] !== 'food' || Object.keys(FOOD).length) && (t[0] !== 'flights' || (TRIP.flights || []).length) && (t[0] !== 'packing' || (TRIP.packing || []).length));
@@ -998,7 +1003,7 @@ function openTripFile(text) {
   if (WC.isPatch(p.o)) {
     const r = WC.applyPatch(TRIP, p.o);
     if (r.errs) return set({ impErrs: ['The update was not applied:'].concat(r.errs) });
-    next = r.trip; msg = 'Updated: ' + r.changes.join(', ');
+    return set({ confirm: { trip: r.trip, title: p.o.title || '', lines: WC.describePatch(TRIP, p.o), msg: 'Updated: ' + r.changes.join(', ') } });
   } else {
     const errs = WC.checkTrip(p.o);
     if (errs.length) return set({ impErrs: errs });
@@ -1012,6 +1017,21 @@ function pickFile() {
   const i = document.createElement('input'); i.type = 'file'; i.accept = '.json,application/json';
   i.onchange = () => { const f = i.files[0]; if (!f) return; const r = new FileReader(); r.onload = () => openTripFile(r.result); r.readAsText(f); };
   i.click();
+}
+function applyConfirmed() {
+  const c = S.confirm; if (!c) return;
+  if (NATIVE && NATIVE.applyUpdate) { nat('applyUpdate', JSON.stringify(c.trip), c.msg); return; }
+  try { localStorage.setItem('trip-data', JSON.stringify(c.trip)); sessionStorage.setItem('wc-msg', c.msg); } catch (e) {}
+  location.reload();
+}
+function confirmHtml() {
+  const c = S.confirm; if (!c) return '';
+  return '<div class="show exp" role="dialog" aria-modal="true" aria-label="Update"><div class="bar"><button ' + act(() => set({ confirm: null })) + '>Cancel</button></div>'
+    + '<div class="body"><p class="kicker" style="margin:0">Update for ' + esc(D.trip.name) + '</p>'
+    + '<h2 class="mincho" style="margin:0;font-size:28px">' + esc(c.title || 'Apply this update?') + '</h2>'
+    + '<ul class="xlist">' + c.lines.map(l => '<li><span class="e">' + l[0] + '</span><span><b>' + esc(l[1]) + '</b><small>' + esc(l[2]) + '</small></span></li>').join('') + '</ul>'
+    + '<p style="margin:0;color:var(--muted)">Everything else stays the same. Your ticks, choices and skipped stops are kept.</p>'
+    + '<div class="xbtns"><button class="bigbtn sec" ' + act(() => set({ confirm: null })) + '>Cancel</button><button class="bigbtn" ' + act(applyConfirmed) + '>Apply update</button></div></div></div>';
 }
 function impErrHtml() {
   if (!S.impErrs) return '';
@@ -1160,12 +1180,13 @@ document.addEventListener('keydown', e => {
   const C = clock(), cur = S.dayIdx != null ? S.dayIdx : Math.max(0, C.todayIdx);
   if (e.key === 'ArrowRight') goDay(cur + 1, 'l'); else if (e.key === 'ArrowLeft') goDay(cur - 1, 'r');
 });
-window.__back = () => { if (S.impErrs) { set({ impErrs: null }); return true; } if (S.show) { set({ show: null }); return true; } if (S.sheet) { set({ sheet: null }); return true; } if (S.sos) { set({ sos: null }); return true; } if (S.story) { set({ story: null }); return true; } if (S.exp) { set({ exp: null }); return true; } if (S.tab !== 'day') { set({ tab: 'day' }); return true; } return false; };
+window.__back = () => { if (S.confirm) { set({ confirm: null }); return true; } if (S.impErrs) { set({ impErrs: null }); return true; } if (S.show) { set({ show: null }); return true; } if (S.sheet) { set({ sheet: null }); return true; } if (S.sos) { set({ sos: null }); return true; } if (S.story) { set({ story: null }); return true; } if (S.exp) { set({ exp: null }); return true; } if (S.tab !== 'day') { set({ tab: 'day' }); return true; } return false; };
 setInterval(() => { if (S.tab === 'day' && !S.sheet && !S.show && !S.story && !S.exp) render(); }, 60000);
 render();
 checkHash();
 syncNative();
 if (window.__WC_ERRS) set({ impErrs: window.__WC_ERRS });
+if (window.__WC_PENDING) set({ confirm: window.__WC_PENDING });
 try { const m = sessionStorage.getItem('wc-msg'); if (m) { sessionStorage.removeItem('wc-msg'); setTimeout(() => flash(m), 400); } } catch (e) {}
 </script>
 
@@ -1301,9 +1322,32 @@ window.WC = (function () {
     var errs = checkTrip(t);
     return errs.length ? { errs: errs } : { trip: t, changes: changes };
   }
+  /* What an update will do, in plain words, for the confirmation screen. */
+  function describePatch(trip, p) {
+    var L = [], rm = p.remove || {};
+    function short(d) { var m = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec']; return d ? +d.slice(8, 10) + ' ' + m[+d.slice(5, 7) - 1] : '?'; }
+    function has(list, key, v) { return (arr(list) ? list : []).some(function (x) { return x && x[key] === v; }); }
+    (arr(p.days) ? p.days : []).forEach(function (d) { L.push(['📅', short(d.date) + ' · ' + (d.title || ''), has(trip.days, 'date', d.date) ? 'replaces this day' : 'adds this day']); });
+    (rm.days || []).forEach(function (d) { L.push(['📅', short(d), 'removes this day']); });
+    [['bookings', 'id', '🎟️', 'booking'], ['stays', 'id', '🏨', 'stay'], ['flights', 'id', '✈️', 'flight'], ['packing', 'group', '🧳', 'packing group'], ['contacts', 'n', '👤', 'contact']].forEach(function (k) {
+      (arr(p[k[0]]) ? p[k[0]] : []).forEach(function (x) {
+        var name = x.title || x.name || x.group || x.n || x.airline || x[k[1]];
+        L.push([k[2], name, has(trip[k[0]], k[1], x[k[1]]) ? 'replaces this ' + k[3] : 'adds this ' + k[3]]);
+      });
+      (rm[k[0]] || []).forEach(function (v) { L.push([k[2], v, 'removes this ' + k[3]]); });
+    });
+    if (rm.stops && rm.stops.length) L.push(['📍', rm.stops.length + ' stop' + (rm.stops.length > 1 ? 's' : ''), 'removed']);
+    if (p.places) L.push(['🗺️', Object.keys(p.places).length + ' place card' + (Object.keys(p.places).length > 1 ? 's' : ''), 'added or updated']);
+    if (p.ui) L.push(['🔤', 'Labels and language', 'updated']);
+    if (p.food) L.push(['🥗', 'Food cards', 'updated']);
+    if (p.sos) L.push(['🆘', 'Emergency numbers', 'replaced']);
+    if (p.trip) L.push(['🧭', 'Trip details', 'updated']);
+    return L;
+  }
   /* Builds an update file holding just some parts of a trip. */
   function makePatch(trip, parts) {
-    var out = { waycraft: 'patch', format: FORMAT, tripId: trip.id };
+    var out = { waycraft: 'patch', format: FORMAT, tripId: trip.id, title: parts.title || '' };
+    if (!out.title) delete out.title;
     if (parts.days) out.days = trip.days.filter(function (d) { return parts.days.indexOf(d.date) >= 0; });
     ['bookings', 'stays', 'flights', 'packing', 'contacts'].forEach(function (k) { if (parts[k]) out[k] = trip[k] || []; });
     if (parts.days || parts.places) {
@@ -1321,7 +1365,7 @@ window.WC = (function () {
       return { err: ['not valid JSON' + where + ': ' + e.message] };
     }
   }
-  return { FORMAT: FORMAT, isPatch: isPatch, checkTrip: checkTrip, applyPatch: applyPatch, makePatch: makePatch, parse: parse };
+  return { FORMAT: FORMAT, isPatch: isPatch, checkTrip: checkTrip, applyPatch: applyPatch, describePatch: describePatch, makePatch: makePatch, parse: parse };
 })();
 </script>
 <script>
@@ -1361,8 +1405,8 @@ window.WC = (function () {
     var upd = null; try { if (!errs.length && window.Native && window.Native.takePatch) upd = window.Native.takePatch(); } catch (e) {}
     if (upd) {
       var q = parse(upd), r = q.err ? { errs: q.err } : WC.applyPatch(p.o, q.o);
-      if (r.trip) { window.Native.applyUpdate(JSON.stringify(r.trip), 'Updated: ' + r.changes.join(', ')); return; }
-      window.__WC_ERRS = ['The update was not applied:'].concat(r.errs);
+      if (r.trip) window.__WC_PENDING = { trip: r.trip, title: q.o.title || '', lines: WC.describePatch(p.o, q.o), msg: 'Updated: ' + r.changes.join(', ') };
+      else window.__WC_ERRS = ['The update was not applied:'].concat(r.errs);
     }
     if (!errs.length) {
       if (embedded || today(p.o) <= endOf(p.o)) { try { boot(p.o); return; } catch (e) { console.error(e); errs = ['the app could not open it: ' + e.message]; } }

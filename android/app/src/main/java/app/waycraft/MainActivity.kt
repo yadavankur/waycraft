@@ -136,7 +136,7 @@ class MainActivity : ComponentActivity() {
             return
         }
         val problem = TripStore.problem(text)
-        if (problem != null) { toast("That isn't a trip file ($problem)"); loadApp(); return }
+        if (problem != null) { toast("This isn't a Waycraft trip or update file ($problem)"); loadApp(); return }
         TripStore.saveTrip(this, text)
         toast("Trip loaded")
         loadApp()

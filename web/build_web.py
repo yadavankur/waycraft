@@ -138,9 +138,32 @@ window.WC = (function () {
     var errs = checkTrip(t);
     return errs.length ? { errs: errs } : { trip: t, changes: changes };
   }
+  /* What an update will do, in plain words, for the confirmation screen. */
+  function describePatch(trip, p) {
+    var L = [], rm = p.remove || {};
+    function short(d) { var m = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec']; return d ? +d.slice(8, 10) + ' ' + m[+d.slice(5, 7) - 1] : '?'; }
+    function has(list, key, v) { return (arr(list) ? list : []).some(function (x) { return x && x[key] === v; }); }
+    (arr(p.days) ? p.days : []).forEach(function (d) { L.push(['📅', short(d.date) + ' · ' + (d.title || ''), has(trip.days, 'date', d.date) ? 'replaces this day' : 'adds this day']); });
+    (rm.days || []).forEach(function (d) { L.push(['📅', short(d), 'removes this day']); });
+    [['bookings', 'id', '🎟️', 'booking'], ['stays', 'id', '🏨', 'stay'], ['flights', 'id', '✈️', 'flight'], ['packing', 'group', '🧳', 'packing group'], ['contacts', 'n', '👤', 'contact']].forEach(function (k) {
+      (arr(p[k[0]]) ? p[k[0]] : []).forEach(function (x) {
+        var name = x.title || x.name || x.group || x.n || x.airline || x[k[1]];
+        L.push([k[2], name, has(trip[k[0]], k[1], x[k[1]]) ? 'replaces this ' + k[3] : 'adds this ' + k[3]]);
+      });
+      (rm[k[0]] || []).forEach(function (v) { L.push([k[2], v, 'removes this ' + k[3]]); });
+    });
+    if (rm.stops && rm.stops.length) L.push(['📍', rm.stops.length + ' stop' + (rm.stops.length > 1 ? 's' : ''), 'removed']);
+    if (p.places) L.push(['🗺️', Object.keys(p.places).length + ' place card' + (Object.keys(p.places).length > 1 ? 's' : ''), 'added or updated']);
+    if (p.ui) L.push(['🔤', 'Labels and language', 'updated']);
+    if (p.food) L.push(['🥗', 'Food cards', 'updated']);
+    if (p.sos) L.push(['🆘', 'Emergency numbers', 'replaced']);
+    if (p.trip) L.push(['🧭', 'Trip details', 'updated']);
+    return L;
+  }
   /* Builds an update file holding just some parts of a trip. */
   function makePatch(trip, parts) {
-    var out = { waycraft: 'patch', format: FORMAT, tripId: trip.id };
+    var out = { waycraft: 'patch', format: FORMAT, tripId: trip.id, title: parts.title || '' };
+    if (!out.title) delete out.title;
     if (parts.days) out.days = trip.days.filter(function (d) { return parts.days.indexOf(d.date) >= 0; });
     ['bookings', 'stays', 'flights', 'packing', 'contacts'].forEach(function (k) { if (parts[k]) out[k] = trip[k] || []; });
     if (parts.days || parts.places) {
@@ -158,7 +181,7 @@ window.WC = (function () {
       return { err: ['not valid JSON' + where + ': ' + e.message] };
     }
   }
-  return { FORMAT: FORMAT, isPatch: isPatch, checkTrip: checkTrip, applyPatch: applyPatch, makePatch: makePatch, parse: parse };
+  return { FORMAT: FORMAT, isPatch: isPatch, checkTrip: checkTrip, applyPatch: applyPatch, describePatch: describePatch, makePatch: makePatch, parse: parse };
 })();
 </script>
 <script>
@@ -198,8 +221,8 @@ window.WC = (function () {
     var upd = null; try { if (!errs.length && window.Native && window.Native.takePatch) upd = window.Native.takePatch(); } catch (e) {}
     if (upd) {
       var q = parse(upd), r = q.err ? { errs: q.err } : WC.applyPatch(p.o, q.o);
-      if (r.trip) { window.Native.applyUpdate(JSON.stringify(r.trip), 'Updated: ' + r.changes.join(', ')); return; }
-      window.__WC_ERRS = ['The update was not applied:'].concat(r.errs);
+      if (r.trip) window.__WC_PENDING = { trip: r.trip, title: q.o.title || '', lines: WC.describePatch(p.o, q.o), msg: 'Updated: ' + r.changes.join(', ') };
+      else window.__WC_ERRS = ['The update was not applied:'].concat(r.errs);
     }
     if (!errs.length) {
       if (embedded || today(p.o) <= endOf(p.o)) { try { boot(p.o); return; } catch (e) { console.error(e); errs = ['the app could not open it: ' + e.message]; } }

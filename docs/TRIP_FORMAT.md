@@ -245,7 +245,7 @@ Group rows are `[emoji, name, number to dial, number to display, note]`. `from`/
 To change one day, the bookings or the packing list without resending the whole trip, write an **update file**. Waycraft merges it into the trip already on the phone and keeps the traveller's ticks and choices.
 
 ```json
-{ "waycraft": "patch", "format": 1, "tripId": "lisbon-2027",
+{ "waycraft": "patch", "format": 1, "tripId": "lisbon-2027", "title": "4 Apr: rainy-day museums",
   "days": [ { "date": "2027-04-04", "title": "Rainy day: museums", "stops": [ … ] } ],
   "bookings": [ { "id": "tile-museum", "title": "Tile Museum", "status": "tbd", … } ],
   "remove": { "bookings": ["pena-tickets"] } }
@@ -255,6 +255,7 @@ To change one day, the bookings or the packing list without resending the whole 
 |---|---|
 | `waycraft` | Always `"patch"`. This is what marks it as an update |
 | `format`, `tripId` | As in a trip. `tripId` is optional; if given, it must match the loaded trip's `id` |
+| `title` | Short description shown when the update is opened, e.g. `"4 Jan: bags at the station"` |
 | `days` | Each day **replaces** the day with the same `date`, or is added if that date is new. Send the whole day |
 | `bookings`, `stays`, `flights` | Replace the item with the same `id`, or add it |
 | `packing` | Replaces the group with the same `group` name, or adds it |
@@ -264,7 +265,7 @@ To change one day, the bookings or the packing list without resending the whole 
 | `sos`, `trip` | `sos` is replaced; `trip` fields are merged |
 | `remove` | Lists to delete: `days` (dates), `stops` (ids), `bookings` / `stays` / `flights` (ids), `packing` (group names), `places` (keys) |
 
-Stop ids must still be unique across the merged trip, and every `bookingId`, `stayId` and `placeId` must point at something that exists after the merge. The app checks the merged result and changes nothing if there is a problem.
+Stop ids must still be unique across the merged trip, and every `bookingId`, `stayId` and `placeId` must point at something that exists after the merge. Before anything changes, the app shows what the update will replace, add or remove, and asks to apply it. It checks the merged result and changes nothing if there is a problem.
 
 Waycraft's **Export** can produce the same kind of file for a single day, the bookings or the packing list, so you can hand just that part to an AI to change.
 

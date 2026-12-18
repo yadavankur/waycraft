@@ -782,6 +782,9 @@
      }
     }
    }
+  },
+  "title": {
+   "type": "string"
   }
  },
  "$defs": {
