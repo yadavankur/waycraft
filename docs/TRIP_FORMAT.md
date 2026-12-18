@@ -23,6 +23,7 @@ This document is written so that **any AI chat can read it and produce a valid t
 
 | Field | Type | Required | What it is |
 |---|---|---|---|
+| `format` | number | yes | Version of this format. Currently `1` |
 | `id` | string | yes | Short unique id, e.g. `"lisbon-2027"` |
 | `stateKey` | string | yes | Where the app keeps ticks and choices on the phone. Use `"waycraft-" + id` |
 | `trip` | object | yes | Name, dates, travellers (below) |
@@ -239,6 +240,34 @@ Group rows are `[emoji, name, number to dial, number to display, note]`. `from`/
 
 ---
 
+## Updates: changing part of a trip
+
+To change one day, the bookings or the packing list without resending the whole trip, write an **update file**. Waycraft merges it into the trip already on the phone and keeps the traveller's ticks and choices.
+
+```json
+{ "waycraft": "patch", "format": 1, "tripId": "lisbon-2027",
+  "days": [ { "date": "2027-04-04", "title": "Rainy day: museums", "stops": [ … ] } ],
+  "bookings": [ { "id": "tile-museum", "title": "Tile Museum", "status": "tbd", … } ],
+  "remove": { "bookings": ["pena-tickets"] } }
+```
+
+| Field | What it does |
+|---|---|
+| `waycraft` | Always `"patch"`. This is what marks it as an update |
+| `format`, `tripId` | As in a trip. `tripId` is optional; if given, it must match the loaded trip's `id` |
+| `days` | Each day **replaces** the day with the same `date`, or is added if that date is new. Send the whole day |
+| `bookings`, `stays`, `flights` | Replace the item with the same `id`, or add it |
+| `packing` | Replaces the group with the same `group` name, or adds it |
+| `contacts` | Replaces the contact with the same `n`, or adds it |
+| `places`, `food` | Keys are added or replaced |
+| `ui` | Fields are merged (`ui.local` too) |
+| `sos`, `trip` | `sos` is replaced; `trip` fields are merged |
+| `remove` | Lists to delete: `days` (dates), `stops` (ids), `bookings` / `stays` / `flights` (ids), `packing` (group names), `places` (keys) |
+
+Stop ids must still be unique across the merged trip, and every `bookingId`, `stayId` and `placeId` must point at something that exists after the merge. The app checks the merged result and changes nothing if there is a problem.
+
+Waycraft's **Export** can produce the same kind of file for a single day, the bookings or the packing list, so you can hand just that part to an AI to change.
+
 ## Reading aids (optional)
 
 For non-Latin scripts the app can show readings above names (romaji/hiragana for Japanese, pinyin for Chinese). These are added by `tools/pack_trip.py`, which writes a `.packed.json`. A trip without them works fine, just without the readings.
@@ -246,3 +275,15 @@ For non-Latin scripts the app can show readings above names (romaji/hiragana for
 ## When the app says a file is wrong
 
 The import screen lists each problem with its location, e.g. `days[2].stops[1]: missing "time"`. Paste those lines back to the AI and ask it to fix only those and output the whole JSON again.
+
+---
+
+## Addendum: other formats and older versions
+
+Sometimes the file you're given isn't a Waycraft trip: an export from another travel app, a spreadsheet, a booking confirmation, or a Waycraft file in a different `format` version. Don't force it.
+
+1. **Say plainly that it's a different format**, and what it looks like (for example "this is a TripIt-style export with flights and hotels, but no daily plan").
+2. **Map what maps.** Typical matches: flights → `flights` and their `legs`; hotels or rentals → `stays`; tickets, tours and reservations → `bookings`; itinerary items with times → `days[].stops`; checklists → `packing`.
+3. **List what doesn't map**, both ways: things in the source that Waycraft has no place for (put a short version in a stop's `note` if it matters), and things Waycraft needs that the source lacks (usually `slot`, `type`, `travel` times, local-script names). Ask before inventing any of them, and never invent references, codes or phone numbers.
+4. **Format versions:** this document describes `format: 1`. A file without `format` is treated as format 1. If a file has a higher number than the app supports, the app says so and loads nothing; convert it down by dropping fields this document doesn't describe.
+5. Output a complete, valid trip (or an update file), then the list of what was dropped or guessed.

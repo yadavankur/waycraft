@@ -23,10 +23,16 @@ object TripStore {
         }
     } catch (e: Exception) { "not valid JSON" }
 
-    fun saveTrip(ctx: Context, text: String) {
+    fun saveTrip(ctx: Context, text: String, keepState: Boolean = false) {
         tripFile(ctx).writeText(text)
-        prefs(ctx).edit().remove("state").apply()   // choices/skips belong to the old trip
+        if (!keepState) prefs(ctx).edit().remove("state").apply()   // choices/skips belong to the old trip
     }
+
+    /** An update file changes part of a trip (a day, the packing list…). The web app merges it. */
+    fun isPatch(text: String): Boolean = try { JSONObject(text).optString("waycraft") == "patch" } catch (e: Exception) { false }
+    private fun pendingFile(ctx: Context) = File(ctx.filesDir, "update.json")
+    fun savePending(ctx: Context, text: String) = pendingFile(ctx).writeText(text)
+    fun takePending(ctx: Context): String? = pendingFile(ctx).takeIf { it.exists() }?.let { f -> f.readText().also { f.delete() } }
 
     /** Choices and skipped stops, mirrored from the web app so reminders follow them. */
     fun state(ctx: Context): JSONObject = try { JSONObject(prefs(ctx).getString("state", "{}") ?: "{}") } catch (e: Exception) { JSONObject() }

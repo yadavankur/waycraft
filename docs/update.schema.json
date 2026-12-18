@@ -1,0 +1,1056 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "update.schema.json",
+ "title": "Waycraft update (partial trip)",
+ "description": "Changes part of a trip already on the phone. See \"Updates\" in TRIP_FORMAT.md.",
+ "type": "object",
+ "required": [
+  "waycraft"
+ ],
+ "properties": {
+  "waycraft": {
+   "const": "patch"
+  },
+  "format": {
+   "type": "integer",
+   "const": 1
+  },
+  "tripId": {
+   "type": "string"
+  },
+  "days": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "date",
+     "title",
+     "stops"
+    ],
+    "properties": {
+     "date": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+     },
+     "title": {
+      "type": "string"
+     },
+     "titleJa": {
+      "type": "string"
+     },
+     "emoji": {
+      "type": "string"
+     },
+     "tz": {
+      "type": "string"
+     },
+     "alerts": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "required": [
+        "type",
+        "time",
+        "label"
+       ],
+       "properties": {
+        "type": {
+         "type": "string"
+        },
+        "time": {
+         "type": "string",
+         "pattern": "^\\d{1,2}:\\d{2}$"
+        },
+        "label": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     "stops": {
+      "type": "array",
+      "items": {
+       "$ref": "#/$defs/stop"
+      }
+     },
+     "choice": {
+      "type": "object",
+      "required": [
+       "prompt",
+       "options"
+      ],
+      "properties": {
+       "prompt": {
+        "type": "string"
+       },
+       "selected": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "options": {
+        "type": "array",
+        "minItems": 2,
+        "items": {
+         "type": "object",
+         "required": [
+          "key",
+          "label",
+          "stops"
+         ],
+         "properties": {
+          "key": {
+           "type": "string"
+          },
+          "label": {
+           "type": "string"
+          },
+          "labelJa": {
+           "type": "string"
+          },
+          "emoji": {
+           "type": "string"
+          },
+          "summary": {
+           "type": "string"
+          },
+          "travel": {
+           "type": "string"
+          },
+          "stops": {
+           "type": "array",
+           "items": {
+            "$ref": "#/$defs/stop"
+           }
+          }
+         }
+        }
+       }
+      }
+     },
+     "night": {
+      "type": "object",
+      "properties": {
+       "kind": {
+        "enum": [
+         "stay",
+         "flight"
+        ]
+       },
+       "stayId": {
+        "type": "string"
+       },
+       "label": {
+        "type": "string"
+       }
+      }
+     }
+    }
+   }
+  },
+  "bookings": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "id",
+     "title",
+     "status"
+    ],
+    "properties": {
+     "id": {
+      "type": "string"
+     },
+     "title": {
+      "type": "string"
+     },
+     "type": {
+      "enum": [
+       "ticket",
+       "transport",
+       "dining",
+       "luggage",
+       "other"
+      ]
+     },
+     "status": {
+      "enum": [
+       "booked",
+       "tbd",
+       "optional",
+       "pay-on-day"
+      ]
+     },
+     "date": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+     },
+     "provider": {
+      "type": "string"
+     },
+     "ref": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "notes": {
+      "type": "string"
+     },
+     "placeId": {
+      "type": "string"
+     },
+     "slots": {
+      "type": "array",
+      "items": {
+       "type": "array",
+       "items": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "minItems": 2,
+       "maxItems": 2
+      }
+     },
+     "links": {
+      "type": "array",
+      "items": {
+       "$ref": "#/$defs/link"
+      }
+     }
+    }
+   }
+  },
+  "stays": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "id",
+     "name",
+     "checkIn",
+     "checkOut"
+    ],
+    "properties": {
+     "id": {
+      "type": "string"
+     },
+     "name": {
+      "type": "string"
+     },
+     "area": {
+      "type": "string"
+     },
+     "checkIn": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+     },
+     "checkOut": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+     },
+     "checkInTime": {
+      "type": "string"
+     },
+     "checkOutTime": {
+      "type": "string"
+     },
+     "status": {
+      "enum": [
+       "booked",
+       "tbd",
+       "optional",
+       "pay-on-day"
+      ]
+     },
+     "ref": {
+      "type": "string"
+     },
+     "address": {
+      "type": "string"
+     },
+     "addressEn": {
+      "type": "string"
+     },
+     "phone": {
+      "type": "string"
+     },
+     "room": {
+      "type": "string"
+     },
+     "placeId": {
+      "type": "string"
+     },
+     "notes": {
+      "type": "string"
+     },
+     "codes": {
+      "type": "array",
+      "items": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       },
+       "minItems": 3,
+       "maxItems": 3
+      }
+     },
+     "steps": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "house": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "links": {
+      "type": "array",
+      "items": {
+       "$ref": "#/$defs/link"
+      }
+     }
+    }
+   }
+  },
+  "flights": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "id",
+     "legs"
+    ],
+    "properties": {
+     "id": {
+      "type": "string"
+     },
+     "direction": {
+      "enum": [
+       "outbound",
+       "return"
+      ]
+     },
+     "airline": {
+      "type": "string"
+     },
+     "status": {
+      "enum": [
+       "booked",
+       "tbd",
+       "optional",
+       "pay-on-day"
+      ]
+     },
+     "ref": {
+      "type": "string"
+     },
+     "seats": {
+      "type": "array",
+      "items": {
+       "type": [
+        "string",
+        "null"
+       ]
+      }
+     },
+     "links": {
+      "type": "array",
+      "items": {
+       "$ref": "#/$defs/link"
+      }
+     },
+     "legs": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+       "type": "object",
+       "required": [
+        "flight",
+        "from",
+        "to",
+        "depart",
+        "arrive"
+       ],
+       "properties": {
+        "flight": {
+         "type": "string"
+        },
+        "depart": {
+         "type": "string",
+         "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{1,2}:\\d{2}$"
+        },
+        "arrive": {
+         "type": "string",
+         "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{1,2}:\\d{2}$"
+        },
+        "duration": {
+         "type": "string"
+        },
+        "from": {
+         "$ref": "#/$defs/airport"
+        },
+        "to": {
+         "$ref": "#/$defs/airport"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "packing": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "group",
+     "items"
+    ],
+    "properties": {
+     "group": {
+      "type": "string"
+     },
+     "emoji": {
+      "type": "string"
+     },
+     "items": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "required": [
+        "id",
+        "label"
+       ],
+       "properties": {
+        "id": {
+         "type": "string"
+        },
+        "label": {
+         "type": "string"
+        },
+        "qty": {
+         "type": "integer"
+        },
+        "packed": {
+         "type": "boolean"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "contacts": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "n",
+     "p"
+    ],
+    "properties": {
+     "n": {
+      "type": "string"
+     },
+     "p": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "places": {
+   "type": "object",
+   "additionalProperties": {
+    "type": "object",
+    "required": [
+     "ja",
+     "en"
+    ],
+    "properties": {
+     "ja": {
+      "type": "string"
+     },
+     "en": {
+      "type": "string"
+     },
+     "address": {
+      "type": "string"
+     },
+     "phone": {
+      "type": "string"
+     },
+     "room": {
+      "type": "string"
+     },
+     "place": {
+      "type": "string"
+     },
+     "placeEn": {
+      "type": "string"
+     },
+     "floorAsk": {
+      "type": "boolean"
+     },
+     "stations": {
+      "type": "array",
+      "items": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       },
+       "minItems": 2,
+       "maxItems": 2
+      }
+     }
+    }
+   }
+  },
+  "food": {
+   "type": "object",
+   "additionalProperties": {
+    "type": "object",
+    "required": [
+     "lang",
+     "tab",
+     "staff"
+    ],
+    "properties": {
+     "lang": {
+      "type": "string"
+     },
+     "flag": {
+      "type": "string"
+     },
+     "tab": {
+      "type": "string"
+     },
+     "tabEn": {
+      "type": "string"
+     },
+     "where": {
+      "type": "string"
+     },
+     "okTitle": {
+      "type": "string"
+     },
+     "noTitle": {
+      "type": "string"
+     },
+     "okEn": {
+      "type": "string"
+     },
+     "heroEn": {
+      "type": "string"
+     },
+     "egg": {
+      "type": "object"
+     },
+     "staff": {
+      "type": "object",
+      "required": [
+       "local",
+       "en"
+      ]
+     },
+     "ask": {
+      "type": "object"
+     },
+     "thanks": {
+      "type": "object"
+     },
+     "hero": {
+      "type": "array",
+      "items": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       },
+       "minItems": 2,
+       "maxItems": 2
+      }
+     },
+     "ok": {
+      "type": "array",
+      "items": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       },
+       "minItems": 3,
+       "maxItems": 3
+      }
+     },
+     "no": {
+      "type": "array",
+      "items": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       },
+       "minItems": 3,
+       "maxItems": 3
+      }
+     },
+     "skip": {
+      "type": "array",
+      "items": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       },
+       "minItems": 3,
+       "maxItems": 3
+      }
+     },
+     "dishes": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "required": [
+        "en",
+        "local"
+       ]
+      }
+     },
+     "phrases": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "required": [
+        "label",
+        "items"
+       ],
+       "properties": {
+        "label": {
+         "type": "string"
+        },
+        "items": {
+         "type": "array",
+         "items": {
+          "type": "array",
+          "items": {
+           "type": "string"
+          },
+          "minItems": 4,
+          "maxItems": 4
+         }
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "sos": {
+   "type": "object",
+   "properties": {
+    "footer": {
+     "type": "string"
+    },
+    "countries": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": [
+       "key",
+       "name",
+       "groups"
+      ],
+      "properties": {
+       "key": {
+        "type": "string"
+       },
+       "flag": {
+        "type": "string"
+       },
+       "name": {
+        "type": "string"
+       },
+       "lang": {
+        "type": "string"
+       },
+       "from": {
+        "type": "string",
+        "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+       },
+       "to": {
+        "type": "string",
+        "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+       },
+       "toTime": {
+        "type": "string",
+        "pattern": "^\\d{1,2}:\\d{2}$"
+       },
+       "primary": {
+        "type": "boolean"
+       },
+       "groups": {
+        "type": "array",
+        "items": {
+         "type": "array",
+         "prefixItems": [
+          {
+           "type": "string"
+          },
+          {
+           "type": "array",
+           "items": {
+            "type": "array",
+            "items": {
+             "type": "string"
+            },
+            "minItems": 4
+           }
+          }
+         ],
+         "minItems": 2,
+         "maxItems": 2
+        }
+       },
+       "show": {
+        "type": "array",
+        "items": {
+         "type": "array",
+         "items": {
+          "type": "string"
+         },
+         "minItems": 3,
+         "maxItems": 3
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "ui": {
+   "type": "object"
+  },
+  "trip": {
+   "type": "object"
+  },
+  "remove": {
+   "type": "object",
+   "properties": {
+    "days": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "stops": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "bookings": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "stays": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "flights": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "packing": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "places": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    }
+   }
+  }
+ },
+ "$defs": {
+  "stop": {
+   "type": "object",
+   "required": [
+    "id",
+    "time",
+    "title",
+    "type",
+    "slot"
+   ],
+   "properties": {
+    "id": {
+     "type": "string"
+    },
+    "time": {
+     "type": "string",
+     "pattern": "^\\d{1,2}:\\d{2}$"
+    },
+    "title": {
+     "type": "string"
+    },
+    "titleJa": {
+     "type": "string"
+    },
+    "titleLang": {
+     "type": "string"
+    },
+    "type": {
+     "enum": [
+      "sight",
+      "walk",
+      "food",
+      "shop",
+      "hotel",
+      "checkout",
+      "rest",
+      "train",
+      "bus",
+      "taxi",
+      "flight",
+      "layover"
+     ]
+    },
+    "slot": {
+     "enum": [
+      "morning",
+      "noon",
+      "evening"
+     ]
+    },
+    "emoji": {
+     "type": "string"
+    },
+    "travel": {
+     "$ref": "#/$defs/travel"
+    },
+    "route": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/routeLeg"
+     }
+    },
+    "about": {
+     "type": "string"
+    },
+    "lookFor": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "note": {
+     "type": "string"
+    },
+    "warn": {
+     "type": "string"
+    },
+    "status": {
+     "enum": [
+      "booked",
+      "tbd",
+      "optional",
+      "pay-on-day",
+      "free"
+     ]
+    },
+    "bookingId": {
+     "type": "string"
+    },
+    "stayId": {
+     "type": "string"
+    },
+    "flightLeg": {
+     "type": "string"
+    },
+    "placeId": {
+     "type": "string"
+    },
+    "timed": {
+     "type": "string",
+     "pattern": "^\\d{1,2}:\\d{2}"
+    },
+    "eat": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/eat"
+     }
+    },
+    "story": {
+     "type": "boolean"
+    },
+    "inPark": {
+     "type": "boolean"
+    },
+    "tz": {
+     "type": "string"
+    },
+    "links": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/link"
+     }
+    }
+   }
+  },
+  "travel": {
+   "type": "object",
+   "required": [
+    "mode",
+    "minutes"
+   ],
+   "properties": {
+    "mode": {
+     "enum": [
+      "walk",
+      "train",
+      "bus",
+      "taxi"
+     ]
+    },
+    "minutes": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "bufferMinutes": {
+     "type": "integer",
+     "minimum": 0
+    }
+   }
+  },
+  "routeLeg": {
+   "type": "object",
+   "properties": {
+    "mode": {
+     "type": "string"
+    },
+    "line": {
+     "type": "string"
+    },
+    "lineJa": {
+     "type": "string"
+    },
+    "toward": {
+     "type": "string"
+    },
+    "towardJa": {
+     "type": "string"
+    },
+    "frm": {
+     "type": "string"
+    },
+    "frmJa": {
+     "type": "string"
+    },
+    "to": {
+     "type": "string"
+    },
+    "toJa": {
+     "type": "string"
+    },
+    "text": {
+     "type": "string"
+    },
+    "note": {
+     "type": "string"
+    },
+    "showJa": {
+     "type": "string"
+    },
+    "showEn": {
+     "type": "string"
+    },
+    "mins": {
+     "type": "integer"
+    },
+    "stops": {
+     "type": "integer"
+    }
+   }
+  },
+  "eat": {
+   "type": "object",
+   "required": [
+    "name"
+   ],
+   "properties": {
+    "name": {
+     "type": "string"
+    },
+    "kind": {
+     "enum": [
+      "veg",
+      "jp",
+      "both",
+      "indian"
+     ]
+    },
+    "note": {
+     "type": "string"
+    },
+    "q": {
+     "type": "string"
+    },
+    "pid": {
+     "type": "string"
+    }
+   }
+  },
+  "link": {
+   "type": "object",
+   "required": [
+    "label",
+    "url"
+   ],
+   "properties": {
+    "label": {
+     "type": "string"
+    },
+    "sub": {
+     "type": "string"
+    },
+    "emoji": {
+     "type": "string"
+    },
+    "url": {
+     "type": "string",
+     "pattern": "^https?://"
+    }
+   }
+  },
+  "airport": {
+   "type": "object",
+   "required": [
+    "code",
+    "city"
+   ],
+   "properties": {
+    "code": {
+     "type": "string"
+    },
+    "city": {
+     "type": "string"
+    },
+    "terminal": {
+     "type": "string"
+    }
+   }
+  }
+ }
+}

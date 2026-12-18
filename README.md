@@ -23,6 +23,7 @@ The format is documented for AIs as much as for people. Change the doc, and ever
 |---|---|
 | [`docs/TRIP_FORMAT.md`](docs/TRIP_FORMAT.md) | Every field, with examples |
 | [`docs/trip.schema.json`](docs/trip.schema.json) | JSON Schema (2020-12) |
+| [`docs/update.schema.json`](docs/update.schema.json) | Schema for update files: one day, the bookings, the packing list |
 | [`docs/PROMPT.md`](docs/PROMPT.md) | The prompt: interview, plan, then the file |
 | [`trips/sample-trip.json`](trips/sample-trip.json) | A complete made-up trip: Don Quixote and Sancho Panza in modern Barcelona |
 
@@ -34,6 +35,7 @@ The format is documented for AIs as much as for people. Change the doc, and ever
 - **Show-a-local cards**: place names and stations in the local script, "ask the way" and check-in phrases, plus a diet card for restaurant staff.
 - **SOS**: emergency numbers by country and date, help lines and your own contacts, tap to call.
 - Three text sizes, a high-contrast mode, and a three-column desktop layout.
+- **Updates and partial export**: export the whole trip, one day, the bookings or the packing list. Open an update file and only that part changes; your ticks and choices stay.
 - **Launch screen** when no trip is loaded, or once a trip is over: Build with A·I, Load JSON, Paste JSON, and Previous trip.
 
 ### What the Android app adds

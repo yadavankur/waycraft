@@ -5,6 +5,7 @@
  "description": "One trip for the Waycraft app. See TRIP_FORMAT.md for meanings and examples.",
  "type": "object",
  "required": [
+  "format",
   "id",
   "stateKey",
   "trip",
@@ -12,6 +13,11 @@
   "days"
  ],
  "properties": {
+  "format": {
+   "type": "integer",
+   "const": 1,
+   "description": "Version of the trip format"
+  },
   "id": {
    "type": "string"
   },

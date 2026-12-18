@@ -6,4 +6,5 @@
 - [Prompt](docs/PROMPT.md): how to run the conversation and the rules (never invent booking refs, codes or phone numbers)
 - [Trip format](docs/TRIP_FORMAT.md): every field, with examples
 - [JSON Schema](docs/trip.schema.json): for checking the output
+- [Update schema](docs/update.schema.json): for files that change part of a trip
 - [Sample trip](docs/sample-trip.json): a complete made-up trip

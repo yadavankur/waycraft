@@ -13,6 +13,8 @@ import android.webkit.WebResourceRequest
 import android.webkit.WebResourceResponse
 import android.webkit.WebView
 import android.widget.FrameLayout
+import androidx.core.content.FileProvider
+import java.io.File
 import android.widget.Toast
 import androidx.activity.ComponentActivity
 import androidx.activity.OnBackPressedCallback
@@ -127,6 +129,12 @@ class MainActivity : ComponentActivity() {
     }
 
     fun importText(text: String) {
+        if (TripStore.isPatch(text)) {
+            if (TripStore.trip(this) == null) { toast("That's an update for part of a trip. Load the whole trip first."); loadApp(); return }
+            TripStore.savePending(this, text)   // the web app merges it on load
+            loadApp()
+            return
+        }
         val problem = TripStore.problem(text)
         if (problem != null) { toast("That isn't a trip file ($problem)"); loadApp(); return }
         TripStore.saveTrip(this, text)
@@ -161,6 +169,26 @@ class MainActivity : ComponentActivity() {
     fun openExternal(u: Uri) {
         val i = if (u.scheme == "tel") Intent(Intent.ACTION_DIAL, u) else Intent(Intent.ACTION_VIEW, u)
         try { startActivity(i) } catch (e: ActivityNotFoundException) { toast("No app can open that link") }
+    }
+
+    /** Merged update from the web app: keep this phone's choices and ticks. */
+    fun applyUpdate(json: String, summary: String) {
+        TripStore.saveTrip(this, json, keepState = true)
+        toast(summary)
+        loadApp()
+        reschedule()
+    }
+
+    /** Shares an export as a .json file (WhatsApp, Drive, e-mail…). */
+    fun shareFile(name: String, text: String) {
+        val dir = File(cacheDir, "exports").apply { mkdirs() }
+        val safe = name.replace(Regex("[^A-Za-z0-9._-]"), "_").ifBlank { "trip.json" }
+        val f = File(dir, safe).apply { writeText(text) }
+        val uri = FileProvider.getUriForFile(this, "$packageName.files", f)
+        val send = Intent(Intent.ACTION_SEND).setType("application/json")
+            .putExtra(Intent.EXTRA_STREAM, uri).putExtra(Intent.EXTRA_SUBJECT, safe)
+            .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+        try { startActivity(Intent.createChooser(send, safe)) } catch (e: ActivityNotFoundException) { toast("No app can share that") }
     }
 
     fun toast(msg: String) = Toast.makeText(this, msg, Toast.LENGTH_SHORT).show()

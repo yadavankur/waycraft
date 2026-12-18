@@ -53,6 +53,16 @@ class TripBridge(private val act: MainActivity) {
     @JavascriptInterface
     fun importTrip(text: String) = act.runOnUiThread { act.importText(text) }
 
+    /** An update file waiting to be merged into the trip (one-shot). */
+    @JavascriptInterface
+    fun takePatch(): String? = TripStore.takePending(act)
+
+    @JavascriptInterface
+    fun applyUpdate(json: String, summary: String) = act.runOnUiThread { act.applyUpdate(json, summary) }
+
+    @JavascriptInterface
+    fun shareText(name: String, text: String) = act.runOnUiThread { act.shareFile(name, text) }
+
     /** Address of the "Build with A·I" page (empty in local builds). */
     @JavascriptInterface
     fun docsUrl(): String = BuildConfig.DOCS_URL

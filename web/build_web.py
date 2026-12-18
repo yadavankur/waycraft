@@ -38,17 +38,21 @@ HEAD = """<!doctype html>
 
 LOADER = r"""
 <script>
-/* Loader: find a trip, check it, then start the app. Nothing personal is stored in this file.
-   Shows the launch screen when there is no trip, when the trip has problems, or once it is over. */
-(function () {
-  var MARK = '__MARK__', LOGO = '__LOGO__';
-  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
-
+/* Waycraft file rules, shared by the launch screen and the app: format version, checks, partial updates. */
+window.WC = (function () {
+  var FORMAT = 1;
+  function arr(v) { return Object.prototype.toString.call(v) === '[object Array]'; }
+  function isPatch(o) { return !!o && o.waycraft === 'patch'; }
+  function version(o) {
+    var f = o && o.format;
+    if (f != null && (typeof f !== 'number' || f > FORMAT)) return ['this file is format ' + JSON.stringify(f) + ', but this app reads format ' + FORMAT + '. Update the app, or ask the AI to write format ' + FORMAT + '.'];
+    return [];
+  }
   /* Lists what is wrong with a trip, as "where: what" lines. Empty list = usable. */
   function checkTrip(o) {
+    var V = version(o); if (V.length) return V;
     var E = [], ids = {}, D = /^\d{4}-\d{2}-\d{2}$/, T = /^\d{1,2}:\d{2}$/;
     var TYPES = ['sight', 'walk', 'food', 'shop', 'hotel', 'checkout', 'rest', 'train', 'bus', 'taxi', 'flight', 'layover'], SLOTS = ['morning', 'noon', 'evening'];
-    function arr(v) { return Object.prototype.toString.call(v) === '[object Array]'; }
     if (!o || typeof o !== 'object' || arr(o)) return ['the file is not a JSON object'];
     if (!o.trip || typeof o.trip !== 'object') E.push('missing "trip"');
     else { if (!D.test(o.trip.start || '')) E.push('trip.start: should be a date like 2027-04-02'); if (!D.test(o.trip.end || '')) E.push('trip.end: should be a date like 2027-04-06'); }
@@ -94,14 +98,77 @@ LOADER = r"""
     });
     return E;
   }
+
+  /* An update file changes part of a trip: whole days (matched by date), and items matched by id. */
+  function applyPatch(trip, p) {
+    var V = version(p); if (V.length) return { errs: V };
+    if (p.tripId && trip.id && p.tripId !== trip.id) return { errs: ['this update is for the trip "' + p.tripId + '", but the loaded trip is "' + trip.id + '"'] };
+    var t = JSON.parse(JSON.stringify(trip)), changes = [];
+    function short(d) { var m = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec']; return +d.slice(8, 10) + ' ' + m[+d.slice(5, 7) - 1]; }
+    var rm = p.remove || {};
+    (rm.days || []).forEach(function (d) { var n = t.days.length; t.days = t.days.filter(function (x) { return x.date !== d; }); if (t.days.length < n) changes.push('removed ' + short(d)); });
+    (arr(p.days) ? p.days : []).forEach(function (d) {
+      var i = -1; t.days.forEach(function (x, k) { if (x.date === d.date) i = k; });
+      if (i >= 0) { t.days[i] = d; changes.push(short(d.date || '0000-01-01')); }
+      else { t.days.push(d); t.days.sort(function (a, b) { return a.date < b.date ? -1 : 1; }); changes.push('new day ' + short(d.date || '0000-01-01')); }
+    });
+    if (rm.stops) t.days.forEach(function (d) {
+      var keep = function (s) { return rm.stops.indexOf(s.id) < 0; };
+      d.stops = (d.stops || []).filter(keep);
+      if (d.choice) d.choice.options.forEach(function (o) { o.stops = (o.stops || []).filter(keep); });
+    });
+    if (rm.stops && rm.stops.length) changes.push(rm.stops.length + ' stop' + (rm.stops.length > 1 ? 's' : '') + ' removed');
+    [['bookings', 'id'], ['stays', 'id'], ['flights', 'id'], ['packing', 'group'], ['contacts', 'n']].forEach(function (kv) {
+      var k = kv[0], key = kv[1];
+      if (!arr(t[k])) t[k] = [];
+      if (rm[k]) { var n = t[k].length; t[k] = t[k].filter(function (x) { return rm[k].indexOf(x[key]) < 0; }); if (t[k].length < n) changes.push(k + ': ' + (n - t[k].length) + ' removed'); }
+      if (!arr(p[k])) return;
+      p[k].forEach(function (item) {
+        var i = -1; t[k].forEach(function (x, j) { if (x[key] === item[key]) i = j; });
+        if (i >= 0) t[k][i] = item; else t[k].push(item);
+      });
+      changes.push(k === 'packing' ? 'packing list' : k + ' (' + p[k].length + ')');
+    });
+    if (p.places) { t.places = t.places || {}; Object.keys(p.places).forEach(function (k) { t.places[k] = p.places[k]; }); changes.push('places'); }
+    (rm.places || []).forEach(function (k) { if (t.places) delete t.places[k]; });
+    if (p.ui) { var loc = Object.assign({}, (t.ui || {}).local || {}, p.ui.local || {}); t.ui = Object.assign({}, t.ui || {}, p.ui); t.ui.local = loc; changes.push('labels'); }
+    if (p.food) { t.food = Object.assign({}, t.food || {}, p.food); changes.push('food cards'); }
+    if (p.sos) { t.sos = p.sos; changes.push('SOS'); }
+    if (p.trip) { t.trip = Object.assign({}, t.trip, p.trip); changes.push('trip details'); }
+    var errs = checkTrip(t);
+    return errs.length ? { errs: errs } : { trip: t, changes: changes };
+  }
+  /* Builds an update file holding just some parts of a trip. */
+  function makePatch(trip, parts) {
+    var out = { waycraft: 'patch', format: FORMAT, tripId: trip.id };
+    if (parts.days) out.days = trip.days.filter(function (d) { return parts.days.indexOf(d.date) >= 0; });
+    ['bookings', 'stays', 'flights', 'packing', 'contacts'].forEach(function (k) { if (parts[k]) out[k] = trip[k] || []; });
+    if (parts.days || parts.places) {
+      var used = {}; JSON.stringify(out.days || [], function (k, v) { if (k === 'placeId' && typeof v === 'string') used[v] = 1; return v; });
+      var pl = {}; Object.keys(trip.places || {}).forEach(function (k) { if (parts.places || used[k]) pl[k] = trip.places[k]; });
+      if (Object.keys(pl).length) out.places = pl;
+    }
+    return out;
+  }
   function parse(text) {
     try { return { o: JSON.parse(text) }; }
     catch (e) {
       var m = /position (\d+)/.exec(e.message), where = '';
-      if (m) { var before = text.slice(0, +m[1]); where = ' (line ' + (before.split('\n').length) + ')'; }
+      if (m) where = ' (line ' + text.slice(0, +m[1]).split('\n').length + ')';
       return { err: ['not valid JSON' + where + ': ' + e.message] };
     }
   }
+  return { FORMAT: FORMAT, isPatch: isPatch, checkTrip: checkTrip, applyPatch: applyPatch, makePatch: makePatch, parse: parse };
+})();
+</script>
+<script>
+/* Loader: find a trip, check it, then start the app. Nothing personal is stored in this file.
+   Shows the launch screen when there is no trip, when the trip has problems, or once it is over. */
+(function () {
+  var MARK = '__MARK__', LOGO = '__LOGO__';
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+
+  var checkTrip = WC.checkTrip, parse = WC.parse;
   function today(o) {
     var at = /[#&]at=(\d{4}-\d{2}-\d{2})/.exec(location.hash); if (at) return at[1];
     try { return new Intl.DateTimeFormat('en-CA', { timeZone: (o.ui && o.ui.timezone) || undefined }).format(new Date()); }
@@ -127,6 +194,13 @@ LOADER = r"""
   if (!text) { try { text = localStorage.getItem('trip-data'); } catch (e) {} }
   if (text) {
     var p = parse(text), errs = p.err || checkTrip(p.o);
+    /* Android hands over an update file (one day, the packing list…) here; apply it to the saved trip. */
+    var upd = null; try { if (!errs.length && window.Native && window.Native.takePatch) upd = window.Native.takePatch(); } catch (e) {}
+    if (upd) {
+      var q = parse(upd), r = q.err ? { errs: q.err } : WC.applyPatch(p.o, q.o);
+      if (r.trip) { window.Native.applyUpdate(JSON.stringify(r.trip), 'Updated: ' + r.changes.join(', ')); return; }
+      window.__WC_ERRS = ['The update was not applied:'].concat(r.errs);
+    }
     if (!errs.length) {
       if (embedded || today(p.o) <= endOf(p.o)) { try { boot(p.o); return; } catch (e) { console.error(e); errs = ['the app could not open it: ' + e.message]; } }
       else { launch({ prev: p.o }); return; }
@@ -166,7 +240,7 @@ LOADER = r"""
     }
     if (opt.errs) showErrs(opt.errs);
     function take(t) {
-      var p = parse(t), list = p.err || checkTrip(p.o);
+      var p = parse(t), list = p.err || (WC.isPatch(p.o) ? ['this is an update for part of a trip (a day, the packing list…). Load the whole trip first, then open the update from the Packing tab.'] : checkTrip(p.o));
       if (list.length) { showErrs(list); err.scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
       if (window.Native && window.Native.importTrip) { window.Native.importTrip(t); return; }
       try { localStorage.setItem('trip-data', t); } catch (e) {}
@@ -248,6 +322,7 @@ LLMS = """# Waycraft
 - [Prompt](docs/PROMPT.md): how to run the conversation and the rules (never invent booking refs, codes or phone numbers)
 - [Trip format](docs/TRIP_FORMAT.md): every field, with examples
 - [JSON Schema](docs/trip.schema.json): for checking the output
+- [Update schema](docs/update.schema.json): for files that change part of a trip
 - [Sample trip](docs/sample-trip.json): a complete made-up trip
 """
 

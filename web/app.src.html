@@ -309,6 +309,14 @@ html.hc .pill.timed { background: #fff; color: #000; border: 2px solid #000; }
 .show .ln b { display: block; font-weight: 800; line-height: 1.4; }
 .show .ln span { display: block; font-size: 16px; color: var(--muted); margin-top: 2px; }
 .exp .body { justify-content: flex-start; }
+.show.still { animation: none; }
+.xchips { display: flex; flex-wrap: wrap; gap: 8px; }
+.xchip { border: 2px solid var(--line); background: var(--paper); color: var(--ink); border-radius: 999px; padding: 8px 14px; font: inherit; font-size: 15px; font-weight: 700; cursor: pointer; }
+.xchip.on { background: var(--ink); color: #fff; border-color: var(--ink); }
+.xbtns { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.xbtns .bigbtn { margin: 0; text-decoration: none; display: flex; align-items: center; justify-content: center; }
+.xerr { margin: 0; padding-left: 20px; font: 14px/1.45 ui-monospace, Menlo, monospace; color: #8a1c14; word-break: break-word; }
+.linkbtn { display: block; margin: 10px auto 0; background: none; border: 0; color: var(--muted); text-decoration: underline; font: inherit; font-size: 15px; cursor: pointer; }
 .exp textarea { width: 100%; min-height: 50vh; font: 13px/1.4 ui-monospace, Menlo, monospace; border: 2px solid var(--line); border-radius: 12px; padding: 10px; background: #fff; color: var(--ink); }
 .skipped { display: flex; justify-content: space-between; gap: 10px; align-items: center; margin: 4px 12px; width: calc(100% - 24px); padding: 9px 12px; border: 1.5px dashed var(--muted); border-radius: 12px; background: transparent; color: var(--muted); font-size: 15px; font-weight: 700; cursor: pointer; text-align: left; }
 .skipped .u { text-decoration: none; color: var(--shu); font-weight: 800; flex: none; }
@@ -785,7 +793,7 @@ function viewPacking() {
   });
   h += '<div style="padding:20px;text-align:center"><a href="#export" style="font-weight:800">⇩ Export trip JSON</a></div>';
   if (NATIVE) h += '<div style="padding:0 20px 12px;text-align:center"><p class="psub" style="margin:0 0 8px">🔔 ' + (nat('reminderCount') || 0) + ' reminders scheduled on this phone</p><button class="bigbtn sec" ' + act(() => nat('testReminder')) + '>Send a test reminder</button></div>';
-  h += '<div style="padding:0 20px 12px;text-align:center"><button class="bigbtn sec" ' + act(() => { if (NATIVE) nat('pickTrip'); else { try { localStorage.removeItem('trip-data'); } catch (e) {} location.reload(); } }) + '>📂 Load a different trip</button></div>';
+  h += '<div style="padding:0 20px 12px;text-align:center"><button class="bigbtn sec" ' + act(pickFile) + '>📂 Open a trip or an update</button>' + (NATIVE ? '' : '<button class="linkbtn" ' + act(() => { try { localStorage.removeItem('trip-data'); } catch (e) {} location.reload(); }) + '>Back to the start screen</button>') + '</div>';
   h += '<div style="padding:0 20px 20px;text-align:center"><button class="bigbtn sec" ' + act(() => simSet(days[0].date, 6 * 60)) + '>🕰️ Preview a day and time</button><p style="margin:8px 0 0;color:var(--muted);font-size:15px">See how the app looks at any moment of the trip. Or add <b>#at=' + days[0].date + 'T09:00</b> to the address.</p></div>';
   return h + '<div style="height:16px"></div>';
 }
@@ -927,7 +935,7 @@ function showHtml() {
 let awake = false;
 function renderLayer() {
   const wantAwake = !!(S.show || S.sos); if (wantAwake !== awake) { awake = wantAwake; nat('keepAwake', awake); }
-  document.getElementById('layer').innerHTML = storyHtml() + sheetHtml() + sosHtml() + showHtml() + exportHtml() + (S.toast ? '<div class="toast" role="status">' + esc(S.toast) + '</div>' : '');
+  document.getElementById('layer').innerHTML = storyHtml() + sheetHtml() + sosHtml() + showHtml() + exportHtml() + impErrHtml() + (S.toast ? '<div class="toast" role="status">' + esc(S.toast) + '</div>' : '');
 }
 const TABS = [['day', 'Day', 'CalendarDays'], ['bookings', 'Bookings', 'Ticket'], ['flights', 'Flights', 'Plane'], ['food', 'Food', 'UtensilsCrossed'], ['packing', 'Packing', 'Luggage']]
   .filter(t => (t[0] !== 'food' || Object.keys(FOOD).length) && (t[0] !== 'flights' || (TRIP.flights || []).length) && (t[0] !== 'packing' || (TRIP.packing || []).length));
@@ -942,12 +950,58 @@ function exportData() {
   out.exportedAt = new Date().toISOString();
   return JSON.stringify(out, null, 2);
 }
+function exportParts() {
+  const w = S.expWhat || 'all';
+  return w === 'all' ? null : w === 'bookings' ? { bookings: 1, stays: 1, flights: 1 } : w === 'packing' ? { packing: 1 } : { days: [w.slice(4)] };
+}
+function exportText() {
+  const full = JSON.parse(exportData()), parts = exportParts();
+  return JSON.stringify(parts ? WC.makePatch(full, parts) : full, null, 2);
+}
+function exportName() { const w = S.expWhat || 'all'; return (TRIP.id || 'trip') + (w === 'all' ? '' : '-' + w.replace('day:', '')) + '.json'; }
 function exportHtml() {
   if (!S.exp) return '';
-  return '<div class="show exp" role="dialog" aria-modal="true" aria-label="Export"><div class="bar"><button ' + act(() => { S.exp = false; try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {} render(); }) + '>Close</button></div>'
-    + '<div class="body"><h2 class="mincho" style="margin:0;font-size:28px">Export trip JSON</h2><p style="margin:0;color:var(--muted)">Includes your choices, booked ticks and packing ticks from this phone.</p>'
-    + '<button class="bigbtn" ' + act(() => { const t = document.getElementById('exp-text'); try { navigator.clipboard.writeText(t.value).then(() => flash('Copied JSON'), () => { t.select(); flash('Selected: copy it'); }); } catch (e) { t.select(); flash('Selected: copy it'); } }) + '>📋 Copy JSON</button>'
-    + '<textarea id="exp-text" readonly spellcheck="false">' + esc(exportData()) + '</textarea></div></div>';
+  const w = S.expWhat || 'all', txt = exportText();
+  const chip = (k, label) => '<button class="xchip' + (w === k ? ' on' : '') + '" ' + act(() => { S.expWhat = k; renderLayer(); }) + '>' + label + '</button>';
+  const close = act(() => { S.exp = false; try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {} render(); });
+  return '<div class="show exp' + (S.expWhat ? ' still' : '') + '" role="dialog" aria-modal="true" aria-label="Export"><div class="bar"><button ' + close + '>Close</button></div>'
+    + '<div class="body"><h2 class="mincho" style="margin:0;font-size:28px">Export</h2>'
+    + '<p style="margin:0;color:var(--muted)">Includes your choices and ticks from this phone. A part (a day, the packing list…) exports as an update file: open it in Waycraft to merge it into a trip, or give it to an AI to change.</p>'
+    + '<div class="xchips">' + chip('all', 'Whole trip') + chip('bookings', 'Bookings') + ((TRIP.packing || []).length ? chip('packing', 'Packing list') : '') + '</div>'
+    + '<div class="xchips">' + days.map(d => chip('day:' + d.date, (d.emoji ? d.emoji + ' ' : '') + dp(d.date).d + ' ' + dp(d.date).mo)).join('') + '</div>'
+    + '<div class="xbtns"><button class="bigbtn" ' + act(() => { const t = document.getElementById('exp-text'); try { navigator.clipboard.writeText(t.value).then(() => flash('Copied'), () => { t.select(); flash('Selected: copy it'); }); } catch (e) { t.select(); flash('Selected: copy it'); } }) + '>📋 Copy</button>'
+    + (NATIVE && NATIVE.shareText ? '<button class="bigbtn sec" ' + act(() => nat('shareText', exportName(), exportText())) + '>📤 Share</button>'
+       : '<a class="bigbtn sec" download="' + esc(exportName()) + '" href="data:application/json;charset=utf-8,' + encodeURIComponent(txt) + '">⇩ Save file</a>')
+    + '</div><textarea id="exp-text" readonly spellcheck="false">' + esc(txt) + '</textarea></div></div>';
+}
+/* Opening a file from inside the app: a whole trip replaces this one, an update file merges into it. */
+function openTripFile(text) {
+  const p = WC.parse(text);
+  if (p.err) return set({ impErrs: p.err });
+  let next, msg;
+  if (WC.isPatch(p.o)) {
+    const r = WC.applyPatch(TRIP, p.o);
+    if (r.errs) return set({ impErrs: ['The update was not applied:'].concat(r.errs) });
+    next = r.trip; msg = 'Updated: ' + r.changes.join(', ');
+  } else {
+    const errs = WC.checkTrip(p.o);
+    if (errs.length) return set({ impErrs: errs });
+    next = p.o; msg = 'Trip loaded';
+  }
+  try { localStorage.setItem('trip-data', JSON.stringify(next)); sessionStorage.setItem('wc-msg', msg); } catch (e) {}
+  location.reload();
+}
+function pickFile() {
+  if (NATIVE) return nat('pickTrip');
+  const i = document.createElement('input'); i.type = 'file'; i.accept = '.json,application/json';
+  i.onchange = () => { const f = i.files[0]; if (!f) return; const r = new FileReader(); r.onload = () => openTripFile(r.result); r.readAsText(f); };
+  i.click();
+}
+function impErrHtml() {
+  if (!S.impErrs) return '';
+  return '<div class="show exp" role="dialog" aria-modal="true" aria-label="File problems"><div class="bar"><button ' + act(() => set({ impErrs: null })) + '>Close</button></div>'
+    + '<div class="body"><h2 class="mincho" style="margin:0;font-size:26px">That file has problems</h2><ul class="xerr">' + S.impErrs.slice(0, 30).map(x => '<li>' + esc(x) + '</li>').join('') + '</ul>'
+    + '<p style="margin:0;color:var(--muted)">Nothing was changed. Paste these lines back to the AI and ask it to fix them.</p></div></div>';
 }
 function simSet(date, min) {
   if (date == null) { SIM = null; try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {} }
@@ -1090,9 +1144,11 @@ document.addEventListener('keydown', e => {
   const C = clock(), cur = S.dayIdx != null ? S.dayIdx : Math.max(0, C.todayIdx);
   if (e.key === 'ArrowRight') goDay(cur + 1, 'l'); else if (e.key === 'ArrowLeft') goDay(cur - 1, 'r');
 });
-window.__back = () => { if (S.show) { set({ show: null }); return true; } if (S.sheet) { set({ sheet: null }); return true; } if (S.sos) { set({ sos: null }); return true; } if (S.story) { set({ story: null }); return true; } if (S.exp) { set({ exp: null }); return true; } if (S.tab !== 'day') { set({ tab: 'day' }); return true; } return false; };
+window.__back = () => { if (S.impErrs) { set({ impErrs: null }); return true; } if (S.show) { set({ show: null }); return true; } if (S.sheet) { set({ sheet: null }); return true; } if (S.sos) { set({ sos: null }); return true; } if (S.story) { set({ story: null }); return true; } if (S.exp) { set({ exp: null }); return true; } if (S.tab !== 'day') { set({ tab: 'day' }); return true; } return false; };
 setInterval(() => { if (S.tab === 'day' && !S.sheet && !S.show && !S.story && !S.exp) render(); }, 60000);
 render();
 checkHash();
 syncNative();
+if (window.__WC_ERRS) set({ impErrs: window.__WC_ERRS });
+try { const m = sessionStorage.getItem('wc-msg'); if (m) { sessionStorage.removeItem('wc-msg'); setTimeout(() => flash(m), 400); } } catch (e) {}
 </script>
