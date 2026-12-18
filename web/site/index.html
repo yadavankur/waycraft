@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Waycraft · Build with A·I</title>
+<meta name="description" content="Waycraft is an offline trip app. Plan your trip with any AI chat, load the file, and travel with leave times, bookings and emergency numbers in your pocket.">
+<meta property="og:title" content="Waycraft · Build with A·I">
+<meta property="og:description" content="Automate what I decide. Plan a trip with any AI chat; the app shows it, offline.">
+<meta property="og:image" content="brand/banner.png">
+<link rel="icon" href="app/icon.png" type="image/png">
+<link rel="alternate" type="text/markdown" href="docs/TRIP_FORMAT.md" title="Trip format">
+<style>
+:root { --navy: #0F2242; --ink: #1F2A44; --paper: #FFFDF8; --washi: #F4EEE2; --blue: #4FC3F7; --coral: #FF8A80; --body: #3d4559; --line: #e2d9c8; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--washi); color: var(--ink); font: 18px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+a { color: #1565C0; }
+.hero { background: var(--navy); }
+.hero svg { display: block; width: 100%; height: auto; max-width: 1200px; margin: 0 auto; }
+main { max-width: 760px; margin: 0 auto; padding: 8px 20px 60px; }
+h2 { font-size: 28px; margin: 40px 0 10px; }
+.lead { font-size: 20px; color: var(--body); }
+.app { display: flex; align-items: center; gap: 16px; margin: 28px 0 0; }
+.app img { width: 72px; height: 72px; border-radius: 18px; box-shadow: 0 4px 16px rgba(31,42,68,.15); }
+.app b { font-size: 26px; display: block; }
+.app span { color: var(--body); }
+ol.steps { list-style: none; counter-reset: s; padding: 0; margin: 16px 0; display: grid; gap: 12px; }
+ol.steps li { counter-increment: s; background: var(--paper); border: 2px solid var(--line); border-radius: 18px; padding: 16px 18px 16px 64px; position: relative; }
+ol.steps li::before { content: counter(s); position: absolute; left: 16px; top: 14px; width: 34px; height: 34px; border-radius: 50%; background: var(--navy); color: #fff; font-weight: 800; display: grid; place-items: center; }
+ol.steps b { display: block; font-size: 19px; }
+.btns { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
+.btn { appearance: none; border: 0; cursor: pointer; font-family: inherit; font-weight: 700; font-size: 17px; line-height: 1.1; padding: 14px 18px; border-radius: 14px; text-decoration: none; display: inline-flex; align-items: center; gap: 8px; }
+.btn.main { color: #fff; border: 3px solid transparent; background: linear-gradient(var(--navy), var(--navy)) padding-box, linear-gradient(90deg, var(--blue), var(--coral)) border-box; }
+.btn.sec { background: var(--paper); color: var(--ink); border: 2px solid var(--line); }
+.ok { color: #2E7D32; font-weight: 700; font-size: 15px; min-height: 1.2em; }
+details { background: var(--paper); border: 2px solid var(--line); border-radius: 16px; padding: 12px 16px; margin: 12px 0; }
+summary { cursor: pointer; font-weight: 700; }
+pre { white-space: pre-wrap; word-break: break-word; font: 14px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; background: #f7f2e8; border-radius: 10px; padding: 12px; }
+.links { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; padding: 0; list-style: none; }
+.links a { display: block; background: var(--paper); border: 2px solid var(--line); border-radius: 14px; padding: 12px 14px; text-decoration: none; color: var(--ink); }
+.links small { display: block; color: var(--body); font-size: 14px; }
+#format { font-size: 16px; }
+#format table { border-collapse: collapse; width: 100%; font-size: 14px; display: block; overflow-x: auto; }
+#format th, #format td { border: 1px solid var(--line); padding: 6px 8px; text-align: left; vertical-align: top; }
+#format code { font-size: 13px; background: #f1ead9; padding: 1px 4px; border-radius: 4px; }
+#format pre code { background: none; padding: 0; }
+.why { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
+.why div { background: var(--paper); border: 2px solid var(--line); border-radius: 16px; padding: 14px 16px; }
+.why b { display: block; }
+.ai-a { color: var(--blue); font-weight: 800; } .ai-i { color: var(--coral); font-weight: 800; font-style: italic; }
+footer { text-align: center; padding: 30px 20px 50px; color: var(--body); }
+footer .tag { font-size: 22px; color: var(--ink); }
+</style>
+</head>
+<body>
+<header class="hero">{{BANNER}}</header>
+<main>
+  <div class="app"><img src="app/icon.png" alt=""><div><b>Waycraft</b><span>An offline trip app for Android and the web.</span></div></div>
+  <p class="lead">You plan the trip with any AI chat. Waycraft shows it, day by day: when to leave, how to get there, what's booked, door codes, a diet card to show staff, and emergency numbers. No account, no server, and no AI inside the app.</p>
+
+  <h2 id="plan">Plan a trip with <span class="ai-a">A</span>·<span class="ai-i">I</span></h2>
+  <ol class="steps">
+    <li><b>Copy the prompt</b>It tells the AI exactly how a Waycraft trip file works.
+      <div class="btns">
+        <button class="btn main" id="copy-full">📋 Copy prompt</button>
+        <button class="btn sec" id="copy-short">🔗 Copy short prompt</button>
+      </div>
+      <div class="ok" id="copied" role="status"></div>
+      <small>Use the short one only with an AI that can open links. The full one works anywhere, including local models.</small>
+    </li>
+    <li><b>Paste it into any AI chat</b>ChatGPT, Gemini, Claude, Copilot or a model on your own computer. Answer its questions and change the plan until it's right. It writes the file only when you say so.</li>
+    <li><b>Save what it gives you as a <code>.json</code> file</b>Copy the code block into a file called something like <code>my-trip.json</code>.</li>
+    <li><b>Open it in Waycraft</b>On Android: open or share the file and choose Waycraft. In a browser: <a href="app/">open the web app</a> and choose the file, or paste it. If anything is wrong, the app lists each problem; paste the list back to the AI.</li>
+  </ol>
+  <details><summary>Read the prompt</summary><pre id="prompt-text">Loading…</pre></details>
+
+  <h2>Why it's built this way</h2>
+  <div class="why">
+    <div><b>Decisions stay yours</b>The AI drafts; you approve every day before a file exists.</div>
+    <div><b>The docs are the interface</b>This page and one markdown file are all an AI needs. Change the doc, and every AI is up to date. No app update.</div>
+    <div><b>Private by default</b>Your trip lives in one file on your phone. Booking refs and door codes never touch a server.</div>
+    <div><b>Works offline</b>Once the file is loaded, the app needs no signal.</div>
+  </div>
+
+  <h2>For AIs and developers</h2>
+  <ul class="links">
+    <li><a href="docs/TRIP_FORMAT.md">📄 TRIP_FORMAT.md<small>Every field, with examples</small></a></li>
+    <li><a href="docs/trip.schema.json">🧩 trip.schema.json<small>JSON Schema (2020-12)</small></a></li>
+    <li><a href="docs/sample-trip.json">🗺️ sample-trip.json<small>A complete made-up trip</small></a></li>
+    <li><a href="llms.txt">🤖 llms.txt<small>Where an AI should start</small></a></li>
+    <li><a href="app/">📱 Web app<small>Same app as Android, in a browser</small></a></li>
+    <li><a id="repo" href="#">💻 Source code<small>GitHub</small></a></li>
+  </ul>
+
+  <h2>The trip format</h2>
+  <div id="format"><p>Loading…</p></div>
+</main>
+<footer>
+  <div class="tag"><span class="ai-a">A</span>utomate what <span class="ai-i">I</span> decide.</div>
+</footer>
+<script src="vendor/marked.min.js"></script>
+<script>
+(function () {
+  var base = new URL('./', location.href).href;
+  var m = /^([^.]+)\.github\.io$/.exec(location.hostname), seg = location.pathname.split('/').filter(Boolean)[0];
+  var repo = document.getElementById('repo');
+  if (m && seg) repo.href = 'https://github.com/' + m[1] + '/' + seg; else repo.parentNode.remove();
+  var prompt = '', format = '';
+  function get(u) { return fetch(u, { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); }); }
+  Promise.all([get('docs/PROMPT.md'), get('docs/TRIP_FORMAT.md')]).then(function (t) {
+    prompt = t[0].split('{{BASE}}').join(base); format = t[1];
+    document.getElementById('prompt-text').textContent = prompt;
+    var el = document.getElementById('format');
+    if (window.marked) el.innerHTML = marked.parse(format.replace(/^# .*\n/, ''));
+    else el.innerHTML = '<pre></pre>', el.firstChild.textContent = format;
+  }).catch(function () { document.getElementById('prompt-text').textContent = 'Could not load the prompt.'; });
+  function copy(text, label) {
+    var done = function () { document.getElementById('copied').textContent = '✓ ' + label + ' copied. Paste it into your AI chat.'; };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, fallback); else fallback();
+    function fallback() { var t = document.createElement('textarea'); t.value = text; document.body.appendChild(t); t.select(); try { document.execCommand('copy'); done(); } catch (e) {} t.remove(); }
+  }
+  document.getElementById('copy-full').addEventListener('click', function () {
+    copy(prompt + '\n\n---\n\n' + format, 'Prompt with the full format');
+  });
+  document.getElementById('copy-short').addEventListener('click', function () { copy(prompt, 'Short prompt'); });
+})();
+</script>
+</body>
+</html>

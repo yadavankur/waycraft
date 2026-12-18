@@ -1,0 +1,9 @@
+# Waycraft
+
+> Waycraft is an offline trip app (Android and web). It has no AI inside: it displays one JSON trip file.
+> To help someone plan a trip, interview them, agree a day-by-day plan, then write that file.
+
+- [Prompt](docs/PROMPT.md): how to run the conversation and the rules (never invent booking refs, codes or phone numbers)
+- [Trip format](docs/TRIP_FORMAT.md): every field, with examples
+- [JSON Schema](docs/trip.schema.json): for checking the output
+- [Sample trip](docs/sample-trip.json): a complete made-up trip

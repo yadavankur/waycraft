@@ -4,7 +4,7 @@ name: Web app (GitHub Pages)
 on:
   push:
     branches: [main]
-    paths: ['web/**', '.github/workflows/pages.yml']
+    paths: ['web/**', 'docs/**', 'brand/**', 'trips/sample-trip.json', '.github/workflows/pages.yml']
   workflow_dispatch:
 
 permissions: { contents: read, pages: write, id-token: write }

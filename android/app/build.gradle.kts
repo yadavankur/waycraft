@@ -8,6 +8,10 @@ plugins {
 // The dev key is public: fine for personal sideloading, not for publishing.
 val ksFile = System.getenv("KEYSTORE_FILE")
 
+// The "Build with A·I" page is this repo's GitHub Pages site. CI knows the repo, so the address is never written in the code.
+val docsUrl = System.getenv("GITHUB_REPOSITORY")?.split("/")?.takeIf { it.size == 2 }
+    ?.let { (owner, repo) -> "https://${owner.lowercase()}.github.io/$repo/" } ?: ""
+
 android {
     namespace = "app.waycraft"
     compileSdk = 35
@@ -18,6 +22,7 @@ android {
         targetSdk = 35
         versionCode = (System.getenv("GITHUB_RUN_NUMBER") ?: "1").toInt()
         versionName = "1.0." + (System.getenv("GITHUB_RUN_NUMBER") ?: "0")
+        buildConfigField("String", "DOCS_URL", "\"$docsUrl\"")
     }
 
     signingConfigs {
@@ -48,6 +53,7 @@ android {
         targetCompatibility = JavaVersion.VERSION_17
     }
     kotlinOptions { jvmTarget = "17" }
+    buildFeatures { buildConfig = true }
 }
 
 dependencies {

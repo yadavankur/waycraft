@@ -42,6 +42,8 @@ a { color: var(--shu); }
 /* Trip header, day 1 only */
 .trip { color: #FFFDF8; padding: calc(22px + env(safe-area-inset-top, 0px)) 20px 22px; display: flex; gap: 16px; align-items: center; }
 .trip .kanji { font-family: var(--mincho); font-weight: 800; font-size: 64px; line-height: 1; color: #F2D9A0; letter-spacing: .02em; }
+.trip.long { flex-direction: column; align-items: flex-start; gap: 8px; }
+.trip.long .kanji { font-size: clamp(40px, 13vw, 64px); overflow-wrap: anywhere; }
 .trip .name { font-family: var(--mincho); font-weight: 800; font-size: 30px; line-height: 1.1; }
 .trip .meta { font-size: 17px; font-weight: 600; opacity: .95; margin-top: 4px; }
 .trip .hint { font-size: 15px; margin-top: 6px; color: #F2D9A0; font-weight: 600; }
@@ -538,7 +540,7 @@ rt { padding: 0 .1em; }
 <div id="layer"></div>
 
 <script type="text/x-app" id="app-src">
-const TRIP = window.__TRIP;
+const TRIP = window.__TRIP; ['flights', 'stays', 'bookings', 'packing', 'contacts'].forEach(k => { if (!Array.isArray(TRIP[k])) TRIP[k] = []; }); TRIP.days.forEach(d => { if (!Array.isArray(d.stops)) d.stops = []; }); TRIP.trip.travellers = TRIP.trip.travellers || [];
 const FOOD = TRIP.food || {};
 const ICON = __ICONS__;
 const RUBY = Object.assign({ ja: {}, zh: {}, sja: {}, szh: {}, hja: {}, hd: {} }, TRIP.readings || {});
@@ -644,7 +646,7 @@ function viewDay() {
   const isT = selIdx === todayIdx, isPast = todayIdx >= 0 ? selIdx < todayIdx : !C.before;
   let h = '';
   if (selIdx === 0) {
-    h += '<header class="trip wave"><div class="kanji">' + esc(UI.hero || '') + '</div><div><div class="name">' + esc(D.trip.name) + ' trip</div>' + countdown(C) + '<div class="hint">Swipe left or right to change days →</div></div></header>';
+    h += '<header class="trip wave' + ([...(UI.hero || '')].length > 3 ? ' long' : '') + '"><div class="kanji">' + esc(UI.hero || '') + '</div><div><div class="name">' + esc(D.trip.name) + ' trip</div>' + countdown(C) + '<div class="hint">Swipe left or right to change days →</div></div></header>';
   }
   h += '<div class="strip">' + days.map((d, i) => { const q = dp(d.date); const cls = i === todayIdx ? 'today' : i === selIdx ? 'sel' : (todayIdx >= 0 ? i < todayIdx : !C.before) ? 'past' : ''; return '<button class="' + cls + '" ' + act(() => goDay(i, i > selIdx ? 'l' : 'r')) + ' aria-label="' + q.long + '"><span class="wk">' + q.wk + '</span><span class="num">' + q.d + (d.emoji && i !== selIdx ? '<i class="de">' + d.emoji + '</i>' : '') + '</span></button>'; }).join('') + '</div>';
   h += '<div id="dayview" class="' + (S.slide === 'l' ? 'slide-l' : S.slide === 'r' ? 'slide-r' : '') + '">';
@@ -698,7 +700,7 @@ function viewDay() {
   const n = day.night || {};
 
   const nd = days[selIdx + 1];
-  if (n.kind === 'flight' || !nd) h += '<button class="night wave" ' + act(() => set({ tab: 'flights' })) + '><span class="ne">✈️</span><span class="nt">' + esc(n.label || 'Overnight flight') + '</span>' + icon('ChevronRight', 22) + '</button>';
+  if (n.kind === 'flight' || (!nd && D.flights.length)) h += '<button class="night wave" ' + act(() => set({ tab: 'flights' })) + '><span class="ne">✈️</span><span class="nt">' + esc(n.label || 'Overnight flight') + '</span>' + icon('ChevronRight', 22) + '</button>';
   else { const al = (nd.alerts || []).find(a => a.type === 'alarm'), lv = (nd.alerts || []).find(a => a.type !== 'alarm');
     if (NATIVE && isT && al) h += '<button class="alarmset" ' + act(() => { nat('setAlarm', hm(al.time), (nd.title || 'Trip') + ': ' + (al.label || 'Get up')); flash('Alarm set for ' + fmt(al.time)); }) + '>⏰ Set a phone alarm for ' + fmt(al.time) + '</button>';
     h += '<button class="night wave" ' + act(() => goDay(selIdx + 1, 'l')) + '><span class="ne">🌙</span><span class="nt">' + (al ? 'Tomorrow, get up at <b>' + fmt(al.time) + '</b>' : 'Tomorrow: ' + esc(nd.title)) + (lv ? '<small>' + esc(lv.label) + ' at ' + fmt(lv.time) + '</small>' : '') + '</span>' + icon('ChevronRight', 22) + '</button>'; }

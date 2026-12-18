@@ -1,0 +1,248 @@
+# Waycraft trip format
+
+A trip is **one JSON file**. The Waycraft app (Android or web) opens it and shows a day-by-day plan with leave times, bookings, stays, flights, a diet card, emergency numbers and a packing list. Nothing else is needed: no account, no server, no AI inside the app.
+
+This document is written so that **any AI chat can read it and produce a valid trip file**. A machine-readable schema is in [`trip.schema.json`](trip.schema.json), and a complete example is [`sample-trip.json`](../trips/sample-trip.json).
+
+---
+
+## Rules that matter most
+
+1. Output **one JSON object**. No comments, no trailing commas.
+2. Dates are `YYYY-MM-DD`. Times are 24-hour `HH:MM` in **local time where that stop happens**. Timestamps are `YYYY-MM-DDTHH:MM`.
+3. Every stop needs a **unique `id`** across the whole file (including stops inside choices), plus `time`, `title`, `type` and `slot`.
+4. **Never invent** booking references, door codes, PINs, phone numbers or seat numbers. Leave the field out. If something still has to be booked, set its `status` to `"tbd"`.
+5. Use real, current opening hours and travel times where you can check them. Say in a stop's `note` when something is unconfirmed.
+6. `travel` on a stop means *how you get to this stop from the previous one*. The app turns it into a "Leave at …" row.
+7. Fields ending in `Ja` (`titleJa`, `lineJa`, `frmJa` …) and `places.*.ja` hold the **name in the local script**, for whatever country it is (Japanese, Thai, Vietnamese, Spanish…). The suffix is historical; it is not Japan-only.
+8. Optional means optional: leave a field out rather than filling it with empty strings.
+
+---
+
+## Top level
+
+| Field | Type | Required | What it is |
+|---|---|---|---|
+| `id` | string | yes | Short unique id, e.g. `"lisbon-2027"` |
+| `stateKey` | string | yes | Where the app keeps ticks and choices on the phone. Use `"waycraft-" + id` |
+| `trip` | object | yes | Name, dates, travellers (below) |
+| `ui` | object | yes | Language, time zone and local labels (below) |
+| `days` | array | yes | One entry per day, in order (below) |
+| `flights` | array | no | Flights, with legs |
+| `stays` | array | no | Hotels and apartments |
+| `bookings` | array | no | Tickets, tours, transport passes, restaurant bookings |
+| `places` | object | no | "Show this to a local" cards: names in local script + nearest stations |
+| `packing` | array | no | Packing list in groups |
+| `food` | object | no | Diet cards, one per language |
+| `sos` | object | no | Emergency numbers per country |
+| `contacts` | array | no | Friends' phone numbers for the SOS screen |
+
+### `trip`
+```json
+{ "name": "Lisbon", "start": "2027-04-02", "end": "2027-04-06",
+  "homeTimezone": "Australia/Sydney", "destinationTimezone": "Europe/Lisbon",
+  "travellers": ["Alex", "Sam"] }
+```
+Time zones are IANA names (`Asia/Tokyo`, `Europe/Paris`).
+
+### `ui`
+| Field | What it is |
+|---|---|
+| `appTitle` | Title at the top of the app |
+| `hero` | Big word on the first day, usually the city |
+| `lang` | Local language code: `ja`, `zh`, `es`, `vi`, `th`, `fr`… Use `en` if there's no language barrier |
+| `langName` | `"Japanese"` |
+| `timezone` | Default IANA time zone for the trip |
+| `cuisine` | Local cuisine word, used in food labels: `"Japanese"` |
+| `stamp` | `"number"` (shows "Day 2") or `"kanji"` (shows 二日目, Japan only) |
+| `stampWord` | Word for "Day" in the local language, used with `"number"`: `"Día"` |
+| `guestLine` | Name line to show at check-in desks, in local script |
+| `phoneHint` | Country phone prefix hint: `"+81 …"` |
+| `eatNote` | One line about local eating times or habits |
+| `askTheWay` | `false` hides the "ask the way" cards |
+| `local` | Translated labels and phrases (below) |
+
+`ui.local` keys (all strings, all optional, in the local language): `welcomeHome`, `lookFor`, `bookings`, `flights`, `food`, `packing`, `bookAhead`, `booked`, `optional`, `payOnDay`, `wantToGo` ("I want to go here."), `showWay` ("Could you show me the way?"), `whereLift` ("Where is the lift?"), `nearestStation` ("Nearest station: "), `listSep` (list separator, e.g. `"、"` or `", "`), `phone` ("Phone: "), `haveRes` ("I have a reservation."), `bookingNo` ("Booking number: "), `party` ("Party: "), `thanks` ("Thank you.").
+
+---
+
+## Days
+
+```json
+{ "date": "2027-04-03", "title": "Sintra palaces", "emoji": "🏰",
+  "tz": "Europe/Lisbon",
+  "alerts": [ { "type": "alarm", "time": "07:00", "label": "Get up" } ],
+  "stops": [ … ],
+  "choice": { … },
+  "night": { "kind": "stay", "stayId": "hotel" } }
+```
+
+| Field | What it is |
+|---|---|
+| `date` | `YYYY-MM-DD`, required |
+| `title` | Short theme of the day, required |
+| `titleJa` | Title in local script (optional) |
+| `emoji` | One emoji shown in the date strip |
+| `tz` | Time zone for this day if different from `ui.timezone` (travel days) |
+| `alerts` | `type: "alarm"` = wake-up (becomes "Tomorrow, get up at…"). Any other `type` (e.g. `"leave"`) = a reminder 10 min before `time` |
+| `stops` | The plan, see below |
+| `choice` | An either/or for part of the day, see below |
+| `night` | Where the night is spent: `{ "kind": "stay", "stayId": "…" }`, or `{ "kind": "flight", "label": "Overnight flight to Sydney" }` |
+
+### Stops
+
+```json
+{ "id": "d2-3", "slot": "noon", "time": "13:30", "title": "Pena Palace",
+  "type": "sight", "emoji": "🏰",
+  "travel": { "mode": "bus", "minutes": 20, "bufferMinutes": 10 },
+  "placeId": "pena", "bookingId": "pena-tickets", "timed": "13:30–14:00",
+  "about": "A hilltop palace painted red and yellow, built as a royal summer home.",
+  "lookFor": ["The Triton arch", "The view to the coast from the walls"],
+  "links": [ { "label": "Parques de Sintra", "sub": "parquesdesintra.pt", "emoji": "🌐", "url": "https://www.parquesdesintra.pt/en/" } ] }
+```
+
+| Field | Required | What it is |
+|---|---|---|
+| `id` | yes | Unique across the file, e.g. `"d2-3"` |
+| `time` | yes | Arrival / start time, `HH:MM` |
+| `title` | yes | Name of the place or activity (no verbs needed: "Pena Palace", not "Visit Pena Palace") |
+| `type` | yes | One of `sight`, `walk`, `food`, `shop`, `hotel`, `checkout`, `rest`, `train`, `bus`, `taxi`, `flight`, `layover` |
+| `slot` | yes | `morning`, `noon` (afternoon) or `evening`. Decides the section it's drawn in |
+| `emoji` | | One emoji for the stop |
+| `titleJa` | | Name in local script, so you can show it or match signs |
+| `travel` | | Getting **here** from the previous stop: `mode` (`walk`, `train`, `bus`, `taxi`), `minutes` (door to door), `bufferMinutes` (spare time). Leave time = `time − minutes − bufferMinutes` |
+| `route` | | Step-by-step legs for `travel`, see below |
+| `about` | | 1–2 sentences: why go, what it is |
+| `lookFor` | | 2–4 short things to look for there |
+| `note` | | Practical note (closures, what to bring, "unconfirmed") |
+| `warn` | | A red warning on the travel row ("Station is packed after closing, allow 30 min") |
+| `status` | | `booked`, `tbd` (must book ahead, shown with a red border), `optional`, `pay-on-day`, `free` (no ticket needed). Usually comes from the linked booking instead |
+| `bookingId` | | Links the stop to an item in `bookings` (shows its status, ref and links) |
+| `stayId` | | Links to an item in `stays` (check-in, checkout, door codes) |
+| `flightLeg` | | Links the stop to a flight leg by its flight number, e.g. `"TP123"` (shows the flight's status and ref) |
+| `placeId` | | Links to `places`, adds a "show this to a local" card |
+| `timed` | | A fixed entry slot, `"HH:MM–HH:MM"`. Shows a clock badge and a reminder 15 min before |
+| `eat` | | Places to eat nearby, see below |
+| `story` | | `true`/`false`: include in Story mode (default: sights and walks only) |
+| `inPark` | | `true` when inside a theme park or venue: no leave row, eat list says "to eat" |
+| `tz` | | Time zone if different from the day's |
+
+**Leave rows:** the app adds "Leave at …" before a stop that has `travel`, except the day's first stop and stops right after a `train`/`bus`/`taxi` stop (the ride itself is the travel).
+
+#### `route` legs
+```json
+{ "mode": "train", "line": "Sintra Line", "lineJa": "Linha de Sintra",
+  "toward": "Sintra", "towardJa": "Sintra",
+  "frm": "Rossio", "frmJa": "Rossio", "to": "Sintra", "toJa": "Sintra",
+  "stops": 12, "mins": 40, "note": "Trains every 20 min" }
+```
+A walking leg can be just `{ "mode": "walk", "text": "Walk 5 min to the bus stop.", "mins": 5 }`. `showJa` / `showEn` add a "show this at the ticket counter" card.
+
+#### `eat`
+```json
+{ "name": "Café Saudade", "kind": "veg", "note": "Scones and soup, open 9–19", "q": "Cafe Saudade Sintra" }
+```
+`kind`: `veg` (vegetarian), `jp` (local cuisine, labelled with `ui.cuisine`), `both` (has both), `indian`. `q` is the Google Maps search text; `pid` is an optional Google place id.
+
+### Choices
+A choice offers two or more alternatives for part of a day. The chosen option's stops join the day's stops.
+```json
+{ "prompt": "Afternoon: beach or castle?", "selected": null,
+  "options": [
+    { "key": "beach", "label": "Cascais beach", "emoji": "🏖️",
+      "summary": "Train along the coast, swim, seafood.", "travel": "40 min by train",
+      "stops": [ { "id": "d3b-1", … } ] },
+    { "key": "castle", "label": "São Jorge castle", "emoji": "🏯", "summary": "…", "stops": [ … ] } ] }
+```
+
+---
+
+## Flights
+```json
+{ "id": "home", "direction": "return", "airline": "TAP", "status": "booked", "ref": "ABC123",
+  "seats": ["14A", "14B"],
+  "legs": [ { "flight": "TP123", "from": { "code": "LIS", "city": "Lisbon", "terminal": "1" },
+              "to": { "code": "LHR", "city": "London", "terminal": "2" },
+              "depart": "2027-04-06T10:05", "arrive": "2027-04-06T12:40", "duration": "2h 35m" } ],
+  "links": [] }
+```
+`direction`: `outbound` or `return`. `depart`/`arrive` are local times at each airport. `seats` lines up with `trip.travellers`; use `null` for unknown.
+
+## Stays
+```json
+{ "id": "hotel", "name": "Casa do Rio", "area": "Alfama", "checkIn": "2027-04-02", "checkOut": "2027-04-06",
+  "checkInTime": "15:00", "checkOutTime": "11:00", "status": "booked", "ref": "…",
+  "address": "Rua …, Lisboa", "addressEn": "…", "phone": "…", "room": "3B",
+  "codes": [ ["Front door", "0000", "🚪"], ["Key box", "0000", "🔑"] ],
+  "steps": ["Ring 3B, wait for the buzz", "Lift to floor 3"],
+  "house": ["Quiet after 22:00", "Leave keys on the table"],
+  "links": [], "placeId": "hotel" }
+```
+`codes` are `[label, value, emoji]`. Only include codes the traveller gave you.
+
+## Bookings
+```json
+{ "id": "pena-tickets", "title": "Pena Palace tickets", "type": "ticket", "status": "tbd",
+  "date": "2027-04-03", "provider": "Official site", "ref": "…",
+  "slots": [ ["Entry", "13:30–14:00"] ], "notes": "Timed entry, sells out on weekends.", "links": [ … ] }
+```
+`type`: `ticket`, `transport`, `dining`, `luggage`, `other`. `status`: `booked`, `tbd` (book ahead), `optional`, `pay-on-day`.
+
+## Places ("show this to a local")
+```json
+"places": { "pena": { "ja": "Palácio Nacional da Pena", "en": "Pena Palace",
+  "address": "Estrada da Pena, Sintra", "place": "…", "placeEn": "…", "floorAsk": false,
+  "stations": [ ["Sintra", "Sintra station, then bus 434"] ] } }
+```
+`ja` = name in local script (big text), `en` = English. `stations` are `[local name, English]`. `place`/`placeEn` = building or mall the place is inside; `floorAsk: true` adds "Where is the lift?".
+
+## Packing
+```json
+[ { "group": "Documents", "emoji": "📄", "items": [ { "id": "p1", "label": "Passports", "qty": 2, "packed": false } ] } ]
+```
+
+## Food (diet cards)
+Keyed by language code, one card per language you'll need. Leave `food` out if nobody has a dietary need.
+```json
+"food": { "pt": {
+  "lang": "pt", "flag": "🇵🇹", "tab": "Portugal", "tabEn": "Portugal",
+  "where": "For restaurants and cafés",
+  "okTitle": "Posso comer", "noTitle": "Não posso comer", "okEn": "Can eat. Eggs are fine!",
+  "egg": { "local": "Ovos estão bem!", "en": "Eggs are fine!" },
+  "hero": [ ["no", "Sem carne."], ["no", "Sem peixe."] ], "heroEn": "No meat. No fish. Eggs OK.",
+  "staff": { "local": "…", "roman": "", "en": "I don't eat meat, fish or meat/fish stock. Eggs are fine." },
+  "ask": { "local": "…", "roman": "", "en": "Is the stock vegetable?" },
+  "thanks": { "local": "Obrigado!", "en": "Thank you!" },
+  "ok": [ ["🥚", "Ovo", "Egg"] ],
+  "no": [ ["🥩", "Carne", "Meat"], ["🐟", "Peixe", "Fish"] ],
+  "dishes": [ { "e": "🍲", "en": "Vegetable soup", "local": "Sopa de legumes", "roman": "",
+               "askL": "…", "askE": "Made without meat stock?", "not": [ ["Chouriço", "chorizo"] ] } ],
+  "skip": [ ["🐟", "Bacalhau", "Salt cod"] ],
+  "phrases": [ { "label": "Ordering", "items": [ ["❓", "…", "", "Is there meat in this?"] ] } ] } }
+```
+`roman` is the romanised reading for non-Latin scripts (leave `""` for Latin scripts). Phrase items are `[emoji, local, roman, English]`.
+
+## SOS
+```json
+"sos": { "countries": [ { "key": "pt", "flag": "🇵🇹", "name": "Portugal", "lang": "pt",
+    "from": "2027-04-02", "to": "2027-04-06", "primary": true,
+    "groups": [ ["Emergency", [ ["🆘", "All emergencies", "112", "112", "Police, ambulance, fire"] ] ] ],
+    "show": [ ["🚑", "Ambulância", "Ambulance"], ["🏥", "Hospital", "Hospital"] ] } ],
+  "footer": "Your stay: Casa do Rio, Rua … Lisboa." }
+```
+Group rows are `[emoji, name, number to dial, number to display, note]`. `from`/`to` pick which country tab opens by date (`toTime` ends it at a time on the last day). Use only verified official numbers.
+
+## Contacts
+```json
+"contacts": [ { "n": "Sam (mobile)", "p": "+61 400 000 000" } ]
+```
+
+---
+
+## Reading aids (optional)
+
+For non-Latin scripts the app can show readings above names (romaji/hiragana for Japanese, pinyin for Chinese). These are added by `tools/pack_trip.py`, which writes a `.packed.json`. A trip without them works fine, just without the readings.
+
+## When the app says a file is wrong
+
+The import screen lists each problem with its location, e.g. `days[2].stops[1]: missing "time"`. Paste those lines back to the AI and ask it to fix only those and output the whole JSON again.

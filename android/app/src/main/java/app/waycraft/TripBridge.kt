@@ -53,6 +53,10 @@ class TripBridge(private val act: MainActivity) {
     @JavascriptInterface
     fun importTrip(text: String) = act.runOnUiThread { act.importText(text) }
 
+    /** Address of the "Build with A·I" page (empty in local builds). */
+    @JavascriptInterface
+    fun docsUrl(): String = BuildConfig.DOCS_URL
+
     @JavascriptInterface
     fun pickTrip() = act.runOnUiThread { act.pickTripFile() }
 }
