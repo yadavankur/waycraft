@@ -263,7 +263,7 @@ window.WC = (function () {
     }
     if (opt.errs) showErrs(opt.errs);
     function take(t) {
-      var p = parse(t), list = p.err || (WC.isPatch(p.o) ? ['this is an update for part of a trip (a day, the packing list…). Load the whole trip first, then open the update from the Packing tab.'] : checkTrip(p.o));
+      var p = parse(t), list = p.err || (WC.isPatch(p.o) ? ['this is an update for part of a trip (a day, the packing list…). Load the whole trip first, then open the update from the Pack tab.'] : checkTrip(p.o));
       if (list.length) { showErrs(list); err.scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
       if (window.Native && window.Native.importTrip) { window.Native.importTrip(t); return; }
       try { localStorage.setItem('trip-data', t); } catch (e) {}

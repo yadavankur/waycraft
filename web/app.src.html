@@ -254,6 +254,9 @@ html.hc .pill.timed { background: #fff; color: #000; border: 2px solid #000; }
 .phr span { display: block; font-size: 16px; }
 
 /* Packing */
+.pksec { display: flex; justify-content: space-between; align-items: baseline; margin: 22px 20px 0; font-size: 24px; }
+.pksec small { font: 700 15px/1 system-ui, sans-serif; color: var(--muted); }
+.pknote { display: block; font-size: 15px; font-weight: 500; color: var(--muted); margin-top: 2px; }
 .pk { display: flex; align-items: center; gap: 14px; padding: 12px 20px; border: 0; border-top: 1.5px solid var(--line-soft); width: 100%; background: transparent; text-align: left; cursor: pointer; font-size: 17px; font-weight: 600; }
 .pk .box { flex: none; width: 30px; height: 30px; border: 2.5px solid var(--ink); border-radius: 8px; display: flex; align-items: center; justify-content: center; background: var(--paper); color: #fff; }
 .pk.on .box { background: var(--green); border-color: var(--green); }
@@ -789,14 +792,28 @@ function viewFood() {
   return h + '<div style="height:16px"></div>';
 }
 
+/* Two lists in one tab. Before the outbound flight lands, "before you go" is on top; after that, "before you land" (home) is. */
+function landedOut() {
+  const n = tripNow(), out = D.flights.find(f => f.direction === 'outbound') || (D.flights.length > 1 ? D.flights[0] : null);
+  const at = out ? out.legs[out.legs.length - 1].arrive : days[0].date + 'T00:00', p = at.split('T');
+  return n.date > p[0] || (n.date === p[0] && n.min >= hm(p[1]));
+}
 function viewPacking() {
-  const all = (D.packing || []).flatMap(g => g.items), done = all.filter(it => S.packed[it.id] !== undefined ? S.packed[it.id] : !!it.packed).length;
-  let h = '<div class="ptitle"><span class="en">Packing</span><span class="ja" lang="' + UI.lang + '">' + esc(LX('packing')) + '</span>' + aaBtn() + '</div><p class="psub">' + done + ' of ' + all.length + ' packed</p><div class="progress"><i style="width:' + Math.round(done / all.length * 100) + '%"></i></div>';
-  (D.packing || []).forEach(g => {
-    h += '<div class="ghead">' + (g.emoji || '') + ' ' + esc(g.group) + '</div>';
-    g.items.forEach(it => { const c = S.packed[it.id] !== undefined ? S.packed[it.id] : !!it.packed; h += '<button class="pk' + (c ? ' on' : '') + '" role="checkbox" aria-checked="' + c + '" ' + act(() => set({ packed: Object.assign({}, S.packed, { [it.id]: !c }) })) + '><span class="box">' + (c ? icon('Check', 20, 3) : '') + '</span><span class="lbl">' + esc(it.label) + (it.qty ? ' ×' + it.qty : '') + '</span></button>'; });
+  const isOn = it => S.packed[it.id] !== undefined ? S.packed[it.id] : !!it.packed;
+  const all = (D.packing || []).flatMap(g => g.items), done = all.filter(isOn).length;
+  let h = '<div class="ptitle"><span class="en">Pack</span><span class="ja" lang="' + UI.lang + '">' + esc(LX('packing')) + '</span>' + aaBtn() + '</div><p class="psub">' + done + ' of ' + all.length + ' packed</p><div class="progress"><i style="width:' + Math.round(done / (all.length || 1) * 100) + '%"></i></div>';
+  const go = (D.packing || []).filter(g => g.when !== 'land'), land = (D.packing || []).filter(g => g.when === 'land');
+  const parts = [['Pack before you go', go], ['Pack before you land', land]];
+  if (landedOut()) parts.reverse();
+  parts.filter(x => x[1].length).forEach(([title, groups]) => {
+    const its = groups.flatMap(g => g.items);
+    if (land.length) h += '<h2 class="pksec mincho">' + title + '<small>' + its.filter(isOn).length + ' of ' + its.length + '</small></h2>';
+    groups.forEach(g => {
+      h += '<div class="ghead">' + (g.emoji || '') + ' ' + esc(g.group) + '</div>';
+      g.items.forEach(it => { const c = isOn(it); h += '<button class="pk' + (c ? ' on' : '') + '" role="checkbox" aria-checked="' + c + '" ' + act(() => set({ packed: Object.assign({}, S.packed, { [it.id]: !c }) })) + '><span class="box">' + (c ? icon('Check', 20, 3) : '') + '</span><span><span class="lbl">' + esc(it.label) + (it.qty ? ' ×' + it.qty : '') + '</span>' + (it.note ? '<small class="pknote">' + esc(it.note) + '</small>' : '') + '</span></button>'; });
+    });
   });
-  h += '<div style="padding:20px;text-align:center"><a href="#export" style="font-weight:800">⇩ Export trip JSON</a></div>';
+  h += '<div style="padding:20px;text-align:center"><a href="#export" style="font-weight:800">⇩ Export the trip, a day or a list</a></div>';
   if (NATIVE) h += '<div style="padding:0 20px 12px;text-align:center"><p class="psub" style="margin:0 0 8px">🔔 ' + (nat('reminderCount') || 0) + ' reminders scheduled on this phone</p><button class="bigbtn sec" ' + act(() => nat('testReminder')) + '>Send a test reminder</button></div>';
   h += '<div style="padding:0 20px 12px;text-align:center"><button class="bigbtn sec" ' + act(pickFile) + '>📂 Open a trip or an update</button>' + (NATIVE ? '' : '<button class="linkbtn" ' + act(() => { try { localStorage.removeItem('trip-data'); } catch (e) {} location.reload(); }) + '>Back to the start screen</button>') + '</div>';
   h += '<div style="padding:0 20px 20px;text-align:center"><button class="bigbtn sec" ' + act(() => simSet(days[0].date, 6 * 60)) + '>🕰️ Preview a day and time</button><p style="margin:8px 0 0;color:var(--muted);font-size:15px">See how the app looks at any moment of the trip. Or add <b>#at=' + days[0].date + 'T09:00</b> to the address.</p></div>';
@@ -942,7 +959,7 @@ function renderLayer() {
   const wantAwake = !!(S.show || S.sos); if (wantAwake !== awake) { awake = wantAwake; nat('keepAwake', awake); }
   document.getElementById('layer').innerHTML = storyHtml() + sheetHtml() + sosHtml() + showHtml() + exportHtml() + impErrHtml() + confirmHtml() + (S.toast ? '<div class="toast" role="status">' + esc(S.toast) + '</div>' : '');
 }
-const TABS = [['day', 'Day', 'CalendarDays'], ['bookings', 'Bookings', 'Ticket'], ['flights', 'Flights', 'Plane'], ['food', 'Food', 'UtensilsCrossed'], ['packing', 'Packing', 'Luggage']]
+const TABS = [['day', 'Day', 'CalendarDays'], ['bookings', 'Bookings', 'Ticket'], ['flights', 'Flights', 'Plane'], ['food', 'Food', 'UtensilsCrossed'], ['packing', 'Pack', 'Luggage']]
   .filter(t => (t[0] !== 'food' || Object.keys(FOOD).length) && (t[0] !== 'flights' || (TRIP.flights || []).length) && (t[0] !== 'packing' || (TRIP.packing || []).length));
 if (!TABS.some(t => t[0] === S.tab)) S.tab = 'day';
 function exportData() {
@@ -972,7 +989,7 @@ function exportHtml() {
   return '<div class="show exp' + (S.expWhat ? ' still' : '') + '" role="dialog" aria-modal="true" aria-label="Export"><div class="bar"><button ' + close + '>Close</button></div>'
     + '<div class="body"><h2 class="mincho" style="margin:0;font-size:28px">Export</h2>'
     + '<p style="margin:0;color:var(--muted)">Includes your choices and ticks from this phone. A part (a day, the packing list…) exports as an update file: open it in Waycraft to merge it into a trip, or give it to an AI to change.</p>'
-    + '<div class="xchips">' + chip('all', 'Whole trip') + chip('bookings', 'Bookings') + ((TRIP.packing || []).length ? chip('packing', 'Packing list') : '') + '</div>'
+    + '<div class="xchips">' + chip('all', 'Whole trip') + chip('bookings', 'Bookings') + ((TRIP.packing || []).length ? chip('packing', 'Pack list') : '') + '</div>'
     + '<div class="xchips">' + days.map(d => chip('day:' + d.date, (d.emoji ? d.emoji + ' ' : '') + dp(d.date).d + ' ' + dp(d.date).mo)).join('') + '</div>'
     + '<div class="xbtns"><button class="bigbtn" ' + act(() => { const t = document.getElementById('exp-text'); try { navigator.clipboard.writeText(t.value).then(() => flash('Copied'), () => { t.select(); flash('Selected: copy it'); }); } catch (e) { t.select(); flash('Selected: copy it'); } }) + '>📋 Copy</button>'
     + (NATIVE && NATIVE.shareText ? '<button class="bigbtn sec" ' + act(() => nat('shareText', exportName(), exportText())) + '>📤 Share</button>'

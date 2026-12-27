@@ -582,9 +582,18 @@
         },
         "packed": {
          "type": "boolean"
+        },
+        "note": {
+         "type": "string"
         }
        }
       }
+     },
+     "when": {
+      "enum": [
+       "go",
+       "land"
+      ]
      }
     }
    }

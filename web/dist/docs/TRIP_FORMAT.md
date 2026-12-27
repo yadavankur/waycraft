@@ -199,8 +199,11 @@ A choice offers two or more alternatives for part of a day. The chosen option's 
 
 ## Packing
 ```json
-[ { "group": "Documents", "emoji": "📄", "items": [ { "id": "p1", "label": "Passports", "qty": 2, "packed": false } ] } ]
+[ { "group": "Documents", "emoji": "📄", "items": [ { "id": "p1", "label": "Passports", "qty": 2, "packed": false } ] },
+  { "group": "Gifts to bring home", "emoji": "🎁", "when": "land",
+    "items": [ { "id": "s1", "label": "Tinned sardines", "note": "For the neighbours. Any grocery shop in Baixa" } ] } ]
 ```
+`when` decides the list a group belongs to: `"go"` (default, "Pack before you go") or `"land"` ("Pack before you land": shopping and gifts to bring home). The first list is on top until the outbound flight lands, then they swap. `note` is a small line under an item: who it's for, where to buy it, whether to declare it at customs.
 
 ## Food (diet cards)
 Keyed by language code, one card per language you'll need. Leave `food` out if nobody has a dietary need.
