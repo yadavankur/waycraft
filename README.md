@@ -30,6 +30,7 @@ The format is documented for AIs as much as for people. Change the doc, and ever
 ## What the app does
 
 - **Day plan** in morning / afternoon / evening sections, with a "Leave at …" row before each stop (travel time plus spare time), step-by-step routes, and the next stop highlighted.
+- **Filters** for Travel, Food and Booked. They squash the other stops to thin lines and never remove them, so the now line and the next stop always stay in view.
 - **Choices** for part of a day, skipping stops on the go (the time is handed back as free time), and Story mode for just the highlights.
 - **Bookings** with book-ahead items flagged, timed slots with a clock badge, flights, and stays with door codes and check-in steps.
 - **Show-a-local cards**: place names and stations in the local script, "ask the way" and check-in phrases, plus a diet card for restaurant staff.
