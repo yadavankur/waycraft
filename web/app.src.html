@@ -94,6 +94,17 @@ a { color: var(--shu); }
 .fchips { gap: 5px; } #app .fchip { padding: 0 8.5px; }
 #app .fchip.find { padding: 0 8px; margin-left: auto; }
 @media (max-width: 409px) { .fchip i { display: none; } #app .fchip { padding: 0 11px; } }
+.fchips.tight .fchip i { display: none; }
+#app .fchip.wet { padding: 0 9px; margin-left: auto; } #app .fchip.wet + .find { margin-left: 0; }
+.fchip.wet.likely { border-color: #2B5C8A; color: #1F4A73; background: #E6EFF7; }
+.fchip.wet.on { background: #1F4A73; border-color: #1F4A73; color: #fff; }
+@media (max-width: 409px) { #app .fchips.tight { gap: 4px; } #app .fchips.tight .fchip { padding: 0 7px; font-size: 14px; } }
+.wxb { display: flex; align-items: center; gap: 12px; margin: 0 16px 12px; padding: 12px 14px; border-radius: 16px; background: #1F4A73; color: #fff; }
+.wxb .e { font-size: 30px; line-height: 1; } .wxb .m { flex: 1; min-width: 0; } .wxb b { display: block; font-size: 17px; line-height: 1.3; } .wxb small { display: block; font-size: 14px; font-weight: 600; opacity: .92; }
+.wxb button { flex: none; min-height: 44px; border: 0; border-radius: 999px; padding: 0 14px; background: #fff; color: #1F4A73; font: inherit; font-size: 15px; font-weight: 800; cursor: pointer; }
+html.hc .wxb { background: #000; border: 2px solid #000; } html.hc .wxb button { color: #000; }
+.wetb small { display: block; font-size: 14px; font-weight: 600; margin-top: 2px; }
+.wxf { margin: 0; padding: 12px 20px 4px; font-size: 13px; color: var(--muted); } .wxf a { color: inherit; }
 .stop .hr { font-size: 15px; font-weight: 700; color: var(--body); line-height: 1.35; }
 .stop .hr.bad { color: var(--shu); font-weight: 800; }
 .stop .hr.ch { color: var(--ai); }
@@ -659,22 +670,26 @@ const dayLabel = n => UI.stamp === 'kanji' ? (n <= 10 ? (n === 10 ? '十' : KNUM
 const KEY = TRIP.stateKey || ('trip-state-' + (TRIP.id || 'default'));
 let saved = {};
 try { saved = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { saved = {}; }
-const S = { contacts: saved.contacts || [], tab: saved.tab || 'day', dayIdx: null, filter: '', expandPast: false, choice: saved.choice || {}, status: saved.status || {}, packed: saved.packed || {}, lang: saved.lang || Object.keys(FOOD)[0], sz: saved.sz != null ? saved.sz : (saved.hc ? 2 : 1), hc: !!saved.hc, skip: saved.skip || {}, again: saved.again || {}, q: '', find: false, peek: {}, story: null, sheet: null, show: null, toast: null, slide: '' };
-const persist = () => { try { localStorage.setItem(KEY, JSON.stringify({ contacts: S.contacts, tab: S.tab, choice: S.choice, status: S.status, packed: S.packed, lang: S.lang, hc: S.hc, sz: S.sz, skip: S.skip, again: S.again })); } catch (e) {} };
+const S = { contacts: saved.contacts || [], tab: saved.tab || 'day', dayIdx: null, filter: '', expandPast: false, choice: saved.choice || {}, status: saved.status || {}, packed: saved.packed || {}, lang: saved.lang || Object.keys(FOOD)[0], sz: saved.sz != null ? saved.sz : (saved.hc ? 2 : 1), hc: !!saved.hc, skip: saved.skip || {}, again: saved.again || {}, wet: saved.wet || {}, q: '', find: false, peek: {}, story: null, sheet: null, show: null, toast: null, slide: '' };
+const persist = () => { try { localStorage.setItem(KEY, JSON.stringify({ contacts: S.contacts, tab: S.tab, choice: S.choice, status: S.status, packed: S.packed, lang: S.lang, hc: S.hc, sz: S.sz, skip: S.skip, again: S.again, wet: S.wet })); } catch (e) {} };
 const D = TRIP, days = D.days;
 const legMap = {}; D.flights.forEach(f => f.legs.forEach(l => { legMap[l.flight] = { f, l }; }));
 const stayMap = {}; D.stays.forEach(s => { stayMap[s.id] = s; });
 const bkMap = {}; D.bookings.forEach(b => { bkMap[b.id] = b; });
 const stOf = (key, s) => S.status[key] !== undefined ? S.status[key] : s;
 const choiceSel = d => d.choice ? (S.choice[d.date] !== undefined ? S.choice[d.date] : d.choice.selected) : null;
-const planOf = i => { const d = days[i]; let s = (d.stops || []).slice(); const c = choiceSel(d); if (c) { const o = d.choice.options.find(o => o.key === c); if (o) s = s.concat(o.stops); } return s; };
+/* Wet-weather plan: swaps the stops listed in day.wet.drop for day.wet.stops. Everything else, bookings included, stays. */
+const wetOn = d => !!(d.wet && S.wet[d.date]);
+const titleOf = d => (wetOn(d) && d.wet.title) || d.title;
+const alertsOf = d => (wetOn(d) && d.wet.alerts) || d.alerts || [];
+const planOf = i => { const d = days[i]; let s = (d.stops || []).slice(); const c = choiceSel(d); if (c) { const o = d.choice.options.find(o => o.key === c); if (o) s = s.concat(o.stops); } if (wetOn(d)) { const drop = d.wet.drop || []; s = s.filter(x => !drop.includes(x.id)).concat(d.wet.stops || []); } return s; };
 const entityOf = s => {
   if (s.flightLeg && legMap[s.flightLeg]) { const { f } = legMap[s.flightLeg]; return { key: 'f:' + f.id, status: stOf('f:' + f.id, f.status), ref: f.ref, links: f.links || [], provider: f.airline }; }
   if (s.stayId && stayMap[s.stayId]) { const st = stayMap[s.stayId]; return { key: 's:' + st.id, status: stOf('s:' + st.id, st.status), ref: st.ref, links: st.links || [], provider: st.name, notes: st.address, placeId: st.placeId, bja: st.bookingJa, codes: st.codes, steps: st.steps, house: st.house }; }
   if (s.bookingId && bkMap[s.bookingId]) { const b = bkMap[s.bookingId]; return { key: 'b:' + b.id, status: stOf('b:' + b.id, b.status), ref: b.ref, links: b.links || [], provider: b.provider, notes: b.notes, placeId: b.placeId, bja: b.bookingJa }; }
   return { key: null, status: s.status, links: [] };
 };
-const allStops = []; days.forEach((d, di) => { (d.stops || []).forEach(s => allStops.push({ s, di })); if (d.choice) d.choice.options.forEach(o => o.stops.forEach(s => allStops.push({ s, di }))); });
+const allStops = []; days.forEach((d, di) => { (d.stops || []).forEach(s => allStops.push({ s, di })); if (d.choice) d.choice.options.forEach(o => o.stops.forEach(s => allStops.push({ s, di }))); if (d.wet) (d.wet.stops || []).forEach(s => allStops.push({ s, di })); });
 
 /* ---------- second chances: a stop moved to another day ----------
    S.again = { stopId: date }. The copy gets its own id, and the stops it pushes back that day get new times. */
@@ -698,6 +713,63 @@ const chances = s => (s.again || []).filter(a => days.some(d => d.date === a.dat
 const shortDay = d => { const p = dp(d); return p.wk + ' ' + p.d + ' ' + p.mo; };
 function moveStop(id, date) { set({ again: Object.assign({}, S.again, { [id]: date }), skip: Object.assign({}, S.skip, { [id]: true }), sheet: null }); flash('Added to ' + shortDay(date)); }
 function bringBack(id) { const sk = Object.assign({}, S.skip), ag = Object.assign({}, S.again); delete sk[id]; delete ag[id]; return { skip: sk, again: ag }; }
+
+/* ---------- rain forecast (Open-Meteo, no key) ----------
+   Sends only a rounded location from the trip file (ui.geo or day.geo). The last answer is kept for offline. */
+let WX = { at: 0, days: {} };
+try { WX = JSON.parse(localStorage.getItem('wc-wx-' + KEY)) || WX; } catch (e) {}
+const geoOf = d => { const g = d.geo !== undefined ? d.geo : UI.geo; return Array.isArray(g) && g.length === 2 ? g.map(n => Math.round(n * 10) / 10).join(',') : null; };
+const wxOf = d => { const w = WX.days[d.date]; return w && w.g === geoOf(d) ? w : null; };
+let wxBusy = false, wxTry = 0;
+function readWx(g, r, out) {
+  const H = r.hourly || {}, T = H.time || [], P = H.precipitation_probability || [], M = H.precipitation || [], Y = r.daily || {};
+  days.filter(d => geoOf(d) === g).forEach(d => {
+    let p = null, from = null, mm = 0;
+    T.forEach((t, i) => { if (t.slice(0, 10) !== d.date) return; const h = +t.slice(11, 13); if (h < 8 || h > 22 || P[i] == null) return; p = Math.max(p || 0, P[i]); if (from == null && P[i] >= 50) from = Math.max(8, h - 1); mm += M[i] || 0; });
+    const k = (Y.time || []).indexOf(d.date), n = a => a && a[k] != null ? Math.round(a[k]) : null;
+    if (p != null) out[d.date] = { g, p: Math.round(p), from, mm: Math.round(mm), lo: k < 0 ? null : n(Y.temperature_2m_min), hi: k < 0 ? null : n(Y.temperature_2m_max), gust: k < 0 ? null : n(Y.wind_gusts_10m_max), code: k < 0 ? null : n(Y.weather_code) };
+  });
+}
+async function loadWx() {
+  const t = Date.now(), gs = [...new Set(days.filter(d => d.date >= realNow().date).map(geoOf).filter(Boolean))];
+  if (wxBusy || !gs.length || t - WX.at < 2 * 3600e3 || t - wxTry < 5 * 60e3 || navigator.onLine === false) return;
+  wxBusy = true; wxTry = t; const out = Object.assign({}, WX.days);
+  try {
+    for (const g of gs) {
+      const [la, lo] = g.split(','), r = await fetch('https://api.open-meteo.com/v1/forecast?latitude=' + la + '&longitude=' + lo + '&hourly=precipitation_probability,precipitation&daily=temperature_2m_max,temperature_2m_min,wind_gusts_10m_max,weather_code&timezone=auto&forecast_days=16', { credentials: 'omit', referrerPolicy: 'no-referrer' });
+      if (!r.ok) throw new Error('weather ' + r.status);
+      readWx(g, await r.json(), out);
+    }
+    WX = { at: t, days: out }; try { localStorage.setItem('wc-wx-' + KEY, JSON.stringify(WX)); } catch (e) {}
+    if (S.tab === 'day' && !S.sheet && !S.show && !S.story && !S.exp && !S.find) render();
+  } catch (e) { /* offline or refused: keep the last forecast */ }
+  wxBusy = false;
+}
+/* Weather worth changing plans for: likely rain, snow, storms or strong wind. Null when it's fine. */
+function badWx(d) {
+  const w = wxOf(d); if (!w) return null;
+  const t = w.from == null ? '' : w.from <= 8 ? ' all day' : ' from ' + wall(w.from * 60), wet = w.p >= 50, c = w.code, out = [];
+  if (wet && c >= 95) out.push(['⛈️', 'Storms likely' + t]);
+  else if (wet && ((c >= 71 && c <= 77) || c === 85 || c === 86)) out.push(['🌨️', 'Snow likely' + t]);
+  else if (wet) out.push([w.mm >= 15 ? '🌧️' : '☔', (w.mm >= 15 ? 'Heavy rain' : 'Rain') + ' likely' + t]);
+  if (w.gust >= 55) out.push(['💨', 'Strong wind, gusts to ' + w.gust + ' km/h']);
+  return out.length ? { e: out[0][0], txt: out.map(x => x[1]).join('. '), sub: [w.p + '% chance of rain', w.mm ? 'about ' + w.mm + ' mm' : '', w.lo != null ? w.lo + '° to ' + w.hi + '°' : ''].filter(Boolean).join(' · ') } : null;
+}
+const flipWet = d => { const on = !wetOn(d); set({ wet: Object.assign({}, S.wet, { [d.date]: on }) }); flash(on ? 'Wet plan on. Bookings stay' : 'Back to the original plan'); };
+function wxBanner(d, past) {
+  const b = past ? null : badWx(d); if (!b) return '';
+  return '<div class="wxb" role="status"><span class="e">' + b.e + '</span><span class="m"><b>' + esc(b.txt) + '</b><small>' + esc(b.sub) + '</small></span>' + (d.wet && !wetOn(d) ? '<button ' + act(() => flipWet(d)) + '>☔ Wet plan</button>' : '') + '</div>';
+}
+function wxBadge(d) {
+  const w = wxOf(d); if (!w || badWx(d)) return '';
+  const deg = w.lo != null && w.hi != null ? ' · ' + w.lo + '° to ' + w.hi + '°' : '';
+  return '<span class="alarm wx">' + (w.p >= 50 ? '🌧️' : w.p >= 20 ? '🌦️' : '🌤️') + ' ' + w.p + '% rain' + (w.from != null ? (w.from <= 8 ? ' all day' : ' from ' + wall(w.from * 60)) : '') + deg + '</span>';
+}
+function wxFoot(d) {
+  if (!wxOf(d)) return '';
+  const h = Math.round((Date.now() - WX.at) / 3600e3);
+  return '<p class="wxf">Forecast ' + (h < 1 ? 'just updated' : h < 48 ? h + ' h old' : Math.round(h / 24) + ' days old') + ' · <a href="https://open-meteo.com/" target="_blank" rel="noopener">Weather data by Open-Meteo.com</a></p>';
+}
 
 /* ---------- opening hours ---------- */
 const wall = m => fmt(m).replace(':00', '');
@@ -726,7 +798,10 @@ let syncT = null, lastSync = '';
 function syncNative() { if (!NATIVE) return; clearTimeout(syncT); syncT = setTimeout(() => { const j = JSON.stringify((() => {
   const added = [], times = {};
   [...new Set(Object.values(S.again))].forEach(date => { const m = movedTo(date); if (m.add.length) added.push({ date, stops: m.add }); Object.assign(times, m.times); });
-  return { choice: S.choice, skip: S.skip, added, times };
+  // The Android side knows nothing about wet plans: dropped stops look skipped, new ones look added.
+  const skip = Object.assign({}, S.skip), alerts = {};
+  days.filter(wetOn).forEach(d => { (d.wet.drop || []).forEach(id => { skip[id] = true; }); added.push({ date: d.date, stops: d.wet.stops || [] }); if (d.wet.alerts) alerts[d.date] = d.wet.alerts; });
+  return { choice: S.choice, skip, added, times, alerts };
 })()); if (j !== lastSync) { lastSync = j; nat('syncState', j); } }, 400); }
 function set(patch) { Object.assign(S, patch); persist(); render(); syncNative(); }
 let toastT;
@@ -787,14 +862,16 @@ function viewDay() {
   if (selIdx === 0) {
     h += '<header class="trip wave' + ([...(UI.hero || '')].length > 3 ? ' long' : '') + '"><div class="kanji">' + esc(UI.hero || '') + '</div><div><div class="name">' + esc(D.trip.name) + ' trip</div>' + countdown(C) + '<div class="hint">Swipe left or right to change days →</div></div></header>';
   }
-  h += '<div class="strip">' + days.map((d, i) => { const q = dp(d.date); const cls = i === todayIdx ? 'today' : i === selIdx ? 'sel' : (todayIdx >= 0 ? i < todayIdx : !C.before) ? 'past' : ''; return '<button class="' + cls + '" ' + act(() => goDay(i, i > selIdx ? 'l' : 'r')) + ' aria-label="' + q.long + '"><span class="wk">' + q.wk + '</span><span class="num">' + q.d + (d.emoji && i !== selIdx ? '<i class="de">' + d.emoji + '</i>' : '') + '</span></button>'; }).join('') + '</div>';
+  h += '<div class="strip">' + days.map((d, i) => { const q = dp(d.date); const cls = i === todayIdx ? 'today' : i === selIdx ? 'sel' : (todayIdx >= 0 ? i < todayIdx : !C.before) ? 'past' : ''; return '<button class="' + cls + '" ' + act(() => goDay(i, i > selIdx ? 'l' : 'r')) + ' aria-label="' + q.long + '"><span class="wk">' + q.wk + '</span><span class="num">' + q.d + ((n => { const past = todayIdx >= 0 ? i < todayIdx : !C.before, b = past ? null : badWx(d), e = b ? b.e : i !== selIdx ? d.emoji : ''; return e ? '<i class="de' + (b ? ' bad' : '') + '">' + e + '</i>' : ''; })()) + '</span></button>'; }).join('') + '</div>';
   h += '<div id="dayview" class="' + (S.slide === 'l' ? 'slide-l' : S.slide === 'r' ? 'slide-r' : '') + '">';
-  const alarms = (day.alerts || []).map(a => { const gone = isPast || (isT && hm(a.time) < now); return '<span class="alarm' + (gone ? ' gone' : '') + '">' + (a.type === 'alarm' ? '⏰ ' : /taxi/i.test(a.label) ? '🚕 ' : '🚉 ') + fmt(a.time) + ' · ' + esc(a.label) + '</span>'; }).join('');
-  h += '<div class="dayhead"><div class="txt"><span class="kicker' + (isT ? ' now' : '') + '">' + (isT ? 'Today' : 'Day ' + (selIdx + 1)) + ' · ' + p.long + '</span><span class="daytitle">' + esc(day.title) + (day.titleJa ? ' <span class="dayja" lang="' + UI.lang + '">' + rbh(day.titleJa) + '</span>' : '') + '</span>' + (alarms ? '<div class="alarms">' + alarms + '</div>' : '') + '</div><div class="hanko' + (UI.stamp === 'kanji' ? '' : ' flat') + '" lang="' + UI.lang + '" aria-label="Day ' + (selIdx + 1) + '">' + dayLabel(selIdx + 1) + '</div></div>';
-  h += '<div class="fchips" role="group" aria-label="Show">' + [['', 'All'], ['travel', '<i>🚆 </i>Travel'], ['food', '<i>🍽️ </i>Food'], ['booked', '<i>🎟️ </i>Booked']].map(f => '<button class="fchip' + (F === f[0] ? ' on' : '') + '" aria-pressed="' + (F === f[0]) + '" ' + act(() => set({ filter: F === f[0] ? '' : f[0] })) + '>' + f[1] + '</button>').join('') + '<button class="fchip find" aria-label="Search the trip" ' + act(openFind) + '>🔍</button></div>';
+  const alarms = wxBadge(day) + alertsOf(day).map(a => { const gone = isPast || (isT && hm(a.time) < now); return '<span class="alarm' + (gone ? ' gone' : '') + '">' + (a.type === 'alarm' ? '⏰ ' : /taxi/i.test(a.label) ? '🚕 ' : '🚉 ') + fmt(a.time) + ' · ' + esc(a.label) + '</span>'; }).join('');
+  h += '<div class="dayhead"><div class="txt"><span class="kicker' + (isT ? ' now' : '') + '">' + (isT ? 'Today' : 'Day ' + (selIdx + 1)) + ' · ' + p.long + '</span><span class="daytitle">' + esc(titleOf(day)) + (day.titleJa && titleOf(day) === day.title ? ' <span class="dayja" lang="' + UI.lang + '">' + rbh(day.titleJa) + '</span>' : '') + '</span>' + (alarms ? '<div class="alarms">' + alarms + '</div>' : '') + '</div><div class="hanko' + (UI.stamp === 'kanji' ? '' : ' flat') + '" lang="' + UI.lang + '" aria-label="Day ' + (selIdx + 1) + '">' + dayLabel(selIdx + 1) + '</div></div>';
+  h += wxBanner(day, isPast);
+  h += '<div class="fchips' + (day.wet ? ' tight' : '') + '" role="group" aria-label="Show">' + [['', 'All'], ['travel', '<i>🚆 </i>Travel'], ['food', '<i>🍽️ </i>Food'], ['booked', '<i>🎟️ </i>Booked']].map(f => '<button class="fchip' + (F === f[0] ? ' on' : '') + '" aria-pressed="' + (F === f[0]) + '" ' + act(() => set({ filter: F === f[0] ? '' : f[0] })) + '>' + f[1] + '</button>').join('') + (day.wet ? '<button class="fchip wet' + (wetOn(day) ? ' on' : wxOf(day) && wxOf(day).p >= 50 ? ' likely' : '') + '" aria-pressed="' + wetOn(day) + '" aria-label="Wet-weather plan" ' + act(() => flipWet(day)) + '>☔' + (wxOf(day) && !badWx(day) ? ' ' + wxOf(day).p + '%' : '') + '</button>' : '') + '<button class="fchip find" aria-label="Search the trip" ' + act(openFind) + '>🔍</button></div>';
   if (F && !stops.some(s => !S.skip[s.id] && fKeep(F, s))) h += '<p class="fnone">' + ({ travel: 'No trains or flights on this day', food: 'No meals planned on this day', booked: 'Nothing booked on this day' })[F] + '</p>';
   // day nav removed: the date strip at the top does the job; Story / SOS / Text size live as tiles at the bottom of day 1
 
+  if (wetOn(day)) h += '<div class="chosen wetb"><span>☔ ' + esc(day.wet.label || 'Wet-weather plan') + (day.wet.summary ? '<small>' + esc(day.wet.summary) + '</small>' : '') + '</span></div>';
   if (day.choice) {
     const c = choiceSel(day);
     if (!c) h += '<div class="choice"><span class="q">' + esc(day.choice.prompt) + '</span><div class="opts">' + day.choice.options.map(o => '<button class="opt" ' + act(() => set({ choice: Object.assign({}, S.choice, { [day.date]: o.key }) })) + '><span class="e">' + o.emoji + '</span><span class="l">' + esc(o.label) + '</span><span lang="' + UI.lang + '">' + esc(o.labelJa) + '</span><span class="s">' + esc(o.summary) + '</span><span class="s"><b>' + esc(o.travel) + '</b></span></button>').join('') + '</div></div>';
@@ -860,10 +937,10 @@ function viewDay() {
 
   const nd = days[selIdx + 1];
   if (n.kind === 'flight' || (!nd && D.flights.length)) h += '<button class="night wave" ' + act(() => set({ tab: 'flights' })) + '><span class="ne">✈️</span><span class="nt">' + esc(n.label || 'Overnight flight') + '</span>' + icon('ChevronRight', 22) + '</button>';
-  else { const al = (nd.alerts || []).find(a => a.type === 'alarm'), lv = (nd.alerts || []).find(a => a.type !== 'alarm');
+  else { const al = alertsOf(nd).find(a => a.type === 'alarm'), lv = alertsOf(nd).find(a => a.type !== 'alarm');
     if (NATIVE && isT && al) h += '<button class="alarmset" ' + act(() => { nat('setAlarm', hm(al.time), (nd.title || 'Trip') + ': ' + (al.label || 'Get up')); flash('Alarm set for ' + fmt(al.time)); }) + '>⏰ Set a phone alarm for ' + fmt(al.time) + '</button>';
-    h += '<button class="night wave" ' + act(() => goDay(selIdx + 1, 'l')) + '><span class="ne">🌙</span><span class="nt">' + (al ? 'Tomorrow, get up at <b>' + fmt(al.time) + '</b>' : 'Tomorrow: ' + esc(nd.title)) + (lv ? '<small>' + esc(lv.label) + ' at ' + fmt(lv.time) + '</small>' : '') + '</span>' + icon('ChevronRight', 22) + '</button>'; }
-  h += '</div>';
+    h += '<button class="night wave" ' + act(() => goDay(selIdx + 1, 'l')) + '><span class="ne">🌙</span><span class="nt">' + (al ? 'Tomorrow, get up at <b>' + fmt(al.time) + '</b>' : 'Tomorrow: ' + esc(titleOf(nd))) + (lv ? '<small>' + esc(lv.label) + ' at ' + fmt(lv.time) + '</small>' : '') + '</span>' + icon('ChevronRight', 22) + '</button>'; }
+  h += wxFoot(day) + '</div>';
   S.slide = '';
   if (selIdx === 0) h += '<div class="tiles">'
     + '<button class="tile t-story" ' + act(openStory) + '><span class="ti">▶</span><b>Story</b><small>Highlights, starting from now</small></button>'
@@ -1122,11 +1199,11 @@ function buildIndex() {
   const day = di => dp(days[di].date).long;
   const jump = (di, id) => { S.tab = 'day'; S.filter = ''; S.dayIdx = di; S.expandPast = true; S.sheet = { kind: 'stop', di, id }; };
   allStops.forEach(({ s, di }) => {
-    const c = days[di].choice, op = c && c.options.find(o => o.stops.includes(s));
-    const go = () => { if (op && choiceSel(days[di]) !== op.key) { S.tab = 'day'; S.filter = ''; S.dayIdx = di; S.sheet = null; setTimeout(() => flash('Part of “' + op.label + '”. Tap Change to pick it'), 50); } else jump(di, s.id); };
-    const where = day(di) + ' · ' + fmt(s.time) + (op ? ' · ' + op.label : '');
-    add('Plan', s.emoji || EMO[s.type] || '📍', s.title, where, [s.titleJa, s.about, s.note, s.warn, s.lookFor || [], (s.route || []).map(r => [r.line, r.lineJa, r.frm, r.to, r.toJa, r.text, r.note])], go, s.titleJa && readingsOf(s.titleJa), op && choiceSel(days[di]) !== op.key);
-    (s.eat || []).forEach(x => add('Food', (EKIND[x.kind] || ['🍽️'])[0], x.name, 'Near: ' + s.title + ' · ' + where, [x.note, (EKIND[x.kind] || ['', ''])[1]], go, '', op && choiceSel(days[di]) !== op.key));
+    const d = days[di], c = d.choice, op = c && c.options.find(o => o.stops.includes(s)), inWet = !!(d.wet && (d.wet.stops || []).includes(s)), off = (inWet && !wetOn(d)) || (wetOn(d) && (d.wet.drop || []).includes(s.id));
+    const go = () => { if (off) { S.tab = 'day'; S.filter = ''; S.dayIdx = di; S.sheet = null; setTimeout(() => flash(inWet ? 'Part of the wet plan. Tap ☔ to switch' : 'Not in the wet plan. Tap ☔ to switch back'), 50); } else if (op && choiceSel(days[di]) !== op.key) { S.tab = 'day'; S.filter = ''; S.dayIdx = di; S.sheet = null; setTimeout(() => flash('Part of “' + op.label + '”. Tap Change to pick it'), 50); } else jump(di, s.id); };
+    const where = day(di) + ' · ' + fmt(s.time) + (op ? ' · ' + op.label : '') + (inWet ? ' · ☔ wet plan' : '');
+    add('Plan', s.emoji || EMO[s.type] || '📍', s.title, where, [s.titleJa, s.about, s.note, s.warn, s.lookFor || [], (s.route || []).map(r => [r.line, r.lineJa, r.frm, r.to, r.toJa, r.text, r.note])], go, s.titleJa && readingsOf(s.titleJa), off || (op && choiceSel(days[di]) !== op.key));
+    (s.eat || []).forEach(x => add('Food', (EKIND[x.kind] || ['🍽️'])[0], x.name, 'Near: ' + s.title + ' · ' + where, [x.note, (EKIND[x.kind] || ['', ''])[1]], go, '', off || (op && choiceSel(days[di]) !== op.key)));
   });
   entities().forEach(e => add('Bookings', e.emoji, e.title, dp(e.date).long + (e.ref ? ' · ' + e.ref : ''), [e.ref, e.sub, e.ja, (e.rows || []).map(r => r[1]), (e.codes || []).map(c => [c[0] + ' ' + c[1]]), e.steps || [], e.house || [], (e.slots || []).map(x => x.join(' '))], () => { S.tab = 'bookings'; S.sheet = { kind: 'entity', key: e.key }; }));
   Object.keys(D.places || {}).forEach(k => { const p = D.places[k]; add('Places', '🗺️', p.en, p.ja + ((p.stations || [])[0] ? ' · ' + p.stations[0][1] : ''), [p.ja, p.address, p.placeEn, (p.stations || [])], () => { S.sheet = null; S.show = wayShow(p); }, readingsOf(p.ja)); });
@@ -1403,11 +1480,14 @@ document.addEventListener('keydown', e => {
   if (e.key === 'ArrowRight') goDay(cur + 1, 'l'); else if (e.key === 'ArrowLeft') goDay(cur - 1, 'r');
 });
 window.__back = () => { if (S.confirm) { set({ confirm: null }); return true; } if (S.impErrs) { set({ impErrs: null }); return true; } if (S.show) { set({ show: null }); return true; } if (S.sheet) { set({ sheet: null }); return true; } if (S.sos) { set({ sos: null }); return true; } if (S.story) { set({ story: null }); return true; } if (S.exp) { set({ exp: null }); return true; } if (S.find) { set({ find: false }); return true; } if (S.tab !== 'day') { set({ tab: 'day' }); return true; } return false; };
-setInterval(() => { if (S.tab === 'day' && !S.sheet && !S.show && !S.story && !S.exp && !S.find) render(); }, 60000);
+setInterval(() => { if (S.tab === 'day' && !S.sheet && !S.show && !S.story && !S.exp && !S.find) render(); loadWx(); }, 60000);
+window.addEventListener('online', () => { wxTry = 0; loadWx(); });
+document.addEventListener('visibilitychange', () => { if (!document.hidden) loadWx(); });
 render();
 checkHash();
 syncNative();
 if (window.__WC_ERRS) set({ impErrs: window.__WC_ERRS });
 if (window.__WC_PENDING) set({ confirm: window.__WC_PENDING });
 try { const m = sessionStorage.getItem('wc-msg'); if (m) { sessionStorage.removeItem('wc-msg'); setTimeout(() => flash(m), 400); } } catch (e) {}
+loadWx();
 </script>

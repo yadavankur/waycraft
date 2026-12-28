@@ -33,6 +33,7 @@ The format is documented for AIs as much as for people. Change the doc, and ever
 - **Filters** for Travel, Food and Booked. They squash the other stops to thin lines and never remove them, so the now line and the next stop always stay in view.
 - **Closing times** on each card, for that date. They turn red when you'd arrive with less than an hour left.
 - **If you miss it**: a stop can carry a second chance on another day, and one tap moves it there.
+- **Rain**: the day's chance of rain, and a ☔ button that swaps outdoor stops for a wet-weather plan. Booked stops stay.
 - **Search** across the plan, bookings, food, packing, notes and local names, offline.
 - **Choices** for part of a day, skipping stops on the go (the time is handed back as free time), and Story mode for just the highlights.
 - **Bookings** with book-ahead items flagged, timed slots with a clock badge, flights, and stays with door codes and check-in steps.
@@ -69,6 +70,7 @@ trips/     your trips live here locally (git-ignored); only the sample is commit
 
 ## Privacy rules
 
+- The app contacts one address, `api.open-meteo.com`, for the rain forecast, and only if the trip file has a location. It sends that location rounded to about 10 km. The Android app blocks everything else.
 - `.gitignore` keeps everything in `trips/` (except the sample) and private builds out of git.
 - `tools/privacy_check.py` reads your private trips and fails if any booking reference, code, phone number, name or address from them appears in a file git would commit. Install the hook once: `cp tools/pre-commit .git/hooks/pre-commit && chmod +x .git/hooks/pre-commit`.
 

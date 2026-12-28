@@ -46,7 +46,11 @@
    "bookingNo": "Número de reserva: ",
    "party": "Personas: ",
    "thanks": "Muchas gracias."
-  }
+  },
+  "geo": [
+   41.4,
+   2.2
+  ]
  },
  "flights": [
   {
@@ -638,6 +642,34 @@
    "night": {
     "kind": "stay",
     "stayId": "stay"
+   },
+   "wet": {
+    "label": "Under a roof",
+    "summary": "Palau de la Música instead of Park Güell",
+    "drop": [
+     "b2"
+    ],
+    "stops": [
+     {
+      "id": "bw1",
+      "slot": "morning",
+      "time": "11:45",
+      "title": "Palau de la Música Catalana",
+      "type": "sight",
+      "emoji": "🎼",
+      "travel": {
+       "mode": "train",
+       "minutes": 25,
+       "bufferMinutes": 5
+      },
+      "about": "A concert hall roofed with a huge stained-glass skylight, finished in 1908.",
+      "lookFor": [
+       "The skylight, shaped like an upside-down sun",
+       "Mosaic columns on the balcony, each one different"
+      ],
+      "note": "Check tour times for the day."
+     }
+    ]
    }
   },
   {

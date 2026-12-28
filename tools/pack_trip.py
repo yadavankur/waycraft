@@ -176,6 +176,7 @@ def validate(trip):
         if not re.match(r'^\d{4}-\d{2}-\d{2}$', str(d.get('date', ''))): errs.append('day with bad date: %r' % d.get('date'))
         stops = list(d.get('stops') or [])
         for o in (d.get('choice') or {}).get('options', []): stops += o.get('stops', [])
+        stops += (d.get('wet') or {}).get('stops', [])
         for s in stops:
             if s.get('id') in ids: errs.append('duplicate stop id %s' % s.get('id'))
             ids.add(s.get('id'))

@@ -54,6 +54,7 @@ Time zones are IANA names (`Asia/Tokyo`, `Europe/Paris`).
 | `lang` | Local language code: `ja`, `zh`, `es`, `vi`, `th`, `fr`… Use `en` if there's no language barrier |
 | `langName` | `"Japanese"` |
 | `timezone` | Default IANA time zone for the trip |
+| `geo` | `[latitude, longitude]` of the main city, one decimal place, e.g. `[38.7, -9.1]`. Turns on the rain forecast (below) |
 | `cuisine` | Local cuisine word, used in food labels: `"Japanese"` |
 | `stamp` | `"number"` (shows "Day 2") or `"kanji"` (shows 二日目, Japan only) |
 | `stampWord` | Word for "Day" in the local language, used with `"number"`: `"Día"` |
@@ -88,6 +89,8 @@ Time zones are IANA names (`Asia/Tokyo`, `Europe/Paris`).
 | `alerts` | `type: "alarm"` = wake-up (becomes "Tomorrow, get up at…"). Any other `type` (e.g. `"leave"`) = a reminder 10 min before `time` |
 | `stops` | The plan, see below |
 | `choice` | An either/or for part of the day, see below |
+| `geo` | `[latitude, longitude]` if the day is spent somewhere other than `ui.geo`. `false` for no forecast that day |
+| `wet` | A wet-weather plan for the day, see below |
 | `night` | Where the night is spent: `{ "kind": "stay", "stayId": "…" }`, or `{ "kind": "flight", "label": "Overnight flight to Sydney" }` |
 
 ### Stops
@@ -171,6 +174,18 @@ A choice offers two or more alternatives for part of a day. The chosen option's 
       "stops": [ { "id": "d3b-1", … } ] },
     { "key": "castle", "label": "São Jorge castle", "emoji": "🏯", "summary": "…", "stops": [ … ] } ] }
 ```
+
+### Wet-weather plan
+```json
+"wet": { "label": "Museums and arcades", "summary": "Mostly under cover",
+  "drop": ["d2-3", "d2-4"],
+  "stops": [ { "id": "d2w-1", "time": "13:30", … } ],
+  "alerts": [ { "type": "alarm", "time": "07:00", "label": "Get up" } ] }
+```
+Days with a `wet` plan get a ☔ button next to the filters. One tap takes out the stops listed in `drop` and puts in `stops`; another tap goes back. Never list a booked stop in `drop`. The first stop in `stops` needs a `travel` that works from the last stop that stays. `title` renames the day and `alerts` replaces its alerts while the wet plan is on (leave it out if they still fit). Only write one for days that would really suffer in the rain. For days with a `choice`, `drop` can list stops from any option.
+
+### Rain forecast
+With `geo` set, the app asks [Open-Meteo](https://open-meteo.com/) for the chance of rain when it's online, and keeps the last answer for offline. It sends that rounded location and nothing else from the trip. Forecasts reach 16 days ahead. Leave `geo` out for no forecast and no network use at all. Likely rain, snow, storms or strong wind show as a banner on the day and an icon in the date strip. The app never switches to the wet plan by itself.
 
 ---
 

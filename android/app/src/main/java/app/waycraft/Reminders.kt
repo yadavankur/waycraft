@@ -60,6 +60,7 @@ object Reminders {
         val choices = state.optJSONObject("choice") ?: JSONObject()
         val skip = state.optJSONObject("skip") ?: JSONObject()
         val times = state.optJSONObject("times") ?: JSONObject()      // stops pushed back by one moved to this day
+        val wetAlerts = state.optJSONObject("alerts") ?: JSONObject()  // a wet-weather plan can replace the day's alerts
         val added = state.optJSONArray("added").objects()
         for (day in trip.optJSONArray("days").objects()) {
             val date = day.optString("date")
@@ -67,7 +68,7 @@ object Reminders {
             val title = day.optString("title")
 
             val alertEvents = mutableListOf<Pair<Boolean, Event>>()
-            for (a in day.optJSONArray("alerts").objects()) {
+            for (a in (wetAlerts.optJSONArray(date) ?: day.optJSONArray("alerts")).objects()) {
                 val t = a.optString("time")
                 if (t.isBlank()) continue
                 val label = a.optString("label").ifBlank { "Reminder" }

@@ -81,6 +81,12 @@ window.WC = (function () {
       if (!d.title) E.push(w + ': missing "title"');
       if (d.stops != null && !arr(d.stops)) E.push(w + ': "stops" should be a list');
       (arr(d.stops) ? d.stops : []).forEach(function (s, j) { stop(s, w + '.stops[' + j + ']'); });
+      if (d.geo != null && d.geo !== false && !(arr(d.geo) && d.geo.length === 2 && typeof d.geo[0] === 'number' && typeof d.geo[1] === 'number')) E.push(w + '.geo: should be [latitude, longitude], or false');
+      if (d.wet) {
+        if (!arr(d.wet.stops)) E.push(w + '.wet: missing "stops"');
+        else d.wet.stops.forEach(function (s, j) { stop(s, w + '.wet.stops[' + j + ']'); });
+        if (d.wet.drop != null && !arr(d.wet.drop)) E.push(w + '.wet: "drop" should be a list of stop ids');
+      }
       if (d.choice) {
         if (!arr(d.choice.options) || d.choice.options.length < 2) E.push(w + '.choice: needs at least two "options"');
         else d.choice.options.forEach(function (op, k) {
@@ -117,6 +123,7 @@ window.WC = (function () {
     if (rm.stops) t.days.forEach(function (d) {
       var keep = function (s) { return rm.stops.indexOf(s.id) < 0; };
       d.stops = (d.stops || []).filter(keep);
+      if (d.wet) d.wet.stops = (d.wet.stops || []).filter(keep);
       if (d.choice) d.choice.options.forEach(function (o) { o.stops = (o.stops || []).filter(keep); });
     });
     if (rm.stops && rm.stops.length) changes.push(rm.stops.length + ' stop' + (rm.stops.length > 1 ? 's' : '') + ' removed');
@@ -327,12 +334,12 @@ MANIFEST = {"name": "Trip", "short_name": "Trip", "start_url": ".", "scope": "."
             "background_color": "#F4EEE2", "theme_color": "#1F2A44",
             "icons": [{"src": "icon.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}]}
 
-SW = """const CACHE = 'trip-v1';
+SW = """const CACHE = 'trip-v2';
 const CORE = ['./', 'index.html', 'manifest.webmanifest', 'icon.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE))); self.skipWaiting(); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k))))); self.clients.claim(); });
 self.addEventListener('fetch', e => {
-  if (e.request.method !== 'GET') return;
+  if (e.request.method !== 'GET' || new URL(e.request.url).origin !== location.origin) return;
   e.respondWith(fetch(e.request).then(r => { const copy = r.clone(); caches.open(CACHE).then(c => c.put(e.request, copy)); return r; })
     .catch(() => caches.match(e.request, { ignoreSearch: true }).then(r => r || caches.match('index.html'))));
 });

@@ -31,6 +31,9 @@ import androidx.webkit.WebViewClientCompat
  * The web app draws everything; this class adds what a browser can't do:
  * reminders, phone alarms, keep-awake for show cards, speech, and opening trip files.
  */
+/** The only address the app may contact: the rain forecast. It gets a rounded location from the trip file, nothing else. */
+private const val WEATHER = "api.open-meteo.com"
+
 class MainActivity : ComponentActivity() {
     private lateinit var web: WebView
     lateinit var speaker: Speaker
@@ -60,7 +63,12 @@ class MainActivity : ComponentActivity() {
             .build()
         web.webViewClient = object : WebViewClientCompat() {
             override fun shouldInterceptRequest(view: WebView, request: WebResourceRequest): WebResourceResponse? =
-                assets.shouldInterceptRequest(request.url)
+                when {
+                    request.url.host == WebViewAssetLoader.DEFAULT_DOMAIN -> assets.shouldInterceptRequest(request.url)
+                    request.url.scheme == "https" && request.url.host == WEATHER -> null      // let it through
+                    request.url.scheme == "data" || request.url.scheme == "blob" -> null
+                    else -> WebResourceResponse("text/plain", "utf-8", 403, "Blocked", emptyMap(), "".byteInputStream())
+                }
 
             override fun shouldOverrideUrlLoading(view: WebView, request: WebResourceRequest): Boolean {
                 val u = request.url

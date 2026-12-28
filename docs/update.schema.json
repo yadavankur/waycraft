@@ -145,6 +145,73 @@
         "type": "string"
        }
       }
+     },
+     "geo": {
+      "anyOf": [
+       {
+        "type": "array",
+        "items": {
+         "type": "number"
+        },
+        "minItems": 2,
+        "maxItems": 2
+       },
+       {
+        "const": false
+       }
+      ]
+     },
+     "wet": {
+      "type": "object",
+      "required": [
+       "stops"
+      ],
+      "properties": {
+       "label": {
+        "type": "string"
+       },
+       "summary": {
+        "type": "string"
+       },
+       "drop": {
+        "type": "array",
+        "items": {
+         "type": "string"
+        }
+       },
+       "stops": {
+        "type": "array",
+        "items": {
+         "$ref": "#/$defs/stop"
+        }
+       },
+       "alerts": {
+        "type": "array",
+        "items": {
+         "type": "object",
+         "required": [
+          "type",
+          "time",
+          "label"
+         ],
+         "properties": {
+          "type": {
+           "type": "string"
+          },
+          "time": {
+           "type": "string",
+           "pattern": "^\\d{1,2}:\\d{2}$"
+          },
+          "label": {
+           "type": "string"
+          }
+         }
+        }
+       },
+       "title": {
+        "type": "string"
+       }
+      }
      }
     }
    }

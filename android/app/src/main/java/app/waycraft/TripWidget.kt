@@ -73,6 +73,7 @@ class TripWidget : AppWidgetProvider() {
             val choices = state.optJSONObject("choice") ?: JSONObject()
             val skip = state.optJSONObject("skip") ?: JSONObject()
             val times = state.optJSONObject("times") ?: JSONObject()      // stops pushed back by one moved to this day
+            val wetAlerts = state.optJSONObject("alerts") ?: JSONObject()
             val added = state.optJSONArray("added").objects()
             val days = ArrayList<Day>()
             val items = ArrayList<Item>()
@@ -80,7 +81,7 @@ class TripWidget : AppWidgetProvider() {
                 val date = day.optString("date").take(10)
                 if (date.length < 10) return@forEachIndexed
                 val dz = zoneOf(day.optString("tz"), defZone)
-                val wakeMin = day.optJSONArray("alerts").objects().firstOrNull { it.optString("type") == "alarm" }?.let { minutes(it.optString("time")) }
+                val wakeMin = (wetAlerts.optJSONArray(date) ?: day.optJSONArray("alerts")).objects().firstOrNull { it.optString("type") == "alarm" }?.let { minutes(it.optString("time")) }
                 days.add(Day(date, day.optString("title"), dz, wakeMin?.let { at(date, it, dz) }))
 
                 val stops = ArrayList(day.optJSONArray("stops").objects())
