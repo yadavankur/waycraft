@@ -613,7 +613,22 @@ const dp = s => { const d = new Date(s.slice(0, 10) + 'T00:00:00Z'); return { wk
 const abs = s => { const [d, t] = s.split('T'); const [y, mo, da] = d.split('-').map(Number); return Date.UTC(y, mo - 1, da) / 60000 + (t ? hm(t) : 0); };
 let SIM = null;
 const tripNow = () => SIM ? { date: SIM.date, min: SIM.min } : realNow();
-const realNow = () => { const p = {}; new Intl.DateTimeFormat('en-CA', { timeZone: UI.timezone, year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).formatToParts(new Date()).forEach(x => p[x.type] = x.value); return { date: p.year + '-' + p.month + '-' + p.day, min: (+p.hour) * 60 + (+p.minute) }; };
+const inZone = (tz, ms) => { const p = {}; new Intl.DateTimeFormat('en-CA', { timeZone: tz, year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).formatToParts(new Date(ms)).forEach(x => p[x.type] = x.value); return { date: p.year + '-' + p.month + '-' + p.day, min: (+p.hour) * 60 + (+p.minute) }; };
+/* The clock follows the traveller: local time where the next stop is, so a departure day reads in the departure city's time. */
+let ZSTOPS = null;
+const hereZone = () => {
+  if (!ZSTOPS) {
+    ZSTOPS = [];
+    days.forEach(d => d.stops.forEach(s => {
+      const tz = s.tz || d.tz || UI.timezone;
+      try { const g = abs(d.date + 'T' + s.time) * 60000, z = inZone(tz, g); ZSTOPS.push([g - ((abs(z.date) + z.min) * 60000 - g), tz]); } catch (e) {}
+    }));
+    ZSTOPS.sort((x, y) => x[0] - y[0]);
+  }
+  const t = Date.now(), n = ZSTOPS.find(x => x[0] > t);
+  return n ? n[1] : UI.timezone;
+};
+const realNow = () => inZone(hereZone(), Date.now());
 const dayLabel = n => UI.stamp === 'kanji' ? (n <= 10 ? (n === 10 ? '十' : KNUM[n - 1]) : n) + '日目' : (UI.stampWord || 'Day') + '<b>' + n + '</b>';
 
 /* ---------- state ---------- */
