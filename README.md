@@ -60,7 +60,7 @@ trips/     your trips live here locally (git-ignored); only the sample is commit
 ## Building
 
 - **Web:** `python3 web/build_web.py` writes `web/dist/`: the project page at the root and the app under `app/`. Pushing to `main` publishes it with GitHub Pages (Settings → Pages → Source: GitHub Actions).
-- **Android:** pushing to `main` builds the APK in GitHub Actions; download it from the run's *Artifacts*. Builds are signed with a shared dev key (`android/app/dev.keystore`) so each one installs over the last. It's public on purpose: fine for sideloading, not for publishing. To use your own key, add the secrets `KEYSTORE_BASE64`, `KEYSTORE_PASSWORD`, `KEY_ALIAS`, `KEY_PASSWORD`.
+- **Android:** pushing to `main` builds the APK in GitHub Actions; and publishes it as the [latest release](../../releases/latest), with `waycraft.apk` attached. Builds are signed with a shared dev key (`android/app/dev.keystore`) so each one installs over the last. It's public on purpose: fine for sideloading, not for publishing. To use your own key, add the secrets `KEYSTORE_BASE64`, `KEYSTORE_PASSWORD`, `KEY_ALIAS`, `KEY_PASSWORD`.
 - **Reading aids** (romaji and hiragana for Japanese, pinyin for Chinese): `pip install -r tools/requirements.txt`, then `python3 tools/pack_trip.py trips/my-trip.json`. Optional; a trip works without them.
 - **One private file** with a trip baked in: `python3 web/build_web.py --embed trips/x.packed.json --out x-private.html`. Never commit it.
 
