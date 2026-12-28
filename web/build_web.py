@@ -68,6 +68,8 @@ window.WC = (function () {
       if (TYPES.indexOf(s.type) < 0) E.push(w + ': "type" should be one of ' + TYPES.join(', ') + ', got ' + JSON.stringify(s.type));
       if (SLOTS.indexOf(s.slot) < 0) E.push(w + ': "slot" should be morning, noon or evening, got ' + JSON.stringify(s.slot));
       if (s.travel && typeof s.travel.minutes !== 'number') E.push(w + ': travel.minutes should be a number');
+      if (s.hours != null) ['open', 'close', 'last'].forEach(function (k) { if (s.hours[k] != null && !T.test(s.hours[k])) E.push(w + ': hours.' + k + ' should be HH:MM, got ' + JSON.stringify(s.hours[k])); });
+      if (s.again != null) { if (!arr(s.again)) E.push(w + ': "again" should be a list'); else s.again.forEach(function (a) { if (!a || !D.test(a.date || '') || !T.test(a.time || '')) E.push(w + ': each "again" needs a "date" (YYYY-MM-DD) and a "time" (HH:MM)'); }); }
       if (s.bookingId && !bk[s.bookingId]) E.push(w + ': bookingId "' + s.bookingId + '" is not in "bookings"');
       if (s.stayId && !st[s.stayId]) E.push(w + ': stayId "' + s.stayId + '" is not in "stays"');
       if (s.placeId && !pl[s.placeId]) E.push(w + ': placeId "' + s.placeId + '" is not in "places"');

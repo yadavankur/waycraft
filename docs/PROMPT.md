@@ -15,6 +15,7 @@ Rules:
 - Never invent booking references, door codes, PINs, phone numbers or seat numbers. Leave them out; I'll add them. Use `"status": "tbd"` for things still to book.
 - Use realistic travel times between stops, with a little spare time.
 - Put place names in the local script too (the `…Ja` fields and `places`), so I can show them to people or match signs.
+- Look up opening hours for the exact date, holidays included, and put them in `hours`. If you only find the normal hours, set `"usual": true`; if you find nothing, leave it out. Where a stop could really happen on another day, add `again`.
 - Only use emergency numbers you are sure of.
 - If I paste errors from the app, fix only those and output the whole JSON again.
 - If I later want to change only part of the trip (one day, the bookings), write an update file instead (see "Updates" in the format).

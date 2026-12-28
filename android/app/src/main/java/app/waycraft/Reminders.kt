@@ -59,6 +59,8 @@ object Reminders {
         val defZone = trip.optJSONObject("ui")?.optString("timezone")?.takeIf { it.isNotBlank() } ?: "UTC"
         val choices = state.optJSONObject("choice") ?: JSONObject()
         val skip = state.optJSONObject("skip") ?: JSONObject()
+        val times = state.optJSONObject("times") ?: JSONObject()      // stops pushed back by one moved to this day
+        val added = state.optJSONArray("added").objects()
         for (day in trip.optJSONArray("days").objects()) {
             val date = day.optString("date")
             val dayZone = day.optString("tz").ifBlank { defZone }
@@ -78,14 +80,16 @@ object Reminders {
                 val sel = if (choices.has(date)) choices.optString(date) else ch.optString("selected")
                 ch.optJSONArray("options").objects().firstOrNull { it.optString("key") == sel }?.let { stops += it.optJSONArray("stops").objects() }
             }
+            added.filter { it.optString("date") == date }.forEach { stops += it.optJSONArray("stops").objects() }
+            fun timeOf(s: JSONObject) = times.optString(s.optString("id")).ifBlank { s.optString("time") }
             // Same rule as the app: no "leave" row for the day's first stop or for a leg that is part of a train/bus/taxi ride.
             var prevType = ""
             val dayEvents = mutableListOf<Event>()
-            for (s in stops.sortedBy { st -> st.optString("time").let { if (it.isBlank()) 0 else minutes(it) } }) {
+            for (s in stops.sortedBy { st -> timeOf(st).let { if (it.isBlank()) 0 else minutes(it) } }) {
                 if (skip.optBoolean(s.optString("id"), false)) continue
                 val afterTransit = prevType.isEmpty() || prevType in TRANSIT   // first stop's leave is covered by the day's alerts
                 prevType = s.optString("type")
-                val time = s.optString("time")
+                val time = timeOf(s)
                 if (time.isBlank()) continue
                 val zone = s.optString("tz").ifBlank { dayZone }
                 val arrive = minutes(time)

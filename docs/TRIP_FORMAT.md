@@ -127,6 +127,8 @@ Time zones are IANA names (`Asia/Tokyo`, `Europe/Paris`).
 | `story` | | `true`/`false`: include in Story mode (default: sights and walks only) |
 | `inPark` | | `true` when inside a theme park or venue: no leave row, eat list says "to eat" |
 | `tz` | | Time zone if different from the day's |
+| `hours` | | Opening hours **on that date**, see below |
+| `again` | | Other days this stop could still happen, see below |
 
 **Leave rows:** the app adds "Leave at …" before a stop that has `travel`, except the day's first stop and stops right after a `train`/`bus`/`taxi` stop (the ride itself is the travel).
 
@@ -138,6 +140,20 @@ Time zones are IANA names (`Asia/Tokyo`, `Europe/Paris`).
   "stops": 12, "mins": 40, "note": "Trains every 20 min" }
 ```
 A walking leg can be just `{ "mode": "walk", "text": "Walk 5 min to the bus stop.", "mins": 5 }`. `showJa` / `showEn` add a "show this at the ticket counter" card.
+
+#### `hours`
+```json
+{ "open": "10:00", "close": "20:00", "last": "19:30", "usual": true, "note": "Shorter hours on holidays" }
+```
+The hours **for the date the stop is on**, not the everyday ones: check holidays and weekly closing days. The card shows "Closes 8 pm" and turns red when the traveller would arrive less than an hour before closing, or is running too late. `last` is the last entry, if it differs. Set `usual: true` when you only found the normal hours and couldn't confirm that date; the card then says "Usually closes". Leave `hours` out for places that never close, and when you don't know. Never guess.
+
+#### `again`
+```json
+[ { "date": "2027-04-05", "time": "10:00", "why": "Closed on Sunday.",
+    "travel": { "mode": "train", "minutes": 15, "bufferMinutes": 5 },
+    "shift": { "d4-3": "11:30" } } ]
+```
+A real second chance on another day of the trip. The card says "If you miss it: Mon 5 Apr, 10 am", and skipping the stop offers to move it there. `travel` (and `route`) is how to get there from the stop before it on **that** day. `shift` gives new times to stops on that day that have to start later. `hours` and `note` can differ from the original. Only add this when the place is open then and the day has room.
 
 #### `eat`
 ```json

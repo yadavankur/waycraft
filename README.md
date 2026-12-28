@@ -31,6 +31,9 @@ The format is documented for AIs as much as for people. Change the doc, and ever
 
 - **Day plan** in morning / afternoon / evening sections, with a "Leave at …" row before each stop (travel time plus spare time), step-by-step routes, and the next stop highlighted.
 - **Filters** for Travel, Food and Booked. They squash the other stops to thin lines and never remove them, so the now line and the next stop always stay in view.
+- **Closing times** on each card, for that date. They turn red when you'd arrive with less than an hour left.
+- **If you miss it**: a stop can carry a second chance on another day, and one tap moves it there.
+- **Search** across the plan, bookings, food, packing, notes and local names, offline.
 - **Choices** for part of a day, skipping stops on the go (the time is handed back as free time), and Story mode for just the highlights.
 - **Bookings** with book-ahead items flagged, timed slots with a clock badge, flights, and stays with door codes and check-in steps.
 - **Show-a-local cards**: place names and stations in the local script, "ask the way" and check-in phrases, plus a diet card for restaurant staff.
@@ -60,7 +63,7 @@ trips/     your trips live here locally (git-ignored); only the sample is commit
 ## Building
 
 - **Web:** `python3 web/build_web.py` writes `web/dist/`: the project page at the root and the app under `app/`. Pushing to `main` publishes it with GitHub Pages (Settings → Pages → Source: GitHub Actions).
-- **Android:** pushing to `main` builds the APK in GitHub Actions; and publishes it as the [latest release](../../releases/latest), with `waycraft.apk` attached. Builds are signed with a shared dev key (`android/app/dev.keystore`) so each one installs over the last. It's public on purpose: fine for sideloading, not for publishing. To use your own key, add the secrets `KEYSTORE_BASE64`, `KEYSTORE_PASSWORD`, `KEY_ALIAS`, `KEY_PASSWORD`.
+- **Android:** pushing to `main` builds the APK in GitHub Actions and publishes it as the [latest release](../../releases/latest), with `waycraft.apk` attached. Builds are signed with a shared dev key (`android/app/dev.keystore`) so each one installs over the last. It's public on purpose: fine for sideloading, not for publishing. To use your own key, add the secrets `KEYSTORE_BASE64`, `KEYSTORE_PASSWORD`, `KEY_ALIAS`, `KEY_PASSWORD`.
 - **Reading aids** (romaji and hiragana for Japanese, pinyin for Chinese): `pip install -r tools/requirements.txt`, then `python3 tools/pack_trip.py trips/my-trip.json`. Optional; a trip works without them.
 - **One private file** with a trip baked in: `python3 web/build_web.py --embed trips/x.packed.json --out x-private.html`. Never commit it.
 

@@ -72,6 +72,8 @@ class TripWidget : AppWidgetProvider() {
             val defZone = zoneOf(trip.optJSONObject("ui")?.optString("timezone") ?: "", ZoneId.systemDefault())
             val choices = state.optJSONObject("choice") ?: JSONObject()
             val skip = state.optJSONObject("skip") ?: JSONObject()
+            val times = state.optJSONObject("times") ?: JSONObject()      // stops pushed back by one moved to this day
+            val added = state.optJSONArray("added").objects()
             val days = ArrayList<Day>()
             val items = ArrayList<Item>()
             trip.optJSONArray("days").objects().forEachIndexed { di, day ->
@@ -86,14 +88,16 @@ class TripWidget : AppWidgetProvider() {
                     val sel = if (choices.has(date)) choices.optString(date) else ch.optString("selected")
                     ch.optJSONArray("options").objects().firstOrNull { it.optString("key") == sel }?.let { stops.addAll(it.optJSONArray("stops").objects()) }
                 }
-                stops.sortBy { minutes(it.optString("time")) ?: 0 }
+                added.filter { it.optString("date") == date }.forEach { stops.addAll(it.optJSONArray("stops").objects()) }
+                fun timeOf(s: JSONObject) = times.optString(s.optString("id")).ifBlank { s.optString("time") }
+                stops.sortBy { minutes(timeOf(it)) ?: 0 }
                 var prevType = ""
                 for (s in stops) {
                     if (skip.optBoolean(s.optString("id"), false)) continue
                     val afterTransit = prevType.isEmpty() || prevType in TRANSIT
                     val type = s.optString("type")
                     prevType = type
-                    val arriveMin = minutes(s.optString("time")) ?: continue
+                    val arriveMin = minutes(timeOf(s)) ?: continue
                     val z = zoneOf(s.optString("tz"), dz)
                     val arrive = at(date, arriveMin, z)
                     val tr = s.optJSONObject("travel")

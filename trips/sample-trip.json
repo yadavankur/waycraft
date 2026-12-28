@@ -366,6 +366,18 @@
      "lookFor": [
       "The cathedral cloister and its geese",
       "The bridge on Carrer del Bisbe"
+     ],
+     "again": [
+      {
+       "date": "2030-06-16",
+       "time": "12:45",
+       "why": "The lanes start right outside the Picasso Museum, and there's time before lunch.",
+       "travel": {
+        "mode": "walk",
+        "minutes": 5,
+        "bufferMinutes": 0
+       }
+      }
      ]
     },
     {
@@ -468,7 +480,12 @@
       "Morning light through the stained glass",
       "The Nativity façade",
       "The tree-like columns"
-     ]
+     ],
+     "hours": {
+      "open": "09:00",
+      "close": "20:00",
+      "usual": true
+     }
     },
     {
      "id": "b2",
@@ -490,7 +507,12 @@
       "The mosaic dragon on the stairs",
       "The serpentine bench",
       "The view to the sea"
-     ]
+     ],
+     "hours": {
+      "open": "09:30",
+      "close": "19:30",
+      "usual": true
+     }
     },
     {
      "id": "b3",
@@ -656,7 +678,13 @@
      "lookFor": [
       "The Las Meninas series",
       "The teenage portraits"
-     ]
+     ],
+     "hours": {
+      "open": "10:00",
+      "close": "19:00",
+      "last": "18:30",
+      "usual": true
+     }
     },
     {
      "id": "c3",
