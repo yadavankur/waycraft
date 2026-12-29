@@ -45,7 +45,8 @@
    "haveRes": "Tengo una reserva.",
    "bookingNo": "Número de reserva: ",
    "party": "Personas: ",
-   "thanks": "Muchas gracias."
+   "thanks": "Muchas gracias.",
+   "driver": "Llévenos a esta dirección, por favor."
   },
   "geo": [
    41.4,

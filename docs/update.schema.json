@@ -962,6 +962,9 @@
     "stayId": {
      "type": "string"
     },
+    "toStay": {
+     "type": "string"
+    },
     "flightLeg": {
      "type": "string"
     },

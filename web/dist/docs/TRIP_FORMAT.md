@@ -64,7 +64,7 @@ Time zones are IANA names (`Asia/Tokyo`, `Europe/Paris`).
 | `askTheWay` | `false` hides the "ask the way" cards |
 | `local` | Translated labels and phrases (below) |
 
-`ui.local` keys (all strings, all optional, in the local language): `welcomeHome`, `lookFor`, `bookings`, `flights`, `food`, `packing`, `bookAhead`, `booked`, `optional`, `payOnDay`, `wantToGo` ("I want to go here."), `showWay` ("Could you show me the way?"), `whereLift` ("Where is the lift?"), `nearestStation` ("Nearest station: "), `listSep` (list separator, e.g. `"、"` or `", "`), `phone` ("Phone: "), `haveRes` ("I have a reservation."), `bookingNo` ("Booking number: "), `party` ("Party: "), `thanks` ("Thank you.").
+`ui.local` keys (all strings, all optional, in the local language): `welcomeHome`, `lookFor`, `bookings`, `flights`, `food`, `packing`, `bookAhead`, `booked`, `optional`, `payOnDay`, `wantToGo` ("I want to go here."), `driver` ("Please take us to this address.", on the big address screen for taxi drivers), `showWay` ("Could you show me the way?"), `whereLift` ("Where is the lift?"), `nearestStation` ("Nearest station: "), `listSep` (list separator, e.g. `"、"` or `", "`), `phone` ("Phone: "), `haveRes` ("I have a reservation."), `bookingNo` ("Booking number: "), `party` ("Party: "), `thanks` ("Thank you.").
 
 ---
 
@@ -123,6 +123,7 @@ Time zones are IANA names (`Asia/Tokyo`, `Europe/Paris`).
 | `status` | | `booked`, `tbd` (must book ahead, shown with a red border), `optional`, `pay-on-day`, `free` (no ticket needed). Usually comes from the linked booking instead |
 | `bookingId` | | Links the stop to an item in `bookings` (shows its status, ref and links) |
 | `stayId` | | Links to an item in `stays` (check-in, checkout, door codes) |
+| `toStay` | | On the last trip of the day back to where you sleep (train home, groceries on the way): the stay's id. Adds a button to the stay's card, with the address and door codes, and points the map there. Don't use `stayId` for this |
 | `flightLeg` | | Links the stop to a flight leg by its flight number, e.g. `"TP123"` (shows the flight's status and ref) |
 | `placeId` | | Links to `places`, adds a "show this to a local" card |
 | `timed` | | A fixed entry slot, `"HH:MM–HH:MM"`. Shows a clock badge and a reminder 15 min before |
@@ -229,7 +230,7 @@ With `geo` set, the app asks [Open-Meteo](https://open-meteo.com/) for the chanc
   "address": "Estrada da Pena, Sintra", "place": "…", "placeEn": "…", "floorAsk": false,
   "stations": [ ["Sintra", "Sintra station, then bus 434"] ] } }
 ```
-`ja` = name in local script (big text), `en` = English. `stations` are `[local name, English]`. `place`/`placeEn` = building or mall the place is inside; `floorAsk: true` adds "Where is the lift?".
+`ja` = name in local script (big text), `en` = English. Give every place an `address` in the local script when there is one, building name included: "Show the taxi driver" fills the screen with it (a stay uses its own `address`). `stations` are `[local name, English]`. `place`/`placeEn` = building or mall the place is inside; `floorAsk: true` adds "Where is the lift?".
 
 ## Packing
 ```json
@@ -309,7 +310,7 @@ To change one day, the bookings or the packing list without resending the whole 
 | `sos`, `trip` | `sos` is replaced; `trip` fields are merged |
 | `remove` | Lists to delete: `days` (dates), `stops` (ids), `bookings` / `stays` / `flights` (ids), `packing` (group names), `places` (keys) |
 
-Stop ids must still be unique across the merged trip, and every `bookingId`, `stayId` and `placeId` must point at something that exists after the merge. Before anything changes, the app shows what the update will replace, add or remove, and asks to apply it. It checks the merged result and changes nothing if there is a problem.
+Stop ids must still be unique across the merged trip, and every `bookingId`, `stayId`, `toStay` and `placeId` must point at something that exists after the merge. Before anything changes, the app shows what the update will replace, add or remove, and asks to apply it. It checks the merged result and changes nothing if there is a problem.
 
 Waycraft's **Export** can produce the same kind of file for a single day, the bookings or the packing list, so you can hand just that part to an AI to change.
 

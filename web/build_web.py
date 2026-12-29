@@ -73,6 +73,7 @@ window.WC = (function () {
       if (s.again != null) { if (!arr(s.again)) E.push(w + ': "again" should be a list'); else s.again.forEach(function (a) { if (!a || !D.test(a.date || '') || !T.test(a.time || '')) E.push(w + ': each "again" needs a "date" (YYYY-MM-DD) and a "time" (HH:MM)'); }); }
       if (s.bookingId && !bk[s.bookingId]) E.push(w + ': bookingId "' + s.bookingId + '" is not in "bookings"');
       if (s.stayId && !st[s.stayId]) E.push(w + ': stayId "' + s.stayId + '" is not in "stays"');
+      if (s.toStay && !st[s.toStay]) E.push(w + ': toStay "' + s.toStay + '" is not in "stays"');
       if (s.placeId && !pl[s.placeId]) E.push(w + ': placeId "' + s.placeId + '" is not in "places"');
     }
     o.days.forEach(function (d, i) {
