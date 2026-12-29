@@ -517,6 +517,7 @@
      "when": {
       "enum": [
        "go",
+       "shop",
        "land"
       ]
      }
@@ -861,6 +862,12 @@
   },
   "title": {
    "type": "string"
+  },
+  "notes": {
+   "type": "object",
+   "additionalProperties": {
+    "type": "string"
+   }
   }
  },
  "$defs": {

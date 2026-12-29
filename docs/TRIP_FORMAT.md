@@ -231,10 +231,17 @@ With `geo` set, the app asks [Open-Meteo](https://open-meteo.com/) for the chanc
 ## Packing
 ```json
 [ { "group": "Documents", "emoji": "📄", "items": [ { "id": "p1", "label": "Passports", "qty": 2, "packed": false } ] },
-  { "group": "Gifts to bring home", "emoji": "🎁", "when": "land",
+  { "group": "Gifts to bring home", "emoji": "🎁", "when": "shop",
     "items": [ { "id": "s1", "label": "Tinned sardines", "note": "For the neighbours. Any grocery shop in Baixa" } ] } ]
 ```
-`when` decides the list a group belongs to: `"go"` (default, "Pack before you go") or `"land"` ("Pack before you land": shopping and gifts to bring home). The first list is on top until the outbound flight lands, then they swap. `note` is a small line under an item: who it's for, where to buy it, whether to declare it at customs.
+`when` decides the list a group belongs to: `"go"` (default, "Pack before you go"), `"shop"` ("Buy while you're there": anything to buy at the destination, gifts included) or `"land"` ("Pack before you land": things to do or have ready for the trip home). "Pack before you go" is on top until the outbound flight lands, then it goes last. Ticked items shrink to one line. The traveller can add items and move them between lists. `note` is a small line under an item: who it's for, where to buy it, whether to declare it at customs.
+
+## Notes
+Optional. The traveller's own words, added in the app and included when they export a trip. Don't write these yourself: put your notes in a stop's `note`.
+```json
+"notes": { "leg:LS401": "Gate 12", "stop:d1-3": "Ask for a window table" }
+```
+Keys: `stop:<id>`, `go:<id>` (getting to that stop), `leg:<flight>`, `ent:<booking key>`, `pack:<item id>`, `eat:<place name>`.
 
 ## Food (diet cards)
 Keyed by language code, one card per language you'll need. Leave `food` out if nobody has a dietary need.

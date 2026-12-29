@@ -141,6 +141,7 @@ window.WC = (function () {
     if (p.places) { t.places = t.places || {}; Object.keys(p.places).forEach(function (k) { t.places[k] = p.places[k]; }); changes.push('places'); }
     (rm.places || []).forEach(function (k) { if (t.places) delete t.places[k]; });
     if (p.ui) { var loc = Object.assign({}, (t.ui || {}).local || {}, p.ui.local || {}); t.ui = Object.assign({}, t.ui || {}, p.ui); t.ui.local = loc; changes.push('labels'); }
+    if (p.notes) { t.notes = Object.assign({}, t.notes || {}, p.notes); changes.push('notes'); }
     if (p.food) { t.food = Object.assign({}, t.food || {}, p.food); changes.push('food cards'); }
     if (p.sos) { t.sos = p.sos; changes.push('SOS'); }
     if (p.trip) { t.trip = Object.assign({}, t.trip, p.trip); changes.push('trip details'); }

@@ -667,6 +667,7 @@
      "when": {
       "enum": [
        "go",
+       "shop",
        "land"
       ]
      }
@@ -907,6 +908,12 @@
       "type": "string"
      }
     }
+   }
+  },
+  "notes": {
+   "type": "object",
+   "additionalProperties": {
+    "type": "string"
    }
   }
  },

@@ -103,6 +103,30 @@ a { color: var(--shu); }
 .wxb .e { font-size: 30px; line-height: 1; } .wxb .m { flex: 1; min-width: 0; } .wxb b { display: block; font-size: 17px; line-height: 1.3; } .wxb small { display: block; font-size: 14px; font-weight: 600; opacity: .92; }
 .wxb button { flex: none; min-height: 44px; border: 0; border-radius: 999px; padding: 0 14px; background: #fff; color: #1F4A73; font: inherit; font-size: 15px; font-weight: 800; cursor: pointer; }
 html.hc .wxb { background: #000; border: 2px solid #000; } html.hc .wxb button { color: #000; }
+.nb { font-style: normal; font-size: .72em; vertical-align: .12em; }
+[data-n] { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
+.leg.tap { cursor: pointer; }
+.note { display: block; width: calc(100% - 40px); margin: 0 20px 14px; box-sizing: border-box; font: inherit; color: var(--ink); text-align: left; }
+.note.add { min-height: 44px; padding: 0 14px; border: 2px dashed var(--line); border-radius: 12px; background: none; font-size: 16px; font-weight: 700; color: var(--body); cursor: pointer; }
+.note.has { padding: 12px 14px; border: 0; border-left: 5px solid #E0A526; border-radius: 4px 12px 12px 4px; background: #FFF3CF; cursor: pointer; }
+.note.has b { display: flex; justify-content: space-between; font-size: 14px; color: #5E4708; } .note.has b span { text-decoration: underline; }
+.note.has .t { display: block; margin-top: 4px; font-size: 18px; font-weight: 600; white-space: pre-wrap; overflow-wrap: anywhere; }
+.note label { display: block; font-size: 14px; font-weight: 700; margin-bottom: 6px; }
+.note textarea { width: 100%; box-sizing: border-box; padding: 12px; border: 2.5px solid var(--ink); border-radius: 12px; font: inherit; font-size: 18px; background: #fff; color: var(--ink); resize: vertical; }
+.note div { display: flex; gap: 10px; margin-top: 8px; } .note div button { min-height: 44px; padding: 0 20px; border: 0; border-radius: 999px; background: var(--ink); color: #fff; font: inherit; font-size: 16px; font-weight: 800; cursor: pointer; } .note div .del { background: none; color: var(--shu); }
+.npw { position: fixed; inset: 0; z-index: 90; display: flex; align-items: center; justify-content: center; padding: 28px; background: rgba(20, 18, 14, .35); }
+.np { max-width: 420px; width: 100%; box-sizing: border-box; padding: 20px 22px; background: #FFF3CF; color: #1a1a1a; clip-path: polygon(16px 0, calc(100% - 16px) 0, 100% 16px, 100% calc(100% - 16px), calc(100% - 16px) 100%, 16px 100%, 0 calc(100% - 16px), 0 16px); }
+.np small { font-size: 14px; font-weight: 700; color: #5E4708; } .np p { margin: 6px 0 0; font-size: 22px; font-weight: 700; line-height: 1.35; white-space: pre-wrap; overflow-wrap: anywhere; max-height: 60vh; overflow-y: auto; }
+.eat .enote { justify-self: start; min-height: 40px; padding: 0 12px; margin: 4px 8px 0 0; border: 2px solid var(--line); border-radius: 999px; background: none; font: inherit; font-size: 14px; font-weight: 700; color: var(--body); cursor: pointer; } .eat .n.mynote { background: #FFF3CF; padding: 6px 10px; border-radius: 6px; color: #1a1a1a; font-weight: 600; }
+.pkr { display: flex; align-items: stretch; border-top: 1.5px solid var(--line-soft); } .pkr .pk { flex: 1; min-width: 0; border-top: 0; padding-right: 4px; }
+.pkm { flex: none; width: 52px; border: 0; background: none; color: var(--muted); font-size: 24px; font-weight: 800; cursor: pointer; }
+/* Done items: one quiet chamfered line */
+.dnl { --c: 10px; position: relative; display: flex; align-items: center; gap: 8px; width: calc(100% - 40px); min-height: 44px; margin: 12px 20px 10px; padding: 0 14px; box-sizing: border-box; border: 0; background: var(--line); color: var(--muted); font: inherit; font-size: 15px; text-align: left; cursor: pointer; }
+.dnl, .dnl::before { clip-path: polygon(var(--c) 0, calc(100% - var(--c)) 0, 100% var(--c), 100% calc(100% - var(--c)), calc(100% - var(--c)) 100%, var(--c) 100%, 0 calc(100% - var(--c)), 0 var(--c)); }
+.dnl::before { content: ''; position: absolute; inset: 1.5px; --c: 9.4px; background: var(--washi); }
+.dnl > span { position: relative; } .dnl .n { flex: none; font-weight: 800; color: var(--green); } .dnl .w { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .dnl .v { flex: none; }
+.padd { display: flex; gap: 8px; margin: 12px 20px 4px; } .padd input { flex: 1; min-width: 0; min-height: 46px; box-sizing: border-box; border: 2px solid var(--line); border-radius: 12px; padding: 0 12px; font: inherit; font-size: 17px; background: #fff; color: var(--ink); }
+.padd button { min-height: 46px; padding: 0 16px; border: 0; border-radius: 12px; background: var(--ink); color: #fff; font: inherit; font-size: 16px; font-weight: 800; cursor: pointer; }
 .wetb small { display: block; font-size: 14px; font-weight: 600; margin-top: 2px; }
 .wxf { margin: 0; padding: 12px 20px 4px; font-size: 13px; color: var(--muted); } .wxf a { color: inherit; }
 .stop .hr { font-size: 15px; font-weight: 700; color: var(--body); line-height: 1.35; }
@@ -670,8 +694,8 @@ const dayLabel = n => UI.stamp === 'kanji' ? (n <= 10 ? (n === 10 ? '十' : KNUM
 const KEY = TRIP.stateKey || ('trip-state-' + (TRIP.id || 'default'));
 let saved = {};
 try { saved = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { saved = {}; }
-const S = { contacts: saved.contacts || [], tab: saved.tab || 'day', dayIdx: null, filter: '', expandPast: false, choice: saved.choice || {}, status: saved.status || {}, packed: saved.packed || {}, lang: saved.lang || Object.keys(FOOD)[0], sz: saved.sz != null ? saved.sz : (saved.hc ? 2 : 1), hc: !!saved.hc, skip: saved.skip || {}, again: saved.again || {}, wet: saved.wet || {}, q: '', find: false, peek: {}, story: null, sheet: null, show: null, toast: null, slide: '' };
-const persist = () => { try { localStorage.setItem(KEY, JSON.stringify({ contacts: S.contacts, tab: S.tab, choice: S.choice, status: S.status, packed: S.packed, lang: S.lang, hc: S.hc, sz: S.sz, skip: S.skip, again: S.again, wet: S.wet })); } catch (e) {} };
+const S = { contacts: saved.contacts || [], tab: saved.tab || 'day', dayIdx: null, filter: '', expandPast: false, choice: saved.choice || {}, status: saved.status || {}, packed: saved.packed || {}, lang: saved.lang || Object.keys(FOOD)[0], sz: saved.sz != null ? saved.sz : (saved.hc ? 2 : 1), hc: !!saved.hc, skip: saved.skip || {}, again: saved.again || {}, wet: saved.wet || {}, notes: saved.notes || {}, mine: saved.mine || [], shop: saved.shop || {}, doneOpen: {}, edit: null, np: null, q: '', find: false, peek: {}, story: null, sheet: null, show: null, toast: null, slide: '' };
+const persist = () => { try { localStorage.setItem(KEY, JSON.stringify({ contacts: S.contacts, tab: S.tab, choice: S.choice, status: S.status, packed: S.packed, lang: S.lang, hc: S.hc, sz: S.sz, skip: S.skip, again: S.again, wet: S.wet, notes: S.notes, mine: S.mine, shop: S.shop })); } catch (e) {} };
 const D = TRIP, days = D.days;
 const legMap = {}; D.flights.forEach(f => f.legs.forEach(l => { legMap[l.flight] = { f, l }; }));
 const stayMap = {}; D.stays.forEach(s => { stayMap[s.id] = s; });
@@ -771,6 +795,47 @@ function wxFoot(d) {
   return '<p class="wxf">Forecast ' + (h < 1 ? 'just updated' : h < 48 ? h + ' h old' : Math.round(h / 24) + ' days old') + ' · <a href="https://open-meteo.com/" target="_blank" rel="noopener">Weather data by Open-Meteo.com</a></p>';
 }
 
+/* ---------- notes: your own words on anything ----------
+   S.notes = { key: text }. Keys: stop:<id>, go:<id> (the trip to a stop), leg:<flight>, ent:<booking>, pack:<id>, eat:<name>.
+   A flight has one note, shared by its card in the day and in Flights. Notes in the trip file (TRIP.notes) are the starting point. */
+const noteOf = k => String((S.notes[k] !== undefined ? S.notes[k] : (TRIP.notes || {})[k]) || '');
+const stopKey = s => s.flightLeg && legMap[s.flightLeg] ? 'leg:' + s.flightLeg : 'stop:' + String(s.id).split('@')[0];
+const goKey = s => 'go:' + String(s.id).split('@')[0];
+const nm = k => noteOf(k).trim() ? '<i class="nb" role="img" aria-label="Has a note">📝</i> ' : '';
+const dn = k => ' data-n="' + esc(k) + '"';
+function editNote(k) { S.edit = k; renderLayer(); const el = document.getElementById('nt'); if (el) { el.focus(); el.setSelectionRange(el.value.length, el.value.length); } }
+function noteBox(k) {
+  const t = noteOf(k);
+  if (S.edit === k) return '<div class="note"><label for="nt">📝 My note</label><textarea id="nt" rows="3" data-k="' + esc(k) + '" placeholder="Gate, seat, a reminder…">' + esc(t) + '</textarea><div><button ' + act(() => { S.edit = null; render(); }) + '>Done</button>' + (t.trim() ? '<button class="del" ' + act(() => { S.edit = null; set({ notes: Object.assign({}, S.notes, { [k]: '' }) }); flash('Note deleted'); }) + '>Delete</button>' : '') + '</div></div>';
+  return t.trim() ? '<button class="note has" ' + act(() => editNote(k)) + '><b>📝 My note <span>Edit</span></b><span class="t">' + esc(t.trim()) + '</span></button>' : '<button class="note add" ' + act(() => editNote(k)) + '>📝 Add a note</button>';
+}
+function noteFor(k) {
+  const i = k.indexOf(':'), p = k.slice(0, i), id = k.slice(i + 1);
+  if (p === 'stop' || p === 'go') { const b = baseStop[id]; return b ? { e: b.s.emoji || EMO[b.s.type] || '📍', t: (p === 'go' ? 'Travel to ' : '') + b.s.title } : null; }
+  if (p === 'leg') { const l = legMap[id]; return l ? { e: '✈️', t: l.l.flight + ' · ' + l.l.from.city + ' to ' + l.l.to.city } : null; }
+  if (p === 'ent') { const e = entities().find(x => x.key === id); return e ? { e: e.emoji, t: e.title } : null; }
+  if (p === 'pack') { const x = packAll().find(y => y.it.id === id); return x ? { e: '🧳', t: x.it.label } : null; }
+  return { e: '🍽️', t: id };
+}
+/* Long press: shows the note if there is one, otherwise nothing. */
+let lpT = null, lpHit = false, lpX = 0, lpY = 0;
+const lpStop = () => { clearTimeout(lpT); lpT = null; };
+document.addEventListener('pointerdown', ev => {
+  lpHit = false; lpStop(); const el = ev.target.closest('[data-n]'); if (!el || ev.button) return;
+  lpX = ev.clientX; lpY = ev.clientY; const k = el.getAttribute('data-n');
+  lpT = setTimeout(() => { lpT = null; lpHit = true; tx = null; if (noteOf(k).trim()) { S.np = k; renderLayer(); } }, 480);
+});
+document.addEventListener('pointermove', ev => { if (lpT && Math.hypot(ev.clientX - lpX, ev.clientY - lpY) > 10) lpStop(); });
+['pointerup', 'pointercancel'].forEach(e => document.addEventListener(e, lpStop));
+document.addEventListener('contextmenu', ev => { if (ev.target.closest('[data-n]')) ev.preventDefault(); });
+document.addEventListener('click', ev => { if (lpHit) { lpHit = false; ev.preventDefault(); ev.stopImmediatePropagation(); } }, true);
+document.addEventListener('input', ev => { if (ev.target.id !== 'nt') return; S.notes = Object.assign({}, S.notes, { [ev.target.dataset.k]: ev.target.value }); persist(); });
+function peekHtml() {
+  if (!S.np) return '';
+  const f = noteFor(S.np) || { e: '📝', t: '' };
+  return '<div class="npw" ' + act(() => { S.np = null; renderLayer(); }) + '><div class="np" role="dialog" aria-label="Note"><small>' + f.e + ' ' + esc(f.t) + '</small><p>📝 ' + esc(noteOf(S.np).trim()) + '</p></div></div>';
+}
+
 /* ---------- opening hours ---------- */
 const wall = m => fmt(m).replace(':00', '');
 /* Returns { txt, bad } for a stop, or null. eta = when you'd really get there; left = already there. */
@@ -803,7 +868,7 @@ function syncNative() { if (!NATIVE) return; clearTimeout(syncT); syncT = setTim
   days.filter(wetOn).forEach(d => { (d.wet.drop || []).forEach(id => { skip[id] = true; }); added.push({ date: d.date, stops: d.wet.stops || [] }); if (d.wet.alerts) alerts[d.date] = d.wet.alerts; });
   return { choice: S.choice, skip, added, times, alerts };
 })()); if (j !== lastSync) { lastSync = j; nat('syncState', j); } }, 400); }
-function set(patch) { Object.assign(S, patch); persist(); render(); syncNative(); }
+function set(patch) { Object.assign(S, patch); if ('sheet' in patch) S.edit = null; persist(); render(); syncNative(); }
 let toastT;
 function flash(msg) { clearTimeout(toastT); S.toast = msg; renderLayer(); toastT = setTimeout(() => { S.toast = null; renderLayer(); }, 1800); }
 function copyText(t) { try { navigator.clipboard.writeText(t).then(() => flash('Copied'), () => flash(t)); } catch (e) { flash(t); } }
@@ -920,14 +985,14 @@ function viewDay() {
     const eta = isNxt && s.travel && !s.inPark ? Math.max(hm(s.time), now + s.travel.minutes) : hm(s.time);
     const hl = past ? null : hoursLine(s, eta, isCur ? now : null), ch = past || S.again[s.id] ? null : chances(s)[0];
     if (!full) {
-      h += '<button class="thin' + (past ? ' past' : '') + '" data-s="' + esc(s.id) + '" ' + act(() => set({ sheet: { kind: 'stop', di: selIdx, id: s.id } })) + '><span class="tm">' + fmt(s.time) + '</span><span class="em">' + (s.emoji || EMO[s.type] || '📍') + '</span><span class="tt">' + (isCur && cur ? '<b>Now</b> ' : '') + esc(s.title) + '</span>'
+      h += '<button class="thin' + (past ? ' past' : '') + '" data-s="' + esc(s.id) + '"' + dn(stopKey(s)) + ' ' + act(() => set({ sheet: { kind: 'stop', di: selIdx, id: s.id } })) + '><span class="tm">' + fmt(s.time) + '</span><span class="em">' + (s.emoji || EMO[s.type] || '📍') + '</span><span class="tt">' + (isCur && cur ? '<b>Now</b> ' : '') + nm(stopKey(s)) + esc(s.title) + '</span>'
         + (hl && hl.bad ? '<span class="lv ah">⚠️ ' + esc(hl.txt.split(/ · |\. /)[0]) + '</span>' : ahead ? '<span class="lv ah">Book ahead</span>' : hasLeave && !bigLeave && !arrived && !isPast ? '<span class="lv">' + (MODE[s.travel.mode] || ['➡️'])[0] + ' ' + fmt(startOf(s)) + '</span>' : '') + '</button>';
       if (isCur) h += '<div class="nowline"><span>' + fmt(now) + '</span><span></span></div>';
       return;
     }
     const xtra = !F ? '' : F === 'travel' ? flightLine(s) : whereLine(s, prev, isT && !isCur && !isNxt ? hm(s.time) - now : null, isCur);
     const eats = !s.eat ? '' : F === 'food' ? '<span class="el">' + s.eat.map(x => '<span>' + (EKIND[x.kind] || ['🍽️'])[0] + ' ' + esc(x.name) + '</span>').join('') + '</span>' : null;
-    h += '<button data-s="' + esc(s.id) + '" class="' + cls + '" ' + act(() => set({ sheet: { kind: 'stop', di: selIdx, id: s.id } })) + '><span class="tm">' + fmt(s.time) + '<span class="em">' + (s.emoji || EMO[s.type] || '📍') + '</span></span><span class="c">' + (cur || next ? '<span class="tag">' + (next ? 'Next · in ' + dur(hm(s.time) - now) : 'Now') + '</span>' : '') + '<span class="st">' + esc(s.title) + (s.titleJa ? ' <span class="sj" lang="' + (s.titleLang || UI.lang) + '">' + rbh(s.titleJa, s.titleLang) + '</span>' : '') + '</span>' + (hl ? '<span class="hr' + (hl.bad ? ' bad' : '') + '">' + (hl.bad ? '⚠️ ' : '🕒 ') + esc(hl.txt) + '</span>' : '') + (ch && !F ? '<span class="hr ch">↻ If you miss it: ' + shortDay(ch.date) + ', ' + wall(ch.time) + '</span>' : '') + xtra + (eats != null ? eats : s.eat ? '<span class="eh">🍽️ ' + s.eat.length + (s.eat.length === 1 ? ' place' : ' places') + (s.inPark ? ' to eat: ' : ' nearby: ') + esc(s.eat.map(x => (EKIND[x.kind] || [''])[0]).join(' ')) + '</span>' : '') + (s.about && !F ? '<span class="ab">' + esc(s.about) + '</span>' : '') + '</span>' + pills + '</button>';
+    h += '<button data-s="' + esc(s.id) + '"' + dn(stopKey(s)) + ' class="' + cls + '" ' + act(() => set({ sheet: { kind: 'stop', di: selIdx, id: s.id } })) + '><span class="tm">' + fmt(s.time) + '<span class="em">' + (s.emoji || EMO[s.type] || '📍') + '</span></span><span class="c">' + (cur || next ? '<span class="tag">' + (next ? 'Next · in ' + dur(hm(s.time) - now) : 'Now') + '</span>' : '') + '<span class="st">' + nm(stopKey(s)) + esc(s.title) + (s.titleJa ? ' <span class="sj" lang="' + (s.titleLang || UI.lang) + '">' + rbh(s.titleJa, s.titleLang) + '</span>' : '') + '</span>' + (hl ? '<span class="hr' + (hl.bad ? ' bad' : '') + '">' + (hl.bad ? '⚠️ ' : '🕒 ') + esc(hl.txt) + '</span>' : '') + (ch && !F ? '<span class="hr ch">↻ If you miss it: ' + shortDay(ch.date) + ', ' + wall(ch.time) + '</span>' : '') + xtra + (eats != null ? eats : s.eat ? '<span class="eh">🍽️ ' + s.eat.length + (s.eat.length === 1 ? ' place' : ' places') + (s.inPark ? ' to eat: ' : ' nearby: ') + esc(s.eat.map(x => (EKIND[x.kind] || [''])[0]).join(' ')) + '</span>' : '') + (s.about && !F ? '<span class="ab">' + esc(s.about) + '</span>' : '') + '</span>' + pills + '</button>';
     if (F === 'travel' && s.route && TRANSIT[s.type] && !past) h += legsHtml(s.route.slice(firstLine(s.route)));
     if (isT && ia === k - 1) h += '<div class="nowline"><span>' + fmt(now) + '</span><span></span></div>';
   });
@@ -960,7 +1025,7 @@ function entities() {
 function viewBookings() {
   const sosLink = '<div style="padding:12px 16px 0"><button class="bigbtn sec" style="border-color:#B3261E;color:#B3261E" ' + act(openSos) + '>🆘 Emergency numbers</button></div>';
   const ents = entities();
-  const row = e => { const p = dp(e.date), ahead = e.status === 'tbd'; return '<button class="bk' + (ahead ? ' ahead' : e.status === 'optional' ? ' opt' : '') + '" ' + act(() => set({ sheet: { kind: 'entity', key: e.key } })) + '><span class="date"><b>' + p.d + '</b><span>' + p.mo + '</span></span><span style="min-width:0"><span class="tt">' + e.emoji + ' ' + esc(e.title) + '</span>' + (e.slots ? slotsHtml(e.slots) : '<span class="sb">' + esc(e.sub) + '</span>') + (e.codes ? '<span class="cchips">' + e.codes.map(c => '<span>' + c[2] + ' <b>' + esc(c[1]) + '</b></span>').join('') + '</span>' : '') + (e.ref ? '<span class="rf">' + esc(e.ref) + '</span>' : '') + '</span><span class="chev">' + icon('ChevronRight', 22) + '</span></button>'; };
+  const row = e => { const p = dp(e.date), ahead = e.status === 'tbd'; return '<button class="bk' + (ahead ? ' ahead' : e.status === 'optional' ? ' opt' : '') + '"' + dn('ent:' + e.key) + ' ' + act(() => set({ sheet: { kind: 'entity', key: e.key } })) + '><span class="date"><b>' + p.d + '</b><span>' + p.mo + '</span></span><span style="min-width:0"><span class="tt">' + nm('ent:' + e.key) + e.emoji + ' ' + esc(e.title) + '</span>' + (e.slots ? slotsHtml(e.slots) : '<span class="sb">' + esc(e.sub) + '</span>') + (e.codes ? '<span class="cchips">' + e.codes.map(c => '<span>' + c[2] + ' <b>' + esc(c[1]) + '</b></span>').join('') + '</span>' : '') + (e.ref ? '<span class="rf">' + esc(e.ref) + '</span>' : '') + '</span><span class="chev">' + icon('ChevronRight', 22) + '</span></button>'; };
   const groups = [
     [withLX('Book ahead', 'bookAhead'), 'var(--shu)', ents.filter(e => e.status === 'tbd')],
     [withLX('Booked', 'booked'), 'var(--green)', ents.filter(e => e.status === 'booked')],
@@ -981,7 +1046,8 @@ function viewFlights() {
       const prev = f.legs[i - 1];
       if (prev) h += '<div class="lay">⏳ ' + dur(da - abs(prev.arrive)) + ' layover in ' + esc(prev.to.city) + ' · stay airside</div>';
       const plus = l.arrive.slice(0, 10) !== l.depart.slice(0, 10);
-      h += '<div class="leg"><div class="top"><span>✈️ ' + esc(l.flight) + ' · ' + dp(l.depart).long + '</span><span class="status">' + st + '</span></div><div class="row"><div><div class="code">' + l.from.code + '</div><div class="time">' + fmt(l.depart.split('T')[1]) + '</div><div class="city">' + esc(l.from.city) + ' · T' + l.from.terminal + '</div></div><div class="mid"><div class="ln"><i></i>' + icon('Plane', 20) + '<i></i></div>' + esc(l.duration || '') + '</div><div style="text-align:right"><div class="code">' + l.to.code + '</div><div class="time">' + fmt(l.arrive.split('T')[1]) + (plus ? ' +1' : '') + '</div><div class="city">' + esc(l.to.city) + ' · T' + l.to.terminal + '</div></div></div></div>';
+      const lk = Object.keys(legMap).find(x => legMap[x].l === l) || l.flight;
+      h += '<div class="leg tap" role="button" tabindex="0"' + dn('leg:' + lk) + ' ' + act(() => set({ sheet: { kind: 'note', key: 'leg:' + lk } })) + '><div class="top"><span>' + nm('leg:' + lk) + '✈️ ' + esc(l.flight) + ' · ' + dp(l.depart).long + '</span><span class="status">' + st + '</span></div><div class="row"><div><div class="code">' + l.from.code + '</div><div class="time">' + fmt(l.depart.split('T')[1]) + '</div><div class="city">' + esc(l.from.city) + ' · T' + l.from.terminal + '</div></div><div class="mid"><div class="ln"><i></i>' + icon('Plane', 20) + '<i></i></div>' + esc(l.duration || '') + '</div><div style="text-align:right"><div class="code">' + l.to.code + '</div><div class="time">' + fmt(l.arrive.split('T')[1]) + (plus ? ' +1' : '') + '</div><div class="city">' + esc(l.to.city) + ' · T' + l.to.terminal + '</div></div></div></div>';
     });
     h += '<div class="ghead" style="padding-bottom:0;color:var(--muted)">Passengers</div>' + D.trip.travellers.map((nm, i) => '<div class="pax"><span>👤 ' + esc(nm) + '</span><span>' + esc((f.seats && f.seats[i]) || 'Seat at check-in') + '</span></div>').join('');
     h += '<button class="reflink" ' + act(() => set({ sheet: { kind: 'entity', key: 'f:' + f.id } })) + '><span><small>Booking reference</small><code>' + esc(f.ref) + '</code></span><b>Links ›</b></button>';
@@ -1018,20 +1084,32 @@ function landedOut() {
   const at = out ? out.legs[out.legs.length - 1].arrive : days[0].date + 'T00:00', p = at.split('T');
   return n.date > p[0] || (n.date === p[0] && n.min >= hm(p[1]));
 }
+const LISTS = { go: 'Pack before you go', shop: 'Buy while you’re there', land: 'Pack before you land' };
+/* Every item with the list it is on now: from the trip file, moved by you, or added by you. */
+function packAll() {
+  const out = [], seen = {};
+  (D.packing || []).forEach(g => g.items.forEach(it => { seen[it.id] = 1; const own = g.when === 'land' || g.when === 'shop' ? g.when : 'go', list = S.shop[it.id] || own; out.push({ it, list, g: list === own ? g : null }); }));
+  S.mine.filter(m => !seen[m.id]).forEach(m => out.push({ it: m, list: m.list, g: null }));
+  return out;
+}
+const isPacked = it => S.packed[it.id] !== undefined ? S.packed[it.id] : !!it.packed;
+function addMine(list) {
+  const el = document.getElementById('ad-' + list), t = (el && el.value || '').trim(); if (!t) { if (el) el.focus(); return; }
+  set({ mine: S.mine.concat([{ id: 'my' + Date.now().toString(36), label: t[0].toUpperCase() + t.slice(1), list }]) });
+  const n = document.getElementById('ad-' + list); if (n) n.focus();
+}
 function viewPacking() {
-  const isOn = it => S.packed[it.id] !== undefined ? S.packed[it.id] : !!it.packed;
-  const all = (D.packing || []).flatMap(g => g.items), done = all.filter(isOn).length;
-  let h = '<div class="ptitle"><span class="en">Pack</span><span class="ja" lang="' + UI.lang + '">' + esc(LX('packing')) + '</span>' + aaBtn() + '</div><p class="psub">' + done + ' of ' + all.length + ' packed</p><div class="progress"><i style="width:' + Math.round(done / (all.length || 1) * 100) + '%"></i></div>';
-  const go = (D.packing || []).filter(g => g.when !== 'land'), land = (D.packing || []).filter(g => g.when === 'land');
-  const parts = [['Pack before you go', go], ['Pack before you land', land]];
-  if (landedOut()) parts.reverse();
-  parts.filter(x => x[1].length).forEach(([title, groups]) => {
-    const its = groups.flatMap(g => g.items);
-    if (land.length) h += '<h2 class="pksec mincho">' + title + '<small>' + its.filter(isOn).length + ' of ' + its.length + '</small></h2>';
-    groups.forEach(g => {
-      h += '<div class="ghead">' + (g.emoji || '') + ' ' + esc(g.group) + '</div>';
-      g.items.forEach(it => { const c = isOn(it); h += '<button class="pk' + (c ? ' on' : '') + '" role="checkbox" aria-checked="' + c + '" ' + act(() => set({ packed: Object.assign({}, S.packed, { [it.id]: !c }) })) + '><span class="box">' + (c ? icon('Check', 20, 3) : '') + '</span><span><span class="lbl">' + esc(it.label) + (it.qty ? ' ×' + it.qty : '') + '</span>' + (it.note ? '<small class="pknote">' + esc(it.note) + '</small>' : '') + '</span></button>'; });
-    });
+  const all = packAll(), done = all.filter(x => isPacked(x.it)).length;
+  let h = '<div class="ptitle"><span class="en">Pack + Shop</span><span class="ja" lang="' + UI.lang + '">' + esc(LX('packing')) + '</span>' + aaBtn() + '</div><p class="psub">' + done + ' of ' + all.length + ' done</p><div class="progress"><i style="width:' + Math.round(done / (all.length || 1) * 100) + '%"></i></div>';
+  const name = it => it.label + (it.qty ? ' ×' + it.qty : '');
+  const row = ({ it }) => { const c = isPacked(it), k = 'pack:' + it.id; return '<div class="pkr"' + dn(k) + '><button class="pk' + (c ? ' on' : '') + '" role="checkbox" aria-checked="' + c + '" ' + act(() => set({ packed: Object.assign({}, S.packed, { [it.id]: !c }) })) + '><span class="box">' + (c ? icon('Check', 20, 3) : '') + '</span><span><span class="lbl">' + nm(k) + esc(name(it)) + '</span>' + (it.note ? '<small class="pknote">' + esc(it.note) + '</small>' : '') + '</span></button><button class="pkm" aria-label="Note and options for ' + esc(it.label) + '" ' + act(() => set({ sheet: { kind: 'item', id: it.id } })) + '>⋯</button></div>'; };
+  (landedOut() ? ['shop', 'land', 'go'] : ['go', 'shop', 'land']).forEach(list => {
+    const its = all.filter(x => x.list === list), ok = its.filter(x => isPacked(x.it)), todo = its.filter(x => !isPacked(x.it)), open = !!S.doneOpen[list];
+    h += '<h2 class="pksec mincho">' + LISTS[list] + '<small>' + (its.length ? ok.length + ' of ' + its.length : '') + '</small></h2>';
+    if (ok.length) h += '<button class="dnl' + (open ? ' open' : '') + '" aria-expanded="' + open + '" aria-label="' + ok.length + ' done. Tap to ' + (open ? 'hide' : 'show') + '" ' + act(() => { S.doneOpen[list] = !open; render(); }) + '><span class="n">✓ ' + ok.length + '</span><span class="w">' + (open ? 'Tap one to untick it' : esc(ok.map(x => x.it.label).join(', '))) + '</span><span class="v">' + (open ? '▴' : '▾') + '</span></button>' + (open ? '<div class="dnx">' + ok.map(row).join('') + '</div>' : '');
+    const groups = []; todo.forEach(x => { let g = groups.find(y => y.g === x.g); if (!g) groups.push(g = { g: x.g, xs: [] }); g.xs.push(x); });
+    groups.forEach(({ g, xs }) => { h += (g ? '<div class="ghead">' + (g.emoji || '') + ' ' + esc(g.group) + '</div>' : groups.length > 1 ? '<div class="ghead">📝 Added by you</div>' : '') + xs.map(row).join(''); });
+    h += '<div class="padd"><input id="ad-' + list + '" data-list="' + list + '" autocomplete="off" enterkeyhint="done" aria-label="Add to ' + LISTS[list] + '" placeholder="' + (list === 'shop' ? 'Add something to buy' : 'Add something to pack') + '"><button ' + act(() => addMine(list)) + '>+ Add</button></div>';
   });
   h += '<div style="padding:20px;text-align:center"><a href="#export" style="font-weight:800">⇩ Export the trip, a day or a list</a></div>';
   if (NATIVE) h += '<div style="padding:0 20px 12px;text-align:center"><p class="psub" style="margin:0 0 8px">🔔 ' + (nat('reminderCount') || 0) + ' reminders scheduled on this phone</p><button class="bigbtn sec" ' + act(() => nat('testReminder')) + '>Send a test reminder</button></div>';
@@ -1086,7 +1164,7 @@ function eatHtml(list) {
   return '<div class="eat"><h3>🍽️ Where to eat ' + (UI.eatNote ? '<small>' + esc(UI.eatNote) + '</small>' : '') + '</h3><ul>' + list.map(x => {
     const k = EKIND[x.kind] || ['🍽️', ''];
     const url = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(x.q || x.name) + (x.pid ? '&query_place_id=' + encodeURIComponent(x.pid) : '');
-    return '<li><span class="k k-' + x.kind + '">' + k[0] + ' ' + k[1] + '</span><b>' + esc(x.name) + '</b><span class="n">' + esc(x.note) + '</span><a href="' + esc(url) + '" target="_blank" rel="noopener">Open in Maps ↗</a></li>';
+    return '<li><span class="k k-' + x.kind + '">' + k[0] + ' ' + k[1] + '</span><b>' + nm('eat:' + x.name) + esc(x.name) + '</b><span class="n">' + esc(x.note) + '</span>' + (noteOf('eat:' + x.name).trim() ? '<span class="n mynote">' + esc(noteOf('eat:' + x.name).trim()) + '</span>' : '') + '<button class="enote" ' + act(() => { const back = S.sheet; set({ sheet: { kind: 'note', key: 'eat:' + x.name, back } }); }) + '>📝 ' + (noteOf('eat:' + x.name).trim() ? 'Edit note' : 'Note') + '</button><a href="' + esc(url) + '" target="_blank" rel="noopener">Open in Maps ↗</a></li>';
   }).join('') + '</ul></div>';
 }
 function linkHtml(l) {
@@ -1105,8 +1183,23 @@ function againBtns(s) {
   }).join('');
 }
 
+/* A short sheet for things without details of their own: a flight, a place to eat, a pack item. */
+function smallSheet() {
+  const sh = S.sheet, x = sh.kind === 'item' ? packAll().find(y => y.it.id === sh.id) : null; if (sh.kind === 'item' && !x) return '';
+  const k = x ? 'pack:' + sh.id : sh.key, f = noteFor(k); if (!f) return '';
+  const close = () => set({ sheet: sh.back || null, edit: null });
+  let h = '<div class="scrim" ' + act(close) + '></div><div class="sheet" role="dialog" aria-modal="true" aria-label="' + esc(f.t) + '"><div class="grab"></div><button class="x" aria-label="Close" ' + act(close) + '>' + icon('X', 22, 2.5) + '</button><div class="sh-head"><span class="e">' + f.e + '</span><span class="w">' + (x ? LISTS[x.list] : sh.key.startsWith('leg:') ? 'Flight' : 'Place to eat') + '</span><h2>' + esc(f.t) + '</h2></div>' + noteBox(k) + '<div class="btns">';
+  if (x) {
+    const to = l => { const m = S.mine.some(y => y.id === sh.id); set(m ? { mine: S.mine.map(y => y.id === sh.id ? Object.assign({}, y, { list: l }) : y), sheet: null } : { shop: Object.assign({}, S.shop, { [sh.id]: l }), sheet: null }); flash('Moved to “' + LISTS[l] + '”'); };
+    h += ['shop', 'go', 'land'].filter(l => l !== x.list).map(l => '<button class="bigbtn' + (l === 'shop' ? '' : ' sec') + '" ' + act(() => to(l)) + '>' + (l === 'shop' ? '🛒 Buy it there instead' : l === 'go' ? '🧳 Move to “Pack before you go”' : '🛬 Move to “Pack before you land”') + '</button>').join('');
+    if (S.mine.some(y => y.id === sh.id)) h += '<button class="bigbtn sec" ' + act(() => { set({ mine: S.mine.filter(y => y.id !== sh.id), sheet: null }); flash('Removed'); }) + '>🗑️ Remove it</button>';
+  } else if (sh.key.startsWith('leg:') && legMap[sh.key.slice(4)]) { const fl = D.flights.find(y => y.legs.includes(legMap[sh.key.slice(4)].l)); if (fl) h += '<button class="bigbtn sec" ' + act(() => set({ sheet: { kind: 'entity', key: 'f:' + fl.id }, edit: null })) + '>Booking details</button>'; }
+  return h + '</div></div>';
+}
+
 function sheetHtml() {
   if (!S.sheet) return '';
+  if (S.sheet.kind === 'note' || S.sheet.kind === 'item') return smallSheet();
   const C = clock();
   let o = null;
   const lk = linkHtml;
@@ -1125,14 +1218,15 @@ function sheetHtml() {
     if (e.provider) rows.push(['Booked with', e.provider]);
     if (e.notes) rows.push(['Booking notes', e.notes]);
     const links = (s.links || []).concat(e.links.filter(x => !(s.links || []).some(y => y.url === x.url))).concat([{ label: 'Directions in Google Maps', emoji: '🗺️', url: 'https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(s.place || s.titleJa || s.title) }]);
-    o = { codes: s.type === 'hotel' ? e.codes : null, steps: s.type === 'hotel' ? e.steps : null, house: s.type === 'hotel' ? e.house : null, skippable: isPlace && !['flight', 'hotel', 'checkout'].includes(s.type) && e.status !== 'booked', sid: s.id, from: s.from, offer: s, goTo: hasTrv && !s.inPark ? s.id : null, eat: s.eat, route: isPlace ? null : s.route, way: null, bja: e.bja, emoji: s.emoji || EMO[s.type] || '📍', when: dp(days[S.sheet.di].date).long + ' · ' + fmt(s.time), title: s.title, ja: s.titleJa, jaLang: s.titleLang, about: s.about, look: s.lookFor, status: e.status, key: e.key, ref: e.ref, rows, links };
+    o = { nk: stopKey(s), codes: s.type === 'hotel' ? e.codes : null, steps: s.type === 'hotel' ? e.steps : null, house: s.type === 'hotel' ? e.house : null, skippable: isPlace && !['flight', 'hotel', 'checkout'].includes(s.type) && e.status !== 'booked', sid: s.id, from: s.from, offer: s, goTo: hasTrv && !s.inPark ? s.id : null, eat: s.eat, route: isPlace ? null : s.route, way: null, bja: e.bja, emoji: s.emoji || EMO[s.type] || '📍', when: dp(days[S.sheet.di].date).long + ' · ' + fmt(s.time), title: s.title, ja: s.titleJa, jaLang: s.titleLang, about: s.about, look: s.lookFor, status: e.status, key: e.key, ref: e.ref, rows, links };
   } else {
     const e = entities().find(x => x.key === S.sheet.key); if (!e) return '';
-    o = { way: placeOf(e.placeId), bja: e.bja, emoji: e.emoji, when: dp(e.date).long, title: e.title, ja: e.ja, status: e.status, key: e.key, ref: e.ref, rows: e.rows, slots: e.slots, codes: e.codes, steps: e.steps, house: e.house, links: e.links, di: e.di };
+    o = { nk: 'ent:' + e.key, way: placeOf(e.placeId), bja: e.bja, emoji: e.emoji, when: dp(e.date).long, title: e.title, ja: e.ja, status: e.status, key: e.key, ref: e.ref, rows: e.rows, slots: e.slots, codes: e.codes, steps: e.steps, house: e.house, links: e.links, di: e.di };
   }
   let h = '<div class="scrim" ' + act(() => set({ sheet: null })) + '></div><div class="sheet" role="dialog" aria-modal="true" aria-label="' + esc(o.title) + '"><div class="grab"></div><button class="x" aria-label="Close" ' + act(() => set({ sheet: null })) + '>' + icon('X', 22, 2.5) + '</button>';
   h += '<div class="sh-head"><span class="e">' + o.emoji + '</span><span class="w">' + esc(o.when) + '</span><h2>' + esc(o.title) + '</h2>' + (o.ja ? '<span class="ja" lang="' + (o.jaLang || UI.lang) + '" ' + act(() => set({ show: { lines: [{ l: o.ja, e: o.title, size: 42, lang: o.jaLang || UI.lang, hira: true }] } })) + '>' + rbh(o.ja, o.jaLang) + '</span>' : '') + (o.status === 'booked' ? '<span class="pill booked" style="align-self:flex-start;margin-top:6px">Booked</span>' : '') + '</div>';
   if (o.status === 'tbd' && o.key) h += '<div class="aheadnote">Book ahead: this is better reserved before the day.</div>';
+  if (o.nk) h += noteBox(o.nk);
   h += jaButtons(o.way, o.ref, o.bja, o.title);
   if (o.about) h += '<p class="sh-about">' + esc(o.about) + '</p>';
   if (o.look && o.look.length) h += '<div class="look"><h3><span class="mincho" lang="' + UI.lang + '">' + esc(LX('lookFor')) + '</span> Look for</h3><ul>' + o.look.map(x => '<li><span>' + esc(x) + '</span></li>').join('') + '</ul></div>';
@@ -1207,7 +1301,8 @@ function buildIndex() {
   });
   entities().forEach(e => add('Bookings', e.emoji, e.title, dp(e.date).long + (e.ref ? ' · ' + e.ref : ''), [e.ref, e.sub, e.ja, (e.rows || []).map(r => r[1]), (e.codes || []).map(c => [c[0] + ' ' + c[1]]), e.steps || [], e.house || [], (e.slots || []).map(x => x.join(' '))], () => { S.tab = 'bookings'; S.sheet = { kind: 'entity', key: e.key }; }));
   Object.keys(D.places || {}).forEach(k => { const p = D.places[k]; add('Places', '🗺️', p.en, p.ja + ((p.stations || [])[0] ? ' · ' + p.stations[0][1] : ''), [p.ja, p.address, p.placeEn, (p.stations || [])], () => { S.sheet = null; S.show = wayShow(p); }, readingsOf(p.ja)); });
-  (D.packing || []).forEach(g => g.items.forEach(it => add('Pack', g.emoji || '🧳', it.label, g.group, [it.note, g.group], () => { S.tab = 'packing'; S.sheet = null; })));
+  packAll().forEach(x => add('Pack+Shop', x.list === 'shop' ? '🛒' : (x.g && x.g.emoji) || '🧳', x.it.label, LISTS[x.list] + (isPacked(x.it) ? ' · done' : ''), [x.it.note, x.g && x.g.group], () => { S.tab = 'packing'; if (isPacked(x.it)) S.doneOpen[x.list] = true; S.sheet = { kind: 'item', id: x.it.id }; }));
+  Object.keys(Object.assign({}, TRIP.notes, S.notes)).forEach(k => { const t = noteOf(k).trim(), f = t && noteFor(k); if (f) add('Note', '📝', t, f.e + ' ' + f.t, [], () => openNote(k)); });
   Object.keys(FOOD).forEach(k => { const F = FOOD[k], go = () => { S.tab = 'food'; S.lang = k; S.sheet = null; };
     (F.dishes || []).forEach(d => add('Food guide', d.e, d.en, d.local + (d.roman ? ' · ' + d.roman : ''), [d.local, d.roman, (d.not || [])], go));
     (F.skip || []).forEach(d => add('Food guide', d[0], d[2], 'Avoid · ' + d[1], [d[1]], go));
@@ -1218,6 +1313,13 @@ function buildIndex() {
   // The same stop in two versions of a day shows once, as the version you picked.
   const kept = new Set(X.filter(x => !x.alt).map(x => x.kind + x.title));
   return X.filter(x => !x.alt || !kept.has(x.kind + x.title));
+}
+function openNote(k) {
+  const i = k.indexOf(':'), p = k.slice(0, i), id = k.slice(i + 1), b = baseStop[id];
+  if ((p === 'stop' || p === 'go') && b) { let di = b.di; if (S.again[id]) di = days.findIndex(d => d.date === S.again[id]); const x = stopsOf(di).find(y => String(y.id).split('@')[0] === id); S.tab = 'day'; S.filter = ''; S.dayIdx = di; S.expandPast = true; S.sheet = x ? { kind: p === 'go' ? 'travel' : 'stop', di, id: x.id } : { kind: 'note', key: k }; }
+  else if (p === 'ent') { S.tab = 'bookings'; S.sheet = { kind: 'entity', key: id }; }
+  else if (p === 'pack') { S.tab = 'packing'; S.sheet = { kind: 'item', id }; }
+  else { if (p === 'leg') S.tab = 'flights'; S.sheet = { kind: 'note', key: k }; }
 }
 function findHits(q) {
   const w = fold(q).split(/\s+/).filter(Boolean); if (!w.length) return [];
@@ -1249,14 +1351,15 @@ function findHtml() {
 }
 function openFind() { INDEX = null; set({ find: true, q: '' }); const el = document.getElementById('fq'); if (el) el.focus(); }
 document.addEventListener('input', ev => { if (ev.target.id !== 'fq') return; S.q = ev.target.value; const r = document.getElementById('fres'); if (r) { r.innerHTML = findResults(); r.scrollTop = 0; } });
+document.addEventListener('keydown', ev => { if (ev.target.dataset && ev.target.dataset.list && ev.key === 'Enter') { ev.preventDefault(); addMine(ev.target.dataset.list); } });
 document.addEventListener('keydown', ev => { if (ev.target.id === 'fq' && ev.key === 'Enter') ev.target.blur(); });
 let awake = false;
 function renderLayer() {
   const wantAwake = !!(S.show || S.sos); if (wantAwake !== awake) { awake = wantAwake; nat('keepAwake', awake); }
-  document.getElementById('layer').innerHTML = findHtml() + storyHtml() + sheetHtml() + sosHtml() + showHtml() + exportHtml() + impErrHtml() + confirmHtml() + (S.toast ? '<div class="toast" role="status">' + esc(S.toast) + '</div>' : '');
+  document.getElementById('layer').innerHTML = findHtml() + storyHtml() + sheetHtml() + sosHtml() + showHtml() + peekHtml() + exportHtml() + impErrHtml() + confirmHtml() + (S.toast ? '<div class="toast" role="status">' + esc(S.toast) + '</div>' : '');
 }
-const TABS = [['day', 'Day', 'CalendarDays'], ['bookings', 'Bookings', 'Ticket'], ['flights', 'Flights', 'Plane'], ['food', 'Food', 'UtensilsCrossed'], ['packing', 'Pack', 'Luggage']]
-  .filter(t => (t[0] !== 'food' || Object.keys(FOOD).length) && (t[0] !== 'flights' || (TRIP.flights || []).length) && (t[0] !== 'packing' || (TRIP.packing || []).length));
+const TABS = [['day', 'Day', 'CalendarDays'], ['bookings', 'Bookings', 'Ticket'], ['flights', 'Flights', 'Plane'], ['food', 'Food', 'UtensilsCrossed'], ['packing', 'Pack+Shop', 'Luggage']]
+  .filter(t => (t[0] !== 'food' || Object.keys(FOOD).length) && (t[0] !== 'flights' || (TRIP.flights || []).length));
 if (!TABS.some(t => t[0] === S.tab)) S.tab = 'day';
 function exportData() {
   const out = JSON.parse(JSON.stringify(TRIP));
@@ -1265,6 +1368,13 @@ function exportData() {
   out.stays.forEach(x => { if (S.status['s:' + x.id]) x.status = S.status['s:' + x.id]; });
   out.bookings.forEach(b => { if (S.status['b:' + b.id]) b.status = S.status['b:' + b.id]; });
   (out.packing || []).forEach(g => g.items.forEach(it => { if (S.packed[it.id] !== undefined) it.packed = S.packed[it.id]; }));
+  const moved = packAll().filter(x => !x.g);
+  if (moved.length) {
+    out.packing = (out.packing || []).map(g => Object.assign({}, g, { items: g.items.filter(it => !moved.some(m => m.it.id === it.id)) })).filter(g => g.items.length);
+    ['go', 'shop', 'land'].forEach(l => { const xs = moved.filter(m => m.list === l); if (xs.length) out.packing.push({ group: 'Added: ' + LISTS[l], when: l, items: xs.map(m => { const it = Object.assign({}, m.it, { packed: isPacked(m.it) }); delete it.list; return it; }) }); });
+  }
+  const notes = {}; Object.keys(Object.assign({}, TRIP.notes, S.notes)).forEach(k => { const t = noteOf(k).trim(); if (t) notes[k] = t; });
+  if (Object.keys(notes).length) out.notes = notes; else delete out.notes;
   out.exportedAt = new Date().toISOString();
   return JSON.stringify(out, null, 2);
 }
@@ -1284,7 +1394,7 @@ function exportHtml() {
   const close = act(() => { S.exp = false; try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {} render(); });
   return '<div class="show exp' + (S.expWhat ? ' still' : '') + '" role="dialog" aria-modal="true" aria-label="Export"><div class="bar"><button ' + close + '>Close</button></div>'
     + '<div class="body"><h2 class="mincho" style="margin:0;font-size:28px">Export</h2>'
-    + '<p style="margin:0;color:var(--muted)">Includes your choices and ticks from this phone. A part (a day, the packing list…) exports as an update file: open it in Waycraft to merge it into a trip, or give it to an AI to change.</p>'
+    + '<p style="margin:0;color:var(--muted)">Includes your choices, ticks and notes from this phone. A part (a day, the packing list…) exports as an update file: open it in Waycraft to merge it into a trip, or give it to an AI to change.</p>'
     + '<div class="xchips">' + chip('all', 'Whole trip') + chip('bookings', 'Bookings') + ((TRIP.packing || []).length ? chip('packing', 'Pack list') : '') + '</div>'
     + '<div class="xchips">' + days.map(d => chip('day:' + d.date, (d.emoji ? d.emoji + ' ' : '') + dp(d.date).d + ' ' + dp(d.date).mo)).join('') + '</div>'
     + '<div class="xbtns"><button class="bigbtn" ' + act(() => { const t = document.getElementById('exp-text'); try { navigator.clipboard.writeText(t.value).then(() => flash('Copied'), () => { t.select(); flash('Selected: copy it'); }); } catch (e) { t.select(); flash('Selected: copy it'); } }) + '>📋 Copy</button>'
@@ -1386,9 +1496,9 @@ function travelRow(s, di, past, isT, now) {
   const going = isT && now >= leave && now < arrive, soon = isT && now < leave && leave - now <= 60;
   const tag = going ? '<span class="tag">On the way</span>' : soon ? '<span class="tag">Leave in ' + dur(leave - now) + '</span>' : '';
   const ls = lineSummary(s.route);
-  return '<button class="trv' + (past ? ' past' : '') + (going || soon ? ' next' : '') + '" ' + act(() => set({ sheet: { kind: 'travel', di: di, id: s.id } })) + '>'
+  return '<button class="trv' + (past ? ' past' : '') + (going || soon ? ' next' : '') + '"' + dn(goKey(s)) + ' ' + act(() => set({ sheet: { kind: 'travel', di: di, id: s.id } })) + '>'
     + '<span class="tm"><span class="lv">' + (s.type === 'flight' ? 'To gate' : 'Leave') + '</span><span class="em">' + m[0] + '</span></span>'
-    + '<span class="c">' + tag + '<span class="tt">' + fmt(leave) + '</span>'
+    + '<span class="c">' + tag + '<span class="tt">' + nm(goKey(s)) + fmt(leave) + '</span>'
     + '<span class="mt">' + dur(t.minutes) + ' ' + m[1] + (buf ? ' · +' + buf + ' min spare' : '') + (s.type === 'flight' ? ' · departs ' : ' · arrive ') + fmt(arrive) + '</span>'
     + (ls && S.filter !== 'travel' ? '<span class="ls">' + esc(ls) + '</span>' : '') + (s.warn ? '<span class="warn">⚠️ ' + esc(s.warn) + '</span>' : '') + '</span><span class="chev">' + icon('ChevronRight', 20) + '</span></button>';
 }
@@ -1397,7 +1507,7 @@ function travelSheet(di, id) {
   const t = s.travel, m = MODE[t.mode] || ['➡️', ''], buf = t.bufferMinutes || 0, arrive = hm(s.time), leave = arrive - t.minutes - buf;
   const all = stopsOf(di), prev = all[all.indexOf(s) - 1];
   const ent = entityOf(s);
-  return { way: placeOf(s.placeId || ent.placeId), emoji: m[0], when: dp(days[di].date).long + ' · leave ' + fmt(leave) + ' → arrive ' + fmt(arrive), title: 'Travel to ' + s.title, ja: s.titleJa, jaLang: s.titleLang,
+  return { nk: goKey(s), way: placeOf(s.placeId || ent.placeId), emoji: m[0], when: dp(days[di].date).long + ' · leave ' + fmt(leave) + ' → arrive ' + fmt(arrive), title: 'Travel to ' + s.title, ja: s.titleJa, jaLang: s.titleLang,
     route: s.route, rows: [['From', prev ? prev.title : ''], ['Journey', dur(t.minutes) + ' ' + m[1] + (buf ? ', plus ' + buf + ' min spare' : '')], ['Leave by', fmt(leave)]].concat(s.route ? [] : [['Route', 'Short hop: use the Directions link below.']]),
     links: [{ label: 'Directions in Google Maps', sub: 'Live public transport times', emoji: '🗺️', url: 'https://www.google.com/maps/dir/?api=1&travelmode=' + (t.mode === 'walk' ? 'walking' : 'transit') + '&destination=' + encodeURIComponent(s.place || s.titleJa || s.title) }] };
 }
@@ -1471,6 +1581,9 @@ document.addEventListener('touchend', e => {
   if (dx < 0) goDay(cur + 1, 'l'); else goDay(cur - 1, 'r');
 }, { passive: true });
 document.addEventListener('keydown', e => {
+  if (e.target.tagName === 'TEXTAREA' || (e.target.tagName === 'INPUT' && e.target.id !== 'fq')) { if (e.key === 'Escape') e.target.blur(); return; }
+  if (e.key === 'Escape' && S.np) { S.np = null; renderLayer(); return; }
+  if (e.key === 'Enter' && e.target.matches && e.target.matches('.leg.tap')) { e.target.click(); return; }
   if (e.key === 'Escape' && S.find) { set({ find: false }); return; }
   if (S.find) return;
   if (e.key === 'Escape' && (S.sheet || S.show || S.story)) { set(S.show ? { show: null } : S.sheet ? { sheet: null } : { story: null }); return; }
@@ -1479,7 +1592,7 @@ document.addEventListener('keydown', e => {
   const C = clock(), cur = S.dayIdx != null ? S.dayIdx : Math.max(0, C.todayIdx);
   if (e.key === 'ArrowRight') goDay(cur + 1, 'l'); else if (e.key === 'ArrowLeft') goDay(cur - 1, 'r');
 });
-window.__back = () => { if (S.confirm) { set({ confirm: null }); return true; } if (S.impErrs) { set({ impErrs: null }); return true; } if (S.show) { set({ show: null }); return true; } if (S.sheet) { set({ sheet: null }); return true; } if (S.sos) { set({ sos: null }); return true; } if (S.story) { set({ story: null }); return true; } if (S.exp) { set({ exp: null }); return true; } if (S.find) { set({ find: false }); return true; } if (S.tab !== 'day') { set({ tab: 'day' }); return true; } return false; };
+window.__back = () => { if (S.np) { S.np = null; renderLayer(); return true; } if (S.sheet && S.edit) { S.edit = null; render(); return true; } if (S.sheet && S.sheet.back) { set({ sheet: S.sheet.back }); return true; } if (S.confirm) { set({ confirm: null }); return true; } if (S.impErrs) { set({ impErrs: null }); return true; } if (S.show) { set({ show: null }); return true; } if (S.sheet) { set({ sheet: null }); return true; } if (S.sos) { set({ sos: null }); return true; } if (S.story) { set({ story: null }); return true; } if (S.exp) { set({ exp: null }); return true; } if (S.find) { set({ find: false }); return true; } if (S.tab !== 'day') { set({ tab: 'day' }); return true; } return false; };
 setInterval(() => { if (S.tab === 'day' && !S.sheet && !S.show && !S.story && !S.exp && !S.find) render(); loadWx(); }, 60000);
 window.addEventListener('online', () => { wxTry = 0; loadWx(); });
 document.addEventListener('visibilitychange', () => { if (!document.hidden) loadWx(); });
