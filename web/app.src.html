@@ -299,7 +299,7 @@ html.hc .pill.timed { background: #fff; color: #000; border: 2px solid #000; }
 .staff .e { font-size: 16px; font-weight: 600; }
 .staff hr { border: 0; border-top: 1.5px solid var(--line); margin: 2px 0; width: 100%; }
 .bigbtn { min-height: 52px; border: 0; border-radius: 14px; background: var(--ai); color: #fff; font-size: 17px; font-weight: 800; cursor: pointer; padding: 0 18px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; width: 100%; }
-.adr .nb, .show .ln b .nb { display: inline; white-space: nowrap; font-size: inherit; color: inherit; margin: 0; } .bigbtn.adr { flex-direction: column; gap: 4px; padding: 14px 16px; } .bigbtn.adr b { font-size: 26px; line-height: 1.35; overflow-wrap: anywhere; }
+.adr .nb, .show .ln b .nb { display: inline-block; max-width: 100%; font-size: inherit; color: inherit; margin: 0; } .bigbtn.adr { flex-direction: column; gap: 4px; padding: 14px 16px; } .bigbtn.adr b { font-size: 26px; line-height: 1.35; overflow-wrap: anywhere; }
 .bigbtn.shu { background: var(--shu); }
 .bigbtn.sec { background: var(--paper); color: var(--ink); border: 2px solid var(--ink); }
 .rules { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 14px 14px 0; }
@@ -1245,17 +1245,17 @@ function wayShow(w) {
 }
 /* The address for a taxi driver: local script, as big as it fits, nothing else in the way. */
 function driverPlace(s, e) {
-  const w = placeOf(s && s.placeId || e && e.placeId), st = s && s.stayId ? stayMap[s.stayId] : e && String(e.key || '').startsWith('s:') ? stayMap[e.key.slice(2)] : null;
-  if (!w && !(st && st.address)) return null;
+  const w = placeOf(s && s.placeId || e && e.placeId), home = s && (s.stayId || TRANSIT[s.type] && s.toStay), st = home ? stayMap[home] : e && String(e.key || '').startsWith('s:') ? stayMap[e.key.slice(2)] : null;
+  if (!w && !(st && st.address)) return s && s.titleJa && !TRANSIT[s.type] && (!s.titleLang || s.titleLang === UI.lang) ? { ja: s.titleJa, en: s.title } : null; // no address on file: at least the name
   return Object.assign({}, w || { ja: '', en: st.name }, { address: st && st.address || w && w.address || '', addressEn: st && st.addressEn || '', phone: w && w.phone || st && st.phone || '' });
 }
 const adrHtml = a => esc(a).replace(/\d[\d丁目番地号\-－]*/g, m => '<span class="nb">' + m + '</span>'); // keep a house number on one line
 function driverShow(w) {
   const L = [];
-  if (w.address) L.push({ emo: '📍', l: w.address, e: w.addressEn || 'Address', size: 46, plain: true });
+  if (w.address) L.push({ l: w.address, e: w.addressEn || 'Address', size: 46, plain: true });
   if (w.ja) L.push({ emo: '🏠', l: w.ja, e: w.en, size: w.address ? 32 : 46, plain: true });
   if (w.place && !w.address) L.push({ emo: '🏢', l: w.place, e: w.placeEn, size: 30, plain: true });
-  if (LX('driver') || LX('wantToGo')) L.push({ emo: '🚕', l: LX('driver') || LX('wantToGo'), e: LX('driver') ? 'Please take us here.' : 'I would like to go here.', size: 28, plain: true });
+  const ask = w.address && LX('driver'); if (ask || LX('wantToGo')) L.push({ emo: '🚕', l: ask || LX('wantToGo'), e: ask ? 'Please take us here.' : 'I would like to go here.', size: 28, plain: true });
   if (w.phone) L.push({ emo: '📞', l: w.phone, e: 'Phone', size: 28, plain: true });
   return { lines: L };
 }
@@ -1351,7 +1351,7 @@ function sheetHtml() {
     if (e.provider) rows.push(['Booked with', e.provider]);
     if (e.notes) rows.push([s.stayId ? 'Address' : 'Booking notes', e.notes]);
     const links = (s.links || []).concat(e.links.filter(x => !(s.links || []).some(y => y.url === x.url))).concat([{ label: 'Directions in Google Maps', emoji: '🗺️', url: 'https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(destOf(s)) }]);
-    const cT = clock(); o = { late: S.sheet.di === cT.todayIdx && hm(s.time) <= cT.now ? s : null, nk: stopKey(s), codes: s.type === 'hotel' ? e.codes : null, steps: s.type === 'hotel' ? e.steps : null, house: s.type === 'hotel' ? e.house : null, skippable: isPlace && !['flight', 'hotel', 'checkout'].includes(s.type) && e.status !== 'booked', sid: s.id, from: s.from, offer: s, goTo: hasTrv && !s.inPark ? s.id : null, eat: s.eat, route: isPlace ? null : s.route, stay: s.stayId || s.toStay, drv: isPlace && !s.inPark ? driverPlace(s, e) : null, way: null, bja: e.bja, emoji: s.emoji || EMO[s.type] || '📍', when: dp(days[S.sheet.di].date).long + ' · ' + fmt(s.time), title: s.title, ja: s.titleJa, jaLang: s.titleLang, about: s.about, look: s.lookFor, status: e.status, key: e.key, ref: e.ref, rows, links };
+    const cT = clock(); o = { late: S.sheet.di === cT.todayIdx && hm(s.time) <= cT.now ? s : null, nk: stopKey(s), codes: s.type === 'hotel' ? e.codes : null, steps: s.type === 'hotel' ? e.steps : null, house: s.type === 'hotel' ? e.house : null, skippable: isPlace && !['flight', 'hotel', 'checkout'].includes(s.type) && e.status !== 'booked', sid: s.id, from: s.from, offer: s, goTo: hasTrv && !s.inPark ? s.id : null, eat: s.eat, route: isPlace ? null : s.route, stay: s.stayId || s.toStay, drv: s.inPark ? null : driverPlace(s, e), way: null, bja: e.bja, emoji: s.emoji || EMO[s.type] || '📍', when: dp(days[S.sheet.di].date).long + ' · ' + fmt(s.time), title: s.title, ja: s.titleJa, jaLang: s.titleLang, about: s.about, look: s.lookFor, status: e.status, key: e.key, ref: e.ref, rows, links };
   } else {
     const e = entities().find(x => x.key === S.sheet.key); if (!e) return '';
     o = { nk: 'ent:' + e.key, drv: driverPlace(null, e), way: placeOf(e.placeId), bja: e.bja, emoji: e.emoji, when: dp(e.date).long, title: e.title, ja: e.key.startsWith('s:') ? null : e.ja, status: e.status, key: e.key, ref: e.ref, rows: e.rows, slots: e.slots, codes: e.codes, steps: e.steps, house: e.house, links: e.links, di: e.di };
@@ -1418,7 +1418,7 @@ function speakBtn() {
 }
 function showHtml() {
   if (!S.show) return '';
-  return '<div class="show" role="dialog" aria-modal="true"><div class="bar"><button ' + act(() => set({ show: null })) + '>Close</button>' + speakBtn() + '</div><div class="body">' + S.show.lines.map(l => l.grp ? '<div class="grp ' + l.grp + '"><div class="gh"><span lang="' + l.lang + '">' + l.mk + ' ' + rb(l.title, l.lang) + '</span><small>' + esc(l.en) + '</small></div><ul>' + l.items.map(a => '<li><span class="mk">' + l.mk + '</span><span class="e">' + a[0] + '</span><span><b lang="' + l.lang + '">' + rb(a[1], l.lang) + '</b><span>' + esc(a[2]) + '</span></span></li>').join('') + '</ul></div>' : '<div class="ln">' + (l.emo ? '<span class="e">' + l.emo + '</span>' : '') + '<div><b lang="' + (l.lang || UI.lang) + '" style="font-size:' + l.size + 'px">' + (l.plain ? adrHtml(l.l) : l.hira ? rbh(l.l, l.lang) : rb(l.l, l.lang || UI.lang)) + '</b><span>' + esc(l.e) + '</span></div></div>').join('') + '</div></div>';
+  return '<div class="show" role="dialog" aria-modal="true"><div class="bar"><button ' + act(() => set({ show: null })) + '>Close</button>' + speakBtn() + '</div><div class="body">' + S.show.lines.map(l => l.grp ? '<div class="grp ' + l.grp + '"><div class="gh"><span lang="' + l.lang + '">' + l.mk + ' ' + rb(l.title, l.lang) + '</span><small>' + esc(l.en) + '</small></div><ul>' + l.items.map(a => '<li><span class="mk">' + l.mk + '</span><span class="e">' + a[0] + '</span><span><b lang="' + l.lang + '">' + rb(a[1], l.lang) + '</b><span>' + esc(a[2]) + '</span></span></li>').join('') + '</ul></div>' : '<div class="ln">' + (l.emo ? '<span class="e">' + l.emo + '</span>' : '') + '<div><b lang="' + (l.lang || UI.lang) + '" style="font-size:' + (l.plain ? 'min(' + l.size + 'px,12vw)' : l.size + 'px') + '">' + (l.plain ? adrHtml(l.l) : l.hira ? rbh(l.l, l.lang) : rb(l.l, l.lang || UI.lang)) + '</b><span>' + esc(l.e) + '</span></div></div>').join('') + '</div></div>';
 }
 /* ---------- search: everything in the trip, offline ---------- */
 const fold = t => String(t == null ? '' : t).normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
@@ -1643,7 +1643,7 @@ function travelSheet(di, id) {
   const t = s.travel, m = MODE[t.mode] || ['➡️', ''], buf = t.bufferMinutes || 0, arrive = hm(s.time), leave = arrive - t.minutes - buf;
   const all = stopsOf(di), prev = all[all.indexOf(s) - 1];
   const ent = entityOf(s);
-  return { nk: goKey(s), stay: s.stayId || s.toStay, drv: s.inPark ? null : driverPlace(s, ent), way: placeOf(s.placeId || ent.placeId), emoji: m[0], when: dp(days[di].date).long + ' · leave ' + fmt(leave) + ' → arrive ' + fmt(arrive), title: 'Travel to ' + s.title, ja: s.titleJa, jaLang: s.titleLang,
+  return { nk: goKey(s), stay: s.stayId || s.toStay, drv: s.inPark ? null : driverPlace(s, ent), way: placeOf(s.placeId || ent.placeId), emoji: m[0], when: dp(days[di].date).long + ' · leave ' + fmt(leave) + ' → arrive ' + fmt(arrive), title: TRANSIT[s.type] && stayMap[s.toStay] ? 'Back to ' + stayMap[s.toStay].name : 'Travel to ' + s.title, ja: s.titleJa, jaLang: s.titleLang,
     route: s.route, rows: [['From', prev ? prev.title : ''], ['Journey', dur(t.minutes) + ' ' + m[1] + (buf ? ', plus ' + buf + ' min spare' : '')], ['Leave by', fmt(leave)]].concat(s.route ? [] : [['Route', 'Short hop: use the Directions link below.']]),
     links: [{ label: 'Directions in Google Maps', sub: 'Live public transport times', emoji: '🗺️', url: 'https://www.google.com/maps/dir/?api=1&travelmode=' + (t.mode === 'walk' ? 'walking' : 'transit') + '&destination=' + encodeURIComponent(destOf(s)) }] };
 }
