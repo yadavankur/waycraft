@@ -1060,6 +1060,16 @@
        }
       }
      }
+    },
+    "by": {
+     "type": "string",
+     "pattern": "^\\d{1,2}:\\d{2}$"
+    },
+    "fixed": {
+     "type": "boolean"
+    },
+    "must": {
+     "type": "boolean"
     }
    }
   },

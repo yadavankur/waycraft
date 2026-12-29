@@ -131,6 +131,9 @@ Time zones are IANA names (`Asia/Tokyo`, `Europe/Paris`).
 | `inPark` | | `true` when inside a theme park or venue: no leave row, eat list says "to eat" |
 | `tz` | | Time zone if different from the day's |
 | `hours` | | Opening hours **on that date**, see below |
+| `by` | | Latest arrival that still makes sense, `"16:50"` for a sunset. When the day runs late, stops before it get shorter to keep it |
+| `fixed` | | `true` if the time can't move but there's no booking, e.g. a parade. Booked stops, `timed` stops and flights are fixed already |
+| `must` | | `true` for something you can't leave out, like collecting luggage. It's never suggested for skipping |
 | `again` | | Other days this stop could still happen, see below |
 
 **Leave rows:** the app adds "Leave at …" before a stop that has `travel`, except the day's first stop and stops right after a `train`/`bus`/`taxi` stop (the ride itself is the travel).
