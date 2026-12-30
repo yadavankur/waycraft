@@ -160,6 +160,8 @@ html.hc .wxb { background: #000; border: 2px solid #000; } html.hc .wxb button {
 .lg ol { list-style: none; margin: 0; padding: 6px 0; } .lg li { display: flex; gap: 10px; align-items: flex-start; padding: 6px 12px; } .lg .i { width: 26px; flex: none; text-align: center; font-size: 20px; } .lg .m { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; font-size: 16px; line-height: 1.4; } .lg .m small { font-size: 16px; font-weight: 700; color: var(--body); } .lg .l { font-size: 18px; line-height: 1.35; }
 .lg .dn, .lg .nx { font-size: 15px; } .lg .dn .m, .lg .nx .m { display: block; font-size: 15px; } .lg .dn { color: var(--green); } .lg .dn .t { font-weight: 800; white-space: nowrap; } .lg .bk { display: block; margin: 2px 0 0 auto; padding: 6px 0; border: 0; background: none; color: var(--ai); font: inherit; font-size: 14px; font-weight: 700; text-decoration: underline; cursor: pointer; } .lg .nx .m small { display: block; font-size: 14px; } .lg .cu { background: color-mix(in srgb, var(--shu-soft) 55%, transparent); }
 .lg .ac { flex-wrap: wrap; gap: 8px; align-items: center; } .lg .ac button, .lg .s { min-height: 46px; padding: 0 14px; border: 2px solid var(--line); border-radius: 999px; background: var(--paper); color: var(--ink); font: inherit; font-size: 16px; font-weight: 800; cursor: pointer; } .lg .ac .d { background: var(--green); border-color: var(--green); color: #fff; } .lg .ac .h { border-color: var(--green); color: var(--green); } .lg .s { min-height: 40px; font-size: 14px; flex: none; } .lg .sg { display: flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 700; color: var(--muted); } .lg .th { margin: 0; padding: 0 12px 10px 48px; font-size: 15px; color: var(--body); line-height: 1.4; } .lg .still { margin: 0 12px 8px; }
+.lgj { display: flex; align-items: center; gap: 10px; width: 100%; padding: 10px 12px; border: 0; background: none; color: var(--ink); font: inherit; text-align: left; cursor: pointer; } .lgj .m { gap: 1px !important; } .lgj .i { align-self: flex-start; margin-top: 2px; } .lgj .tag { font-size: 14px; font-weight: 800; color: var(--shu); } .lgj .tt { font-size: 20px; font-weight: 800; color: var(--ai); line-height: 1.3; font-variant-numeric: tabular-nums; } .lgj .was { display: inline; font-size: 15px; } .lgj .mt { font-size: 15px; font-weight: 700; color: var(--body); } .lgj .mt.bad, .lgj .warn { color: var(--shu); font-weight: 800; font-size: 15px; }
+.lg.jr .lgh { border-top: 1.5px solid var(--line-soft); border-bottom: 0; } .lg.jr ol { padding-top: 0; } .lgh > span { display: flex; align-items: center; } .lgh .pg { display: flex; flex: 1; gap: 4px; margin: 0 12px; } .pg i { flex: 1; height: 6px; border-radius: 3px; background: var(--line); } .pg i.done { background: var(--green); } .pg i.cur { background: var(--shu); }
 .still { display: block; margin: 0 16px 10px; padding: 6px 0; border: 0; background: none; color: var(--ai); font: inherit; font-size: 15px; font-weight: 700; text-decoration: underline; text-align: left; cursor: pointer; }
 .lb { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 16px 10px; padding: 12px 14px; border-radius: 14px; background: #E4F0E6; color: #123D22; } .lb > span { flex: 1; min-width: 190px; } .lb b { display: block; font-size: 16px; line-height: 1.3; } .lb small { display: block; font-size: 14px; font-weight: 600; line-height: 1.35; margin-top: 2px; }
 .lb button { min-height: 44px; padding: 6px 14px; border: 2px solid currentColor; border-radius: 12px; background: #fff; color: inherit; font: inherit; font-size: 15px; font-weight: 800; text-align: left; cursor: pointer; }
@@ -917,7 +919,8 @@ function legUndo(s) {
 /* After "Undo" on a finished trip: open its last leg again. */
 const legReopen = id => { const g = S.legs[id]; if (g && g.at[g.n - 1] != null) { const at = Object.assign({}, g.at); delete at[g.n - 1]; S.legs = Object.assign({}, S.legs, { [id]: Object.assign({}, g, { at, h: (g.h || []).slice(0, -1) }) }); } };
 const brief = x => { const m = String(x || '').match(/^.*?[.!?](?= |$)/); let q = m ? m[0] : String(x || ''); return q.replace(/\.$/, ''); };
-function legsCard(s, di, now) {
+/* One tile per journey. With `jr` the Leave row is its header (tap: directions and address) and the steps sit under it. */
+function legsCard(s, di, now, jr) {
   const L = legRun(s), c = L.find(o => o.state === 'cur'), g = prog(s), open = !!S.lgOpen[s.id]; if (!L.length || !c) return '';
   const name = o => o.st.line ? esc(o.st.line) + (o.x.train ? ' · ' + esc(o.x.train) : '') + ' → <b>' + esc(o.st.to) + '</b>' : esc(brief(o.st.text)), ic = o => RMODE[o.st.mode] || (o.st.line ? '🚆' : '🚶');
   const riding = o => o.st.line && (o.on != null || (o.x.depart && now >= hm(o.x.depart) && now < o.to));
@@ -930,7 +933,16 @@ function legsCard(s, di, now) {
       + '<small>' + when + (g && g.dl[o.j] ? ' · ' + dur(g.dl[o.j]) + ' late' : '') + '</small></span></li><li class="ac">' + (o.st.line && !on ? '<button class="d" ' + act(() => legTap(s, di, o.j, 'on')) + '>🚆 On board</button><button class="h" ' : '<button class="d" ') + act(() => legTap(s, di, o.j, 'off')) + '>' + off + '</button><span class="sg"><span>Late</span>' + [10, 20, 30].map(m => '<button ' + act(() => legTap(s, di, o.j, 'late', m)) + ' aria-label="' + m + ' minutes late">+' + m + '</button>').join('') + '</span></li>';
   };
   const nx = L[c.j + 1], end = L[L.length - 1];
-  return '<div class="lg">' + (L.length > 1 ? '<button class="lgh" aria-expanded="' + open + '" ' + act(() => { S.lgOpen = Object.assign({}, S.lgOpen, { [s.id]: !open }); render(); }) + '><span>Step ' + (c.j + 1) + ' of ' + L.length + '<small>There ' + about(end.to, end.exact) + '</small></span>' + icon(open ? 'ChevronUp' : 'ChevronDown', 22) + '</button>' : '')
+  let hd = '';
+  if (jr) {
+    const t = s.travel, m = MODE[t.mode] || ['➡️', ''], leave = hm(s.time) - t.minutes - (t.bufferMinutes || 0), going = !!g || now >= leave, d = Math.round(hm(s.time) - end.to);
+    const there = 'There ' + about(end.to, end.exact), sp = d >= 2 ? dur(d) + ' to spare' : d <= -2 ? dur(-d) + ' after the plan' : 'on time';
+    const old = s.planLeave != null && s.planLeave !== leave ? '<s class="was">' + fmt(s.planLeave) + '</s> ' : '';
+    hd = '<button class="lgj"' + dn(goKey(s)) + ' ' + act(() => set({ sheet: { kind: 'travel', di: di, id: s.id } })) + '><span class="i">' + m[0] + '</span><span class="m"><span class="tag">' + (going ? 'On the way' : 'Leave in ' + dur(leave - now)) + '</span>'
+      + '<span class="tt">' + nm(goKey(s)) + (going ? there : 'Leave ' + old + fmt(leave)) + '</span><span class="mt' + (d <= -2 ? ' bad' : '') + '">' + (going ? '' : there + ' · ') + sp + (t.guess ? ' · a guess' : '') + '</span>'
+      + (s.warn ? '<span class="warn">⚠️ ' + esc(s.warn) + '</span>' : '') + '</span>' + icon('ChevronRight', 20) + '</button>';
+  }
+  return '<div class="lg' + (jr ? ' jr' : '') + '">' + hd + (L.length > 1 ? '<button class="lgh" aria-expanded="' + open + '" ' + act(() => { S.lgOpen = Object.assign({}, S.lgOpen, { [s.id]: !open }); render(); }) + '><span>Step ' + (c.j + 1) + ' of ' + L.length + (jr ? '<span class="pg" aria-hidden="true">' + L.map(o => '<i class="' + o.state + '"></i>').join('') + '</span>' : '<small>There ' + about(end.to, end.exact) + '</small>') + '</span>' + icon(open ? 'ChevronUp' : 'ChevronDown', 22) + '</button>' : '')
     + '<ol>' + (open ? L.map(row).join('') : row(c)) + '</ol>' + (!open && nx ? '<p class="th">Then ' + ic(nx) + ' ' + name(nx) + '</p>' : '') + (g ? '<button class="still" ' + act(() => legUndo(s)) + '>↩ Undo last tap</button>' : '') + '</div>';
 }
 /* ---------- swapping two stops ----------
@@ -1466,11 +1478,10 @@ function viewDay() {
     const isCur = isT && ia === k - 1, isNxt = isT && ia === k, arrived = isT && ia < k, stale = isCur && F === 'food' && now - hm(s.time) > 90;
     const full = !F || isNxt || (fKeep(F, s) && !past && !stale) || (fKeep(F, s) && isPast);
     const bigLeave = !F || (F === 'travel' ? !arrived : full && !arrived);
-    if (hasLeave && bigLeave) h += travelRow(s, selIdx, past, isT, now);
     const after = actS.slice(ia + 1).some(x => S.left[x.id] || S.here[x.id] || prog(x)); // already further on
     const lgR = !after && isT && rides(s) && splits(s) && !isDone(s) && F !== 'food' && ((isCur && !curDone) || prog(s) || (isNxt && now >= hm(s.time) - 20));
     const lgP = isT && !rides(s) && hasLeave && splits(s) && !S.here[s.id] && !isDone(s) && F !== 'food' && (prog(s) || ((isNxt || isCur) && now >= startOf(s) - 20 && now < hm(s.time) + 45));
-    if (lgP && !after) h += legsCard(s, selIdx, now);
+    h += (lgP && !after && legsCard(s, selIdx, now, true)) || (hasLeave && bigLeave ? travelRow(s, selIdx, past, isT, now) : '');
     if (F === 'travel' && s.route && !arrived && !lgR && !lgP) h += legsHtml(TRANSIT[s.type] ? s.route.slice(0, firstLine(s.route)) : s.route);
     const e = entityOf(s), ahead = e.status === 'tbd' && !past;
     const cls = ['stop' + sc, TRANSIT[s.type] ? 'trv-stop' : '', slotStart ? 'slot-start' : '', past ? 'past' : '', next ? 'next' : '', s.type === 'checkout' ? 'checkout' : '', s.type === 'layover' ? 'layover' : '', ahead ? 'ahead' : ''].join(' ');
