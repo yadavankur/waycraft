@@ -123,9 +123,18 @@
            "items": {
             "$ref": "#/$defs/stop"
            }
+          },
+          "gain": {
+           "type": "string"
+          },
+          "lose": {
+           "type": "string"
           }
          }
         }
+       },
+       "at": {
+        "type": "string"
        }
       }
      },
@@ -585,6 +594,14 @@
        "minItems": 2,
        "maxItems": 2
       }
+     },
+     "geo": {
+      "type": "array",
+      "items": {
+       "type": "number"
+      },
+      "minItems": 2,
+      "maxItems": 2
      }
     }
    }
@@ -1073,6 +1090,17 @@
     },
     "must": {
      "type": "boolean"
+    },
+    "legs": {
+     "type": "object"
+    },
+    "geo": {
+     "type": "array",
+     "items": {
+      "type": "number"
+     },
+     "minItems": 2,
+     "maxItems": 2
     }
    }
   },

@@ -90,6 +90,7 @@ window.WC = (function () {
         if (d.wet.drop != null && !arr(d.wet.drop)) E.push(w + '.wet: "drop" should be a list of stop ids');
       }
       if (d.choice) {
+        if (d.choice.at != null && !(arr(d.stops) ? d.stops : []).some(function (s) { return s && s.id === d.choice.at; })) E.push(w + '.choice: "at" should be the id of one of the stops in this day, got ' + JSON.stringify(d.choice.at));
         if (!arr(d.choice.options) || d.choice.options.length < 2) E.push(w + '.choice: needs at least two "options"');
         else d.choice.options.forEach(function (op, k) {
           var wo = w + '.choice.options[' + k + ']';

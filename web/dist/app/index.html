@@ -147,6 +147,11 @@ html.hc .wxb { background: #000; border: 2px solid #000; } html.hc .wxb button {
 .stop .hr.sq { color: var(--ai); }
 .dr { display: flex; align-items: center; gap: 8px; padding: 4px 16px 10px; flex-wrap: wrap; } .dr span { font-size: 14px; font-weight: 700; color: var(--muted); margin-left: 4px; }
 .dr button { min-height: 44px; min-width: 50px; padding: 0 12px; border: 2px solid var(--line); border-radius: 999px; background: var(--paper); color: var(--ink); font: inherit; font-size: 16px; font-weight: 800; cursor: pointer; } .dr .d { background: var(--green); border-color: var(--green); color: #fff; padding: 0 18px; }
+.dr .sg { display: flex; align-items: center; gap: 6px; margin-left: 0; } .dr .h { border-color: var(--green); color: var(--green); }
+.dc { margin: 6px 12px; border: 2px solid var(--ai-2); border-radius: 16px; background: var(--paper); overflow: hidden; } .dc.shut { border: 0; background: none; padding: 4px 8px; font-size: 15px; font-weight: 700; color: var(--muted); }
+.dch { display: flex; align-items: center; gap: 8px; width: 100%; min-height: 48px; padding: 8px 14px; border: 0; background: none; color: var(--ink); font: inherit; text-align: left; cursor: pointer; } .dch > span { flex: 1; } .dch b { display: block; font-size: 17px; } .dch small { display: block; font-size: 14px; color: var(--muted); line-height: 1.35; }
+.dco { display: flex; flex-direction: column; gap: 5px; width: calc(100% - 20px); margin: 0 10px 10px; padding: 12px 14px; border: 2px solid var(--line); border-radius: 14px; background: var(--paper); color: var(--ink); font: inherit; font-size: 15px; line-height: 1.4; text-align: left; cursor: pointer; } .dco b { font-size: 18px; line-height: 1.25; } .dco em { font-style: normal; font-size: 14px; font-weight: 800; color: var(--green); } .dco.on { border-color: var(--green); } .dco .no { color: var(--shu); font-weight: 700; } .dco .hm { font-weight: 800; }
+.sws { display: grid; gap: 10px; padding: 4px 20px 16px; } .sw { display: block; width: 100%; padding: 12px 14px; border: 2px solid var(--line); border-radius: 14px; background: var(--paper); color: var(--ink); font: inherit; text-align: left; } button.sw { cursor: pointer; border-color: var(--ai-2); } .sw b { display: block; font-size: 17px; line-height: 1.3; } .sw small { display: block; font-size: 15px; line-height: 1.4; margin-top: 4px; color: var(--muted); } .sw.no small { color: var(--shu); font-weight: 700; }
 .still { display: block; margin: 0 16px 10px; padding: 6px 0; border: 0; background: none; color: var(--ai); font: inherit; font-size: 15px; font-weight: 700; text-decoration: underline; text-align: left; cursor: pointer; }
 .lb { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 16px 10px; padding: 12px 14px; border-radius: 14px; background: #E4F0E6; color: #123D22; } .lb > span { flex: 1; min-width: 190px; } .lb b { display: block; font-size: 16px; line-height: 1.3; } .lb small { display: block; font-size: 14px; font-weight: 600; line-height: 1.35; margin-top: 2px; }
 .lb button { min-height: 44px; padding: 6px 14px; border: 2px solid currentColor; border-radius: 12px; background: #fff; color: inherit; font: inherit; font-size: 15px; font-weight: 800; text-align: left; cursor: pointer; }
@@ -719,14 +724,14 @@ const dayLabel = n => UI.stamp === 'kanji' ? (n <= 10 ? (n === 10 ? '十' : KNUM
 const KEY = TRIP.stateKey || ('trip-state-' + (TRIP.id || 'default'));
 let saved = {};
 try { saved = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { saved = {}; }
-const S = { contacts: saved.contacts || [], tab: saved.tab || 'day', dayIdx: null, filter: '', expandPast: false, choice: saved.choice || {}, status: saved.status || {}, packed: saved.packed || {}, lang: saved.lang || Object.keys(FOOD)[0], sz: saved.sz != null ? saved.sz : (saved.hc ? 2 : 1), hc: !!saved.hc, skip: saved.skip || {}, again: saved.again || {}, wet: saved.wet || {}, notes: saved.notes || {}, mine: saved.mine || [], shop: saved.shop || {}, left: saved.left || {}, okSq: saved.okSq || {}, doneOpen: {}, edit: null, np: null, q: '', find: false, peek: {}, story: null, sheet: null, show: null, toast: null, slide: '' };
-const persist = () => { try { localStorage.setItem(KEY, JSON.stringify({ contacts: S.contacts, tab: S.tab, choice: S.choice, status: S.status, packed: S.packed, lang: S.lang, hc: S.hc, sz: S.sz, skip: S.skip, again: S.again, wet: S.wet, notes: S.notes, mine: S.mine, shop: S.shop, left: S.left, okSq: S.okSq })); } catch (e) {} };
+const S = { contacts: saved.contacts || [], tab: saved.tab || 'day', dayIdx: null, filter: '', expandPast: false, choice: saved.choice || {}, status: saved.status || {}, packed: saved.packed || {}, lang: saved.lang || Object.keys(FOOD)[0], sz: saved.sz != null ? saved.sz : (saved.hc ? 2 : 1), hc: !!saved.hc, skip: saved.skip || {}, again: saved.again || {}, wet: saved.wet || {}, notes: saved.notes || {}, mine: saved.mine || [], shop: saved.shop || {}, left: saved.left || {}, here: saved.here || {}, swap: saved.swap || {}, dcOpen: {}, okSq: saved.okSq || {}, doneOpen: {}, edit: null, np: null, q: '', find: false, peek: {}, story: null, sheet: null, show: null, toast: null, slide: '' };
+const persist = () => { try { localStorage.setItem(KEY, JSON.stringify({ contacts: S.contacts, tab: S.tab, choice: S.choice, status: S.status, packed: S.packed, lang: S.lang, hc: S.hc, sz: S.sz, skip: S.skip, again: S.again, wet: S.wet, notes: S.notes, mine: S.mine, shop: S.shop, left: S.left, here: S.here, swap: S.swap, okSq: S.okSq })); } catch (e) {} };
 const D = TRIP, days = D.days;
 const legMap = {}; D.flights.forEach(f => f.legs.forEach(l => { legMap[l.flight] = { f, l }; }));
 const stayMap = {}; D.stays.forEach(s => { stayMap[s.id] = s; });
 const bkMap = {}; D.bookings.forEach(b => { bkMap[b.id] = b; });
 const stOf = (key, s) => S.status[key] !== undefined ? S.status[key] : s;
-const choiceSel = d => d.choice ? (S.choice[d.date] !== undefined ? S.choice[d.date] : d.choice.selected) : null;
+const choiceSel = d => { if (!d.choice) return null; const c = S.choice[d.date] !== undefined ? S.choice[d.date] : d.choice.selected; return c || (d.choice.at ? d.choice.options[0].key : c); }; // choice.at: decided on the spot, so there is always a plan
 /* Wet-weather plan: swaps the stops listed in day.wet.drop for day.wet.stops. Everything else, bookings included, stays. */
 const wetOn = d => !!(d.wet && S.wet[d.date]);
 const titleOf = d => (wetOn(d) && d.wet.title) || d.title;
@@ -756,7 +761,92 @@ function movedTo(date) {
   });
   return { add, times };
 }
-const rawStops = i => { const m = movedTo(days[i].date); return planOf(i).map(x => m.times[x.id] ? Object.assign({}, x, { time: m.times[x.id] }) : x).concat(m.add).sort((a, b) => hm(a.time) - hm(b.time)); };
+const basePlan = i => { const m = movedTo(days[i].date); return planOf(i).map(x => m.times[x.id] ? Object.assign({}, x, { time: m.times[x.id] }) : x).concat(m.add).sort((a, b) => hm(a.time) - hm(b.time)); };
+/* ---------- swapping two stops ----------
+   S.swap = { date: [[idA, idB], ...] }. The two trade places and the times from there on are worked out again.
+   Getting there: stop.legs[previousStopId] if the trip file has it, otherwise a guess from the distance (travel.guess). */
+const NOSWAP = ['flight', 'hotel', 'checkout', 'layover'];
+const spot = s => { const e = entityOf(s), p = placeOf(s.placeId || e.placeId), st = stayMap[s.stayId || s.toStay], q = st && placeOf(st.placeId); const g = s.geo || (p && p.geo) || (st && st.geo) || (q && q.geo); return Array.isArray(g) && g.length === 2 ? g : null; };
+const kmBetween = (a, b) => { const R = Math.PI / 180, x = Math.sin((b[0] - a[0]) * R / 2), y = Math.sin((b[1] - a[1]) * R / 2); return 12742 * Math.asin(Math.sqrt(x * x + Math.cos(a[0] * R) * Math.cos(b[0] * R) * y * y)); };
+function legFrom(prev, s) {
+  const own = (s.legs || {})[prev.id]; if (own) return { travel: own.travel, route: own.route, warn: own.warn };
+  const a = spot(prev), b = spot(s);
+  if (a && b && !(prev.inPark && s.inPark)) {
+    const km = kmBetween(a, b);
+    return { travel: km <= 1.5 ? { mode: 'walk', minutes: Math.max(3, Math.ceil(km * 1.3 / 4.5 * 60)), bufferMinutes: 5, guess: true } : { mode: 'train', minutes: Math.ceil((20 + Math.min(km, 30) * 3 + Math.max(0, km - 30)) / 5) * 5, bufferMinutes: 10, guess: true } };
+  }
+  return { travel: Object.assign({ mode: 'walk', minutes: 10, bufferMinutes: 5 }, s.travel, { guess: true }) };
+}
+const stayOf = (raw, x) => { if (x.stay != null) return x.stay; const nx = raw[raw.indexOf(x) + 1]; return nx ? Math.max(0, hm(nx.time) - (nx.travel ? nx.travel.minutes + (nx.travel.bufferMinutes || 0) : 0) - hm(x.time)) : 0; };
+const limitOf = s => { const o = []; if (s.by) o.push([hm(s.by), 'by']); const H = s.hours; if (H && (H.last || H.close)) { let c = H.last ? hm(H.last) : hm(H.close); if (H.open && c <= hm(H.open)) c += 1440; o.push([H.last ? c : c - 20, 'shut']); } return o.sort((a, b) => a[0] - b[0])[0] || null; };
+function applySwap(raw, ida, idb) {
+  const A = raw.filter(x => !S.skip[x.id]); let i = A.findIndex(x => x.id === ida), j = A.findIndex(x => x.id === idb);
+  if (i < 0 || j < 0) return { list: raw, miss: [] };
+  if (i > j) [i, j] = [j, i];
+  const d = A.map(x => stayOf(raw, x)), ix = A.map((x, k) => k === i ? j : k === j ? i : k), miss = [], out = []; let e = 0;
+  ix.forEach((q, k) => {
+    const x = A[q], p = hm(x.time); if (k < i) { out.push(x); e = p + d[q]; return; }
+    const same = k > 0 && ix[k - 1] === q - 1, leg = k === 0 || same ? { travel: x.travel, route: x.route, warn: x.warn } : legFrom(out[k - 1], x), tv = leg.travel;
+    const arr = k === 0 ? hm(A[i].time) : e + (tv ? tv.minutes + (tv.bufferMinutes || 0) : 0), dl = deadline(x), slot = dl && dl[1] === 'slot';
+    let a = k > j || slot || rides(x) ? Math.max(arr, p) : arr;
+    if (x.hours && x.hours.open && a < hm(x.hours.open)) a = Math.max(a, Math.min(p, hm(x.hours.open)));
+    if (a !== p) a = Math.ceil(a / 5) * 5; // guessed times to the minute would look more certain than they are
+    const lim = slot ? [dl[0], 'slot'] : limitOf(x);
+    if (lim && a > lim[0] && a > p) miss.push({ s: x, at: a, why: lim[1], limit: lim[0] });
+    const o = Object.assign({}, x, { time: hmOf(a), slot: slotAt(hmOf(a)), stay: d[q] });
+    if (a >= 1439) miss.push({ s: x, at: a, why: 'late', limit: 1439 });
+    ['travel', 'route', 'warn'].forEach(f => { delete o[f]; if (leg[f]) o[f] = leg[f]; });
+    out.push(o); e = a + d[q];
+  });
+  return { list: out.concat(raw.filter(x => S.skip[x.id])).sort((x, y) => hm(x.time) - hm(y.time)), miss };
+}
+const swapped = i => { let list = basePlan(i), miss = []; (S.swap[days[i].date] || []).forEach(p => { const q = applySwap(list, p[0], p[1]); list = q.list; miss = q.miss; }); return { list, miss }; };
+const rawStops = i => swapped(i).list;
+/* Runs fn as if patch were already in the state. For previews: nothing is saved or drawn. */
+function pretend(patch, fn) { const old = {}; Object.keys(patch).forEach(k => { old[k] = S[k]; S[k] = patch[k]; }); try { return fn(); } finally { Object.assign(S, old); } }
+const optKey = (d, id) => { const o = d.choice && d.choice.options.find(o => o.stops.some(x => x.id === id)); return o ? o.key : ''; };
+/* Stops this one can trade places with, each with what the day would look like. */
+function swapList(di, id) {
+  const T = clock(), isT = di === T.todayIdx, d = days[di]; if (T.todayIdx >= 0 ? di < T.todayIdx : d.date < tripNow().date) return [];
+  const R = adjust(di), A = R.stops.filter(x => !S.skip[x.id]), raw = rawStops(di), an = R.anchor ? A.findIndex(x => x.id === R.anchor.id) : -1;
+  const ok = (x, k) => { const dl = deadline(raw.find(y => y.id === x.id) || x); return !rides(x) && !NOSWAP.includes(x.type) && !x.must && !x.fixed && !(dl && dl[1] === 'slot') && stayOf(raw, raw.find(y => y.id === x.id)) > 0 && k > an && !(isT && hm(x.time) <= T.now); };
+  const m = A.findIndex(x => x.id === id); if (m < 0 || !ok(A[m], m)) return [];
+  const last = A[A.length - 1], cur = S.swap[d.date] || [], endNow = hm(last.time);
+  return A.map((x, k) => {
+    if (k === m || !ok(x, k) || !!x.inPark !== !!A[m].inPark || optKey(d, x.id) !== optKey(d, id) || A.slice(Math.min(k, m), Math.max(k, m)).some(rides)) return null;
+    return pretend({ swap: Object.assign({}, S.swap, { [d.date]: cur.concat([[id, x.id]]) }) }, () => {
+      const q = swapped(di), Z = adjust(di), f = y => Z.stops.find(s => s.id === y), l = Z.stops.filter(s => !S.skip[s.id]).slice(-1)[0], had = R.miss.map(y => y.id);
+      const bad = q.miss.concat(Z.miss.filter(y => !had.includes(y.id)));
+      return { x, me: f(id), it: f(x.id), bad: bad[0] || null, end: l, later: hm(l.time) - endNow, guess: q.list.some(s => s.travel && s.travel.guess && s !== x) };
+    });
+  }).filter(Boolean).sort((a, b) => !!a.bad - !!b.bad);
+}
+const whyBad = b => (b.why === 'shut' ? b.s.title + ' would be shut (you’d arrive ' + fmt(hmOf(b.at)) + ')' : b.why === 'late' ? 'The day would run past midnight' : b.why === 'by' ? 'Too late for ' + b.s.title : 'You’d miss ' + b.s.title + (b.why === 'slot' ? ' (fixed time)' : ''));
+function doSwap(di, a, b) { const dt = days[di].date; set({ swap: Object.assign({}, S.swap, { [dt]: (S.swap[dt] || []).concat([[a, b]]) }), sheet: null }); flash('Swapped. Later times are updated'); }
+function unSwap(di, k) { const dt = days[di].date, l = (S.swap[dt] || []).slice(); l.splice(k, 1); const w = Object.assign({}, S.swap); if (l.length) w[dt] = l; else delete w[dt]; set({ swap: w, sheet: null }); flash('Swapped back'); }
+const swapBar = di => (S.swap[days[di].date] || []).map((p, k) => { const L = rawStops(di), a = L.find(x => x.id === p[0]), b = L.find(x => x.id === p[1]); return a && b ? '<div class="lb"><span><b>⇅ Swapped</b><small>' + esc(a.title) + ' and ' + esc(b.title) + '</small></span><button ' + act(() => unSwap(di, k)) + '>Undo</button></div>' : ''; }).join('');
+function swapSheet(di, id) {
+  const s = stopsOf(di).find(x => x.id === id), L = swapList(di, id); if (!s) return null;
+  const row = o => { const early = hm(o.me.time) < hm(o.it.time), two = (early ? [o.me, o.it] : [o.it, o.me]).map(x => fmt(x.time) + ' ' + esc(x.title)).join('<br>');
+    return o.bad ? '<div class="sw no"><b>' + (o.x.emoji || EMO[o.x.type] || '📍') + ' ' + esc(o.x.title) + '</b><small>⚠️ ' + esc(whyBad(o.bad)) + '</small></div>'
+      : '<button class="sw" ' + act(() => doSwap(di, id, o.x.id)) + '><b>⇅ ' + (o.x.emoji || EMO[o.x.type] || '📍') + ' ' + esc(o.x.title) + '</b><small>' + two + '</small><small>' + (o.later ? 'Day ends ' + dur(Math.abs(o.later)) + (o.later > 0 ? ' later' : ' earlier') + ', ' + fmt(o.end.time) : 'Day ends at the same time') + (o.guess ? ' · travel times are a guess' : '') + '</small></button>'; };
+  return { emoji: '⇅', when: dp(days[di].date).long, title: 'Swap ' + s.title + ' with…', html: L.length ? '<div class="sws">' + L.map(row).join('') + '</div>' : '<p class="sh-about">Nothing left today that can trade places with it.</p>', rows: [], links: [], keep: true };
+}
+/* ---------- deciding on the spot ----------
+   day.choice.at = the stop where you decide. The card sits where the paths split and opens half an hour before. */
+function decideCard(di, first, isT, now, isPast) {
+  const d = days[di], c = d.choice, sel = choiceSel(d), made = !!S.choice[d.date], ids = [].concat(...c.options.map(o => o.stops.map(s => s.id))), start = x => hm(x.time) - (x.travel ? x.travel.minutes + (x.travel.bufferMinutes || 0) : 0);
+  const view = c.options.map(o => pretend({ choice: Object.assign({}, S.choice, { [d.date]: o.key }) }, () => { const R = adjust(di), L = R.stops.filter(x => !S.skip[x.id]), own = L.filter(x => o.stops.some(y => y.id === x.id)); return { o, own, miss: R.miss.filter(m => own.some(x => x.id === m.id)), end: L[L.length - 1], go: own.length ? start(own[0]) : 1439 }; }));
+  const by = Math.min(...view.map(v => v.go)), locked = isPast || ids.some(id => S.left[id] || S.here[id]) || (isT && now >= hm(first.time)), cur = view.find(v => v.o.key === sel) || view[0];
+  const open = !locked && (S.dcOpen[d.date] !== undefined ? S.dcOpen[d.date] : isT && !made && now >= by - 30), where = (baseStop[c.at] || { s: {} }).s.title;
+  if (locked) return '<div class="dc shut"><span>🔀 ' + (cur.o.emoji || '') + ' ' + esc(cur.o.label) + '</span></div>';
+  const head = '<button class="dch" aria-expanded="' + open + '" ' + act(() => { S.dcOpen[d.date] = !open; render(); }) + '><span><b>🔀 ' + (made ? 'Your pick: ' + (cur.o.emoji || '') + ' ' + esc(cur.o.label) : 'Decide by ' + fmt(hmOf(by))) + '</b><small>' + (made ? 'You can still change until you leave' : esc(c.prompt) + (where ? ' · at ' + esc(where) : '')) + '</small></span>' + icon(open ? 'ChevronUp' : 'ChevronDown', 22) + '</button>';
+  return '<div class="dc' + (open ? ' open' : '') + '">' + head + (!open ? '' : view.map(v => '<button class="dco' + (v.o.key === sel ? ' on' : '') + '" aria-pressed="' + (v.o.key === sel) + '" ' + act(() => { S.dcOpen = Object.assign({}, S.dcOpen, { [d.date]: false }); set({ choice: Object.assign({}, S.choice, { [d.date]: v.o.key }) }); flash(v.o.label); }) + '><b>' + (v.o.emoji || '') + ' ' + esc(v.o.label) + '</b>' + (v.o.key === sel ? '<em>' + (made ? 'Your pick' : 'The plan if you don’t choose') + '</em>' : '')
+    + '<span class="ls">' + v.own.filter(x => !rides(x)).map(x => fmt(x.time) + ' ' + (x.emoji || EMO[x.type] || '📍') + ' ' + esc(x.title)).join('<br>') + '</span>'
+    + (v.o.gain ? '<span>👍 ' + esc(v.o.gain) + '</span>' : v.o.summary ? '<span>' + esc(v.o.summary) + '</span>' : '') + (v.o.lose ? '<span>👎 ' + esc(v.o.lose) + '</span>' : '')
+    + v.miss.map(m => '<span class="no">⚠️ ' + esc(whyBad(m)) + '</span>').join('')
+    + '<span class="hm">' + (v.end.toStay ? '🏠 Home ' : 'Ends ') + fmt(v.end.time) + '</span></button>').join('')) + '</div>';
+}
 /* ---------- running late ----------
    S.left = { stopId: { at, d } }: when you left (d: 1, tapped Done) or will leave (d: 0, tapped +20).
    From the last of these, the rest of the day is worked out again:
@@ -778,14 +868,19 @@ function adjust(i, without) {
   const raw = rawStops(i), A = raw.filter(x => !S.skip[x.id] && x.id !== without), n = A.length, R = { stops: raw, leave: {}, miss: [], ask: [], anchor: null, late: 0, back: null };
   const p = A.map(x => hm(x.time)), tr = A.map(x => x.travel ? x.travel.minutes : 0), bf = A.map(x => x.travel ? x.travel.bufferMinutes || 0 : 0);
   // How long you planned to be there: up to the leave time for the next stop, even if that one is skipped now.
-  const d = A.map((x, k) => { const nx = raw[raw.indexOf(x) + 1]; return nx ? Math.max(0, hm(nx.time) - (nx.travel ? nx.travel.minutes + (nx.travel.bufferMinutes || 0) : 0) - p[k]) : 0; });
-  let an = -1; A.forEach((x, k) => { R.leave[x.id] = p[k] + d[k]; if (S.left[x.id]) an = k; });
-  if (an < 0) return R;
-  const L = A.map(x => S.left[x.id] || null), dl = A.map((x, k) => k > an ? deadline(x) : null), cut = A.map(() => 0), missed = {}, a = [], e = [];
+  const d = A.map(x => stayOf(raw, x));
+  let k0 = -1; A.forEach((x, k) => { R.leave[x.id] = p[k] + d[k]; if (S.left[x.id] || S.here[x.id]) k0 = k; });
+  if (k0 < 0) return R;
+  // S.here = { stopId: { at } }: when you got there. The stop you are at now can still be cut short, so it counts as "after" the anchor.
+  const Hr = A.map(x => S.here[x.id] ? S.here[x.id].at : null), cap = Hr[k0], an = S.left[A[k0].id] ? k0 : k0 - 1;
+  const L = A.map(x => S.left[x.id] || null), dl = A.map((x, k) => k > an && k !== k0 ? deadline(x) : null), cut = A.map(() => 0), missed = {}, a = [], e = [];
   const run = () => { for (let k = 0; k < n; k++) {
-    a[k] = k === 0 ? p[0] : k <= an && !L[k - 1] ? p[k] : Math.max(p[k], rides(A[k - 1]) && L[k - 1] && L[k - 1].d ? e[k - 1] : e[k - 1] + tr[k]);
-    e[k] = L[k] ? L[k].at : a[k] + d[k] - cut[k];
+    a[k] = Hr[k] != null ? Hr[k] : k === 0 ? p[0] : k <= an && !L[k - 1] ? p[k] : Math.max(p[k], rides(A[k - 1]) && L[k - 1] && L[k - 1].d ? e[k - 1] : e[k - 1] + tr[k]);
+    if (cap != null && k < k0) a[k] = Math.min(a[k], cap);
+    e[k] = L[k] ? L[k].at : (Hr[k] != null ? Math.max(a[k], p[k]) : a[k]) + d[k] - cut[k];
+    if (cap != null && k < k0) e[k] = Math.min(e[k], cap);
     if (L[k] || k <= an) continue;
+    if (k === k0) { const z = deadline(A[k]); if (z && z[1] === 'slot' && a[k] > p[k]) e[k] = Math.max(p[k] + d[k], a[k] + Math.min(d[k], FLOOR)); }
     if (dl[k] && dl[k][1] === 'slot' && a[k] > p[k]) e[k] = Math.max(p[k] + d[k], a[k] + Math.min(d[k], FLOOR));
     const H = A[k].hours; if (H && H.close) { let c = hm(H.close); if (H.open && c <= hm(H.open)) c += 1440; if (a[k] < c && p[k] + d[k] <= c) e[k] = Math.min(e[k], c); }
   } };
@@ -794,10 +889,10 @@ function adjust(i, without) {
     let f = -1; for (let k = an + 1; k < n; k++) if (dl[k] && !missed[k] && a[k] > dl[k][0]) { f = k; break; }
     if (f < 0) break;
     let need = a[f] - dl[f][0]; const js = [];
-    for (let j = f - 1; j > an; j--) { const room = rides(A[j]) || A[j].type === 'flight' || (dl[j] && dl[j][1] === 'slot' && !A[j].inPark) ? 0 : e[j] - a[j] - Math.min(d[j], FLOOR); if (room > 0) js.push([j, room]); if (a[j] === p[j]) break; }
+    for (let j = f - 1; j > an; j--) { const room = rides(A[j]) || A[j].type === 'flight' || (dl[j] && dl[j][1] === 'slot' && !A[j].inPark) ? 0 : e[j] - a[j] - Math.min(d[j], FLOOR); if (room > 0) js.push([j, room]); if (a[j] === p[j] && j !== k0) break; }
     const sum = js.reduce((t, x) => t + x[1], 0);
     if (sum < need) { missed[f] = 1; R.miss.push({ id: A[f].id, s: A[f], why: dl[f][1], limit: dl[f][0], by: need - sum, plain: need }); continue; }
-    js.forEach(([j, room]) => { const c = Math.min(need, room, Math.ceil(need * room / sum)); if (c > 0) cut[j] = a[j] + d[j] - (e[j] - c); });
+    js.forEach(([j, room]) => { const c = Math.min(need, room, Math.ceil(need * room / sum)); if (c > 0) cut[j] = (Hr[j] != null ? Math.max(a[j], p[j]) : a[j]) + d[j] - (e[j] - c); });
   }
   const ch = {};
   A.forEach((x, k) => {
@@ -809,11 +904,11 @@ function adjust(i, without) {
   });
   R.miss.forEach(m => { m.at = a[A.indexOf(m.s)]; });
   R.ask = R.ask.filter(q => !R.miss.some(m => m.id === q.s.id));
-  R.changed = Object.values(ch); R.anchor = A[an]; R.next = A[an + 1] || null;
-  R.late = R.next ? a[an + 1] - p[an + 1] : 0;
-  for (let k = an + 1; k < n; k++) if (R.late && a[k] === p[k]) { R.back = A[k]; break; }
+  R.changed = Object.values(ch); R.anchor = A[k0]; R.next = A[k0 + 1] || null;
+  R.late = R.next ? a[k0 + 1] - p[k0 + 1] : 0;
+  for (let k = k0 + 1; k < n; k++) if (R.late && a[k] === p[k]) { R.back = A[k]; break; }
   R.stops = raw.map(x => ch[x.id] || x).sort((x, y) => hm(x.time) - hm(y.time));
-  R.fixable = R.miss.length ? A.filter((x, k) => k > an && !x.must && !rides(x) && !(dl[k] && dl[k][1] === 'slot') && !['flight', 'hotel', 'checkout'].includes(x.type)) : [];
+  R.fixable = R.miss.length ? A.filter((x, k) => k > k0 && !x.must && !rides(x) && !(dl[k] && dl[k][1] === 'slot') && !['flight', 'hotel', 'checkout'].includes(x.type)) : [];
   return R;
 }
 const stopsOf = i => adjust(i).stops;
@@ -825,20 +920,37 @@ function setLeft(s, di, plus) {
   const R = adjust(di); flash(R.miss.length ? 'Something has to give. See the red box' : R.late > 0 ? 'Later stops moved ' + dur(R.late) : plus == null ? 'Done. You’re on time' : 'Still on time');
 }
 function unLeft(ids) { const l = Object.assign({}, S.left), k = Object.assign({}, S.okSq); ids.forEach(id => { delete l[id]; }); if (!Object.keys(l).length) Object.keys(k).forEach(x => delete k[x]); set({ left: l, okSq: k, sheet: null }); }
+/* "I'm here": also closes the stop before it, in case you forgot to tap Done there. Stops you clearly never went to are skipped. */
+const canHere = s => !rides(s) && !['flight', 'checkout', 'layover'].includes(s.type);
+function setHere(s, di) {
+  const now = tripNow().min, A = adjust(di).stops.filter(x => !S.skip[x.id]), before = A.slice(0, A.findIndex(x => x.id === s.id)), left = Object.assign({}, S.left), skip = Object.assign({}, S.skip), was = {}, sk = [];
+  before.forEach(x => { if (!S.left[x.id] && !S.here[x.id] && !rides(x) && !x.must && !NOSWAP.includes(x.type) && entityOf(x).status !== 'booked' && hm(x.time) > now) { skip[x.id] = true; sk.push(x); } });
+  const pv = before.filter(x => !sk.includes(x)).pop();
+  if (pv && !isDone(pv)) { was[pv.id] = S.left[pv.id] || null; left[pv.id] = { at: rides(pv) ? now : Math.min(now, Math.max(Math.min(hm(pv.time), now), now - (s.travel ? s.travel.minutes : 0))), d: 1, auto: 1 }; }
+  set({ left, skip, here: Object.assign({}, S.here, { [s.id]: { at: now, was, sk: sk.map(x => x.id) } }), sheet: null });
+  const R = adjust(di); flash(sk.length ? 'You’re here. Skipped ' + sk.map(x => x.title).join(', ') : R.miss.length ? 'Something has to give. See the red box' : R.late > 0 ? 'You’re here. Later stops moved ' + dur(R.late) : 'You’re here');
+}
+function unHere(id) {
+  const h = Object.assign({}, S.here), x = h[id], left = Object.assign({}, S.left), skip = Object.assign({}, S.skip); if (!x) return; delete h[id];
+  Object.keys(x.was || {}).forEach(k => { if (left[k] && left[k].auto) { if (x.was[k]) left[k] = x.was[k]; else delete left[k]; } }); (x.sk || []).forEach(k => { delete skip[k]; });
+  set({ here: h, left, skip, sheet: null });
+}
+const hereBtn = (s, di, main) => '<button class="' + (main ? 'd' : 'h') + '" ' + act(() => setHere(s, di)) + '>📍 I’m here</button>';
 /* The buttons on the stop you are at. */
 function doneRow(s, di) {
   const all = rawStops(di).filter(x => !S.skip[x.id]), last = all[all.length - 1] && all[all.length - 1].id === s.id, L = S.left[s.id];
   if (L && L.d) return '';
-  return '<div class="dr"><button class="d" ' + act(() => setLeft(s, di, null)) + '>✓ ' + (rides(s) ? 'Arrived' : 'Done') + '</button>' + (last ? '' : '<span>' + (rides(s) || s.type === 'flight' ? 'Delayed' : 'Stay') + '</span>' + [10, 20, 30].map(m => '<button ' + act(() => setLeft(s, di, m)) + ' aria-label="' + m + ' more minutes">+' + m + '</button>').join('')) + '</div>';
+  const ask = canHere(s) && !S.here[s.id];
+  return '<div class="dr">' + (ask ? hereBtn(s, di, true) : '') + '<button class="' + (ask ? 'h' : 'd') + '" ' + act(() => setLeft(s, di, null)) + '>✓ ' + (rides(s) ? 'Arrived' : 'Done') + '</button>' + (last ? '' : '<span class="sg"><span>' + (rides(s) || s.type === 'flight' ? 'Delayed' : 'Stay') + '</span>' + [10, 20, 30].map(m => '<button ' + act(() => setLeft(s, di, m)) + ' aria-label="' + m + ' more minutes">+' + m + '</button>').join('') + '</span>') + '</div>';
 }
 function skipNow(s) { set({ skip: Object.assign({}, S.skip, { [s.id]: true }), sheet: chances(s).length ? { kind: 'again', id: s.id } : null }); if (!chances(s).length) flash('Skipped. Time freed up'); }
 /* What the delay means, above the day: status, squeezes to confirm, and what can give when it doesn't fit. */
 function lateBox(di, isT, now) {
   const R = adjust(di); if (!R.anchor) return '';
-  const s = R.anchor, L = S.left[s.id], ids = rawStops(di).map(x => x.id).filter(id => S.left[id]);
+  const s = R.anchor, at = S.here[s.id], L = S.left[s.id] || { at: R.leave[s.id], d: 0, here: 1 }, ids = rawStops(di).map(x => x.id).filter(id => S.left[id] || S.here[id]);
   const nx = R.next && R.stops.find(x => x.id === R.next.id), go = nx ? hm(nx.time) - (nx.travel ? nx.travel.minutes + (nx.travel.bufferMinutes || 0) : 0) : null;
   const st = !nx ? '' : R.late > 0 ? 'Running ' + dur(R.late) + ' late.' + (R.back ? ' Back on plan by ' + fmt(R.back.time) + ', ' + R.back.title + '.' : ' Later stops have moved.') : L.d && isT && !rides(s) && go - now >= 10 ? 'On time, with ' + dur(go - now) + ' free before you leave at ' + fmt(go) + '.' : 'Still on time.';
-  let h = '<div class="lb' + (R.late > 0 ? ' late' : '') + '"><span><b>' + (L.d ? '✓ ' + esc(s.title) + (rides(s) ? ': arrived ' : ': done at ') + fmt(L.at) : '⏱️ ' + esc(s.title) + (rides(s) ? ': ' + dur(Math.max(0, L.at - (hm(s.time) + planStay(di, s)))) + ' late' : ' until ' + fmt(L.at))) + '</b>' + (st ? '<small>' + esc(st) + '</small>' : '') + '</span><button ' + act(() => unLeft([s.id])) + '>Undo</button>' + (ids.length > 1 ? '<button ' + act(() => { unLeft(ids); flash('Back to the original times'); }) + '>Reset day</button>' : '') + '</div>';
+  let h = '<div class="lb' + (R.late > 0 ? ' late' : '') + '"><span><b>' + (L.here ? '📍 ' + esc(s.title) + ': here since ' + fmt(at.at) : L.d ? '✓ ' + esc(s.title) + (rides(s) ? ': arrived ' : ': done at ') + fmt(L.at) : '⏱️ ' + esc(s.title) + (rides(s) ? ': ' + dur(Math.max(0, L.at - (hm(s.time) + planStay(di, s)))) + ' late' : ' until ' + fmt(L.at))) + '</b>' + (st ? '<small>' + esc(st) + '</small>' : '') + '</span><button ' + act(() => L.here ? unHere(s.id) : unLeft([s.id])) + '>Undo</button>' + (ids.length > 1 ? '<button ' + act(() => { ids.slice().reverse().forEach(unHere); unLeft(ids); flash('Back to the original times'); }) + '>Reset day</button>' : '') + '</div>';
   R.miss.forEach(m => {
     const f = m.s, e = entityOf(f), over = 'You’d get there at ' + fmt(m.at) + '. ' + (m.why === 'shut' ? (f.hours.last ? 'Last entry is ' : 'It’s only worth it before ') + fmt(m.limit) : m.why === 'by' ? 'You wanted to be there by ' + fmt(m.limit) : 'You need to be there by ' + fmt(m.limit)) + '. Shorter stops alone won’t fix it.';
     const opts = R.fixable.filter(x => x.id !== f.id && hm(x.time) < hm(f.time)).map(x => { const q = adjust(di, x.id), left = q.miss.find(y => y.id === f.id); return { x, by: left ? left.by : 0 }; }).filter(o => o.by < m.by).sort((a, b) => a.by - b.by).slice(0, 3);
@@ -851,7 +963,7 @@ function lateBox(di, isT, now) {
   R.ask.forEach(q => { h += '<div class="lb ask"><span><b>↔ ' + esc(q.s.title) + ': ' + dur(q.to) + ' instead of ' + dur(q.from) + '</b><small>OK to keep it that short?</small></span><div class="fx"><button ' + act(() => { set({ okSq: Object.assign({}, S.okSq, { [q.s.id]: q.to }) }); flash('Kept, shorter'); }) + '>👍 Yes, keep it</button><button ' + act(() => skipNow(q.s)) + '>🚫 Skip it</button></div></div>'; });
   return h;
 }
-const planStay = (di, s) => { const r = rawStops(di), nx = r[r.findIndex(x => x.id === s.id) + 1]; return nx ? Math.max(0, hm(nx.time) - (nx.travel ? nx.travel.minutes + (nx.travel.bufferMinutes || 0) : 0) - hm(s.time)) : 0; };
+const planStay = (di, s) => { const r = rawStops(di), x = r.find(x => x.id === s.id); return x ? stayOf(r, x) : 0; };
 const wasAt = s => s.plan ? '<s class="was">' + fmt(s.plan) + '</s> ' : '';
 /* Days still open for a second chance: later than this stop's day and not in the past. */
 const chances = s => (s.again || []).filter(a => days.some(d => d.date === a.date) && a.date >= tripNow().date && !(a.date === tripNow().date && hm(a.time) <= tripNow().min));
@@ -988,7 +1100,9 @@ function syncNative() { if (!NATIVE) return; clearTimeout(syncT); syncT = setTim
   const skip = Object.assign({}, S.skip), alerts = {};
   days.filter(wetOn).forEach(d => { (d.wet.drop || []).forEach(id => { skip[id] = true; }); added.push({ date: d.date, stops: d.wet.stops || [] }); if (d.wet.alerts) alerts[d.date] = d.wet.alerts; });
   // Same trick for a day that is running late.
-  days.forEach((d, i) => { const c = Object.keys(S.left).length ? adjust(i).changed : null; if (c && c.length) { c.forEach(x => { skip[x.id] = true; }); added.push({ date: d.date, stops: c.map(x => Object.assign({}, x, { id: x.id + '~' })) }); } });
+  if (Object.keys(S.left).length || Object.keys(S.here).length || Object.keys(S.swap).length) days.forEach((d, i) => { const b = {}, sig = x => x.time + JSON.stringify(x.travel || 0); basePlan(i).forEach(x => { b[x.id] = sig(x); }); const c = stopsOf(i).filter(x => !S.skip[x.id] && b[x.id] !== sig(x)); if (c.length) { c.forEach(x => { skip[x.id] = true; }); added.push({ date: d.date, stops: c.map(x => Object.assign({}, x, { id: x.id + '~' })) }); } });
+  // A choice made on the spot still needs a nudge, 10 minutes before you have to leave.
+  days.forEach((d, i) => { if (!d.choice || !d.choice.at || S.choice[d.date]) return; const f = stopsOf(i).find(x => !S.skip[x.id] && optKey(d, x.id)); if (f) alerts[d.date] = alertsOf(d).concat({ type: 'decide', time: hmOf(hm(f.time) - (f.travel ? f.travel.minutes + (f.travel.bufferMinutes || 0) : 0)), label: 'Decide: ' + d.choice.prompt }); });
   return { choice: S.choice, skip, added, times, alerts };
 })()); if (j !== lastSync) { lastSync = j; nat('syncState', j); } }, 400); }
 function set(patch) { Object.assign(S, patch); if ('sheet' in patch) S.edit = null; persist(); render(); syncNative(); }
@@ -1060,7 +1174,7 @@ function viewDay() {
   // day nav removed: the date strip at the top does the job; Story / SOS / Text size live as tiles at the bottom of day 1
 
   if (wetOn(day)) h += '<div class="chosen wetb"><span>☔ ' + esc(day.wet.label || 'Wet-weather plan') + (day.wet.summary ? '<small>' + esc(day.wet.summary) + '</small>' : '') + '</span></div>';
-  if (day.choice) {
+  if (day.choice && !day.choice.at) {
     const c = choiceSel(day);
     if (!c) h += '<div class="choice"><span class="q">' + esc(day.choice.prompt) + '</span><div class="opts">' + day.choice.options.map(o => '<button class="opt" ' + act(() => set({ choice: Object.assign({}, S.choice, { [day.date]: o.key }) })) + '><span class="e">' + o.emoji + '</span><span class="l">' + esc(o.label) + '</span><span lang="' + UI.lang + '">' + esc(o.labelJa) + '</span><span class="s">' + esc(o.summary) + '</span><span class="s"><b>' + esc(o.travel) + '</b></span></button>').join('') + '</div></div>';
     else { const o = day.choice.options.find(o => o.key === c); h += '<div class="chosen"><span>' + o.emoji + ' ' + esc(o.label) + ' · <span lang="' + UI.lang + '">' + esc(o.labelJa) + '</span></span><button class="linkbtn" ' + act(() => set({ choice: Object.assign({}, S.choice, { [day.date]: '' }) })) + '>Change</button></div>'; }
@@ -1069,7 +1183,8 @@ function viewDay() {
   const k = isT ? actS.filter(s => hm(s.time) <= now).length : isPast ? actS.length : 0;
   const curDone = isT && k > 0 && k < actS.length && isDone(actS[k - 1]), gone = curDone ? k : k - 1;
   const hidden = isT && gone > 0 && !S.expandPast ? stops.indexOf(actS[gone]) : 0;
-  h += lateBox(selIdx, isT, now);
+  h += swapBar(selIdx) + lateBox(selIdx, isT, now);
+  let split = !!(day.choice && day.choice.at);
   if (isT && gone > 0) h += '<button class="collapsed" ' + act(() => set({ expandPast: !S.expandPast })) + '><span>' + (S.expandPast ? 'Hide earlier' : 'Earlier today') + '</span><span class="emos">' + (S.expandPast ? '' : actS.slice(0, gone).map(s => s.emoji || EMO[s.type] || '📍').join(' ')) + '</span>' + icon(S.expandPast ? 'ChevronUp' : 'ChevronDown', 22) + '</button>';
   if (isT && actS.length && (k === 0 || (curDone && !S.expandPast))) h += '<div class="nowline"><span>' + fmt(now) + '</span><span></span></div>';
   let lastSlot = null, inSec = false, lastSec = null;
@@ -1077,6 +1192,7 @@ function viewDay() {
   const startOf = x => hm(x.time) - (x.travel ? x.travel.minutes + (x.travel.bufferMinutes || 0) : 0);
   stops.forEach((s, i) => {
     if (i < hidden) return;
+    if (split && optKey(day, s.id)) { split = false; if (!SK(s.id) || S.choice[day.date]) h += decideCard(selIdx, s, isT, now, isPast); }
     const slotStart = s.slot !== lastSlot; lastSlot = s.slot; const sc = '';
     if (slotStart) { if (inSec) h += '</div>'; h += '<div class="psec sl-' + (s.slot || 'morning') + (lastSec ? ' from-' + lastSec : '') + '">'; lastSec = s.slot || 'morning'; h += '<span class="wm" aria-hidden="true">' + ({ morning: '🌅', noon: '☀️', evening: '🌙' }[s.slot] || '') + '</span>'; inSec = true; }
     if (SK(s.id)) {
@@ -1117,12 +1233,13 @@ function viewDay() {
     }
     const xtra = !F ? '' : F === 'travel' ? flightLine(s) : whereLine(s, prev, isT && !isCur && !isNxt ? hm(s.time) - now : null, isCur);
     const eats = !s.eat ? '' : F === 'food' ? '<span class="el">' + s.eat.map(x => '<span>' + (EKIND[x.kind] || ['🍽️'])[0] + ' ' + esc(x.name) + '</span>').join('') + '</span>' : null;
-    h += '<button data-s="' + esc(s.id) + '"' + dn(stopKey(s)) + ' class="' + cls + '" ' + act(() => set({ sheet: { kind: 'stop', di: selIdx, id: s.id } })) + '><span class="tm">' + wasAt(s) + fmt(s.time) + '<span class="em">' + (s.emoji || EMO[s.type] || '📍') + '</span></span><span class="c">' + (cur || next ? '<span class="tag">' + (next ? 'Next · in ' + dur(hm(s.time) - now) : 'Now') + '</span>' : '') + '<span class="st">' + nm(stopKey(s)) + esc(s.title) + (s.titleJa ? ' <span class="sj" lang="' + (s.titleLang || UI.lang) + '">' + rbh(s.titleJa, s.titleLang) + '</span>' : '') + '</span>' + (S.left[s.id] ? '<span class="hr">' + (isDone(s) ? '✓ ' + (rides(s) ? 'Arrived ' : 'Left at ') : '⏱️ Until ') + fmt(S.left[s.id].at) + '</span>' : '') + (s.sq && !past ? '<span class="hr sq">↔ ' + dur(s.sq[1]) + ' instead of ' + dur(s.sq[0]) + '</span>' : '') + (hl ? '<span class="hr' + (hl.bad ? ' bad' : '') + '">' + (hl.bad ? '⚠️ ' : '🕒 ') + esc(hl.txt) + '</span>' : '') + (ch && !F ? '<span class="hr ch">↻ If you miss it: ' + shortDay(ch.date) + ', ' + wall(ch.time) + '</span>' : '') + xtra + (eats != null ? eats : s.eat ? '<span class="eh">🍽️ ' + s.eat.length + (s.eat.length === 1 ? ' place' : ' places') + (s.inPark ? ' to eat: ' : ' nearby: ') + esc(s.eat.map(x => (EKIND[x.kind] || [''])[0]).join(' ')) + '</span>' : '') + (s.about && !F ? '<span class="ab">' + esc(s.about) + '</span>' : '') + '</span>' + pills + '</button>';
+    h += '<button data-s="' + esc(s.id) + '"' + dn(stopKey(s)) + ' class="' + cls + '" ' + act(() => set({ sheet: { kind: 'stop', di: selIdx, id: s.id } })) + '><span class="tm">' + wasAt(s) + fmt(s.time) + '<span class="em">' + (s.emoji || EMO[s.type] || '📍') + '</span></span><span class="c">' + (cur || next ? '<span class="tag">' + (next ? 'Next · in ' + dur(hm(s.time) - now) : 'Now') + '</span>' : '') + '<span class="st">' + nm(stopKey(s)) + esc(s.title) + (s.titleJa ? ' <span class="sj" lang="' + (s.titleLang || UI.lang) + '">' + rbh(s.titleJa, s.titleLang) + '</span>' : '') + '</span>' + (S.here[s.id] && !isDone(s) ? '<span class="hr">📍 Here since ' + fmt(S.here[s.id].at) + '</span>' : '') + (S.left[s.id] ? '<span class="hr">' + (isDone(s) ? '✓ ' + (rides(s) ? 'Arrived ' : 'Left at ') : '⏱️ Until ') + fmt(S.left[s.id].at) + '</span>' : '') + (s.sq && !past ? '<span class="hr sq">↔ ' + dur(s.sq[1]) + ' instead of ' + dur(s.sq[0]) + '</span>' : '') + (hl ? '<span class="hr' + (hl.bad ? ' bad' : '') + '">' + (hl.bad ? '⚠️ ' : '🕒 ') + esc(hl.txt) + '</span>' : '') + (ch && !F ? '<span class="hr ch">↻ If you miss it: ' + shortDay(ch.date) + ', ' + wall(ch.time) + '</span>' : '') + xtra + (eats != null ? eats : s.eat ? '<span class="eh">🍽️ ' + s.eat.length + (s.eat.length === 1 ? ' place' : ' places') + (s.inPark ? ' to eat: ' : ' nearby: ') + esc(s.eat.map(x => (EKIND[x.kind] || [''])[0]).join(' ')) + '</span>' : '') + (s.about && !F ? '<span class="ab">' + esc(s.about) + '</span>' : '') + '</span>' + pills + '</button>';
     if (F === 'travel' && s.route && TRANSIT[s.type] && !past) h += legsHtml(s.route.slice(firstLine(s.route)));
     if (isT && ia === k - 1 && !curDone) {
       h += doneRow(s, selIdx);
-      const pv = actS[ia - 1]; if (pv && !S.left[pv.id] && !S.left[s.id] && now - hm(s.time) < 45) h += '<button class="still" ' + act(() => set({ sheet: { kind: 'stop', di: selIdx, id: pv.id } })) + '>' + (rides(pv) ? 'Still on the way?' : 'Still at ' + esc(pv.title) + '?') + '</button>';
+      const pv = actS[ia - 1]; if (pv && !S.left[pv.id] && !S.left[s.id] && !S.here[s.id] && now - hm(s.time) < 45) h += '<button class="still" ' + act(() => set({ sheet: { kind: 'stop', di: selIdx, id: pv.id } })) + '>' + (rides(pv) ? 'Still on the way?' : 'Still at ' + esc(pv.title) + '?') + '</button>';
     }
+    if (isNxt && canHere(s) && (curDone || now >= startOf(s) - 20)) h += '<div class="dr">' + hereBtn(s, selIdx, true) + '</div>';
     if (isT && ia === k - 1) h += '<div class="nowline"><span>' + fmt(now) + '</span><span></span></div>';
   });
   if (inSec) h += '</div>';
@@ -1355,6 +1472,8 @@ function sheetHtml() {
   if (S.sheet.kind === 'again') {
     const s = (baseStop[S.sheet.id] || {}).s; if (!s) return '';
     o = { emoji: '↻', when: 'Skipped', title: 'Do it another day?', offer: s, rows: [], links: [], keep: true };
+  } else if (S.sheet.kind === 'swap') {
+    o = swapSheet(S.sheet.di, S.sheet.id); if (!o) return '';
   } else if (S.sheet.kind === 'travel') {
     o = travelSheet(S.sheet.di, S.sheet.id); if (!o) return '';
   } else if (S.sheet.kind === 'stop') {
@@ -1364,10 +1483,11 @@ function sheetHtml() {
     if (s.flightLeg && legMap[s.flightLeg]) { const l = legMap[s.flightLeg].l; rows.push(['Flight', l.flight + ' · ' + l.from.city + ' T' + l.from.terminal + ' ' + fmt(l.depart.split('T')[1]) + ' → ' + l.to.city + ' T' + l.to.terminal + ' ' + fmt(l.arrive.split('T')[1])]); }
     if (s.hours) { const H = s.hours, z = [H.open || H.close ? (H.open ? wall(H.open) : '') + (H.close ? (H.open ? ' to ' : 'until ') + wall(H.close) : ' onwards') : '', H.last ? 'last entry ' + wall(H.last) : '', H.usual ? 'usual hours, holiday hours not confirmed' : '', H.note || ''].filter(Boolean).join('. '); rows.push(['Open', z[0].toUpperCase() + z.slice(1)]); }
     if (s.note) rows.push(['Note', s.note]);
+    { const hr = S.here[s.id], lf = S.left[s.id], pl = pv && S.left[pv.id]; if (hr && pl && pl.d && !pl.auto && s.travel) rows.push(['Getting here took', dur(Math.max(0, hr.at - pl.at)) + ' (planned ' + dur(s.travel.minutes) + ')']); if (hr && lf && lf.d) rows.push(['You stayed', dur(Math.max(0, lf.at - hr.at))]); }
     if (e.provider) rows.push(['Booked with', e.provider]);
     if (e.notes) rows.push([s.stayId ? 'Address' : 'Booking notes', e.notes]);
     const links = (s.links || []).concat(e.links.filter(x => !(s.links || []).some(y => y.url === x.url))).concat([{ label: 'Directions in Google Maps', emoji: '🗺️', url: 'https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(destOf(s)) }]);
-    const cT = clock(); o = { late: S.sheet.di === cT.todayIdx && hm(s.time) <= cT.now ? s : null, nk: stopKey(s), codes: s.type === 'hotel' ? e.codes : null, steps: s.type === 'hotel' ? e.steps : null, house: s.type === 'hotel' ? e.house : null, skippable: isPlace && !['flight', 'hotel', 'checkout'].includes(s.type) && e.status !== 'booked', sid: s.id, from: s.from, offer: s, goTo: hasTrv && !s.inPark ? s.id : null, eat: s.eat, route: isPlace ? null : s.route, stay: s.stayId || s.toStay, drv: s.inPark ? null : driverPlace(s, e), way: null, bja: e.bja, emoji: s.emoji || EMO[s.type] || '📍', when: dp(days[S.sheet.di].date).long + ' · ' + fmt(s.time), title: s.title, ja: s.titleJa, jaLang: s.titleLang, about: s.about, look: s.lookFor, status: e.status, key: e.key, ref: e.ref, rows, links };
+    const cT = clock(); o = { di0: S.sheet.di, arr: S.sheet.di === cT.todayIdx && hm(s.time) > cT.now && canHere(s) && !S.here[s.id] ? s : null, here: S.here[s.id], swap: swapList(S.sheet.di, s.id).length > 0, late: S.sheet.di === cT.todayIdx && hm(s.time) <= cT.now ? s : null, nk: stopKey(s), codes: s.type === 'hotel' ? e.codes : null, steps: s.type === 'hotel' ? e.steps : null, house: s.type === 'hotel' ? e.house : null, skippable: isPlace && !['flight', 'hotel', 'checkout'].includes(s.type) && e.status !== 'booked', sid: s.id, from: s.from, offer: s, goTo: hasTrv && !s.inPark ? s.id : null, eat: s.eat, route: isPlace ? null : s.route, stay: s.stayId || s.toStay, drv: s.inPark ? null : driverPlace(s, e), way: null, bja: e.bja, emoji: s.emoji || EMO[s.type] || '📍', when: dp(days[S.sheet.di].date).long + ' · ' + fmt(s.time), title: s.title, ja: s.titleJa, jaLang: s.titleLang, about: s.about, look: s.lookFor, status: e.status, key: e.key, ref: e.ref, rows, links };
   } else {
     const e = entities().find(x => x.key === S.sheet.key); if (!e) return '';
     o = { nk: 'ent:' + e.key, drv: driverPlace(null, e), way: placeOf(e.placeId), bja: e.bja, emoji: e.emoji, when: dp(e.date).long, title: e.title, ja: e.key.startsWith('s:') ? null : e.ja, status: e.status, key: e.key, ref: e.ref, rows: e.rows, slots: e.slots, codes: e.codes, steps: e.steps, house: e.house, links: e.links, di: e.di };
@@ -1376,6 +1496,9 @@ function sheetHtml() {
   h += '<div class="sh-head"><span class="e">' + o.emoji + '</span><span class="w">' + esc(o.when) + '</span><h2>' + esc(o.title) + '</h2>' + (o.ja ? '<span class="ja" lang="' + (o.jaLang || UI.lang) + '" ' + act(() => set({ show: { lines: [{ l: o.ja, e: o.title, size: 42, lang: o.jaLang || UI.lang, hira: true }] } })) + '>' + rbh(o.ja, o.jaLang) + '</span>' : '') + (o.status === 'booked' ? '<span class="pill booked" style="align-self:flex-start;margin-top:6px">Booked</span>' : '') + '</div>';
   if (o.status === 'tbd' && o.key) h += '<div class="aheadnote">Book ahead: this is better reserved before the day.</div>';
   if (o.late) h += S.left[o.late.id] ? '<div class="lb"><span><b>' + (isDone(o.late) ? '✓ ' + (rides(o.late) ? 'Arrived ' : 'Left at ') : '⏱️ Until ') + fmt(S.left[o.late.id].at) + '</b></span><button ' + act(() => unLeft([o.late.id])) + '>Undo</button></div>' + (isDone(o.late) ? '' : doneRow(o.late, S.sheet.di)) : doneRow(o.late, S.sheet.di);
+  if (o.here) h += '<div class="lb"><span><b>📍 Here since ' + fmt(o.here.at) + '</b></span>' + (S.left[o.sid] ? '' : '<button ' + act(() => unHere(o.sid)) + '>Undo</button>') + '</div>';
+  if (o.arr) h += '<div class="dr">' + hereBtn(o.arr, o.di0, true) + '</div>';
+  if (o.html) h += o.html;
   if (o.nk) h += noteBox(o.nk);
   h += driverBtn(o.drv);
   h += stayBtn(o.stay);
@@ -1394,6 +1517,7 @@ function sheetHtml() {
   h += o.rows.map(r => '<div class="kv"><small>' + esc(r[0]) + '</small><span>' + esc(r[1]) + '</span></div>').join('');
   if (o.links.length) h += '<div class="links-h">Open in</div>' + o.links.map(lk).join('');
   h += '<div class="btns">';
+  if (o.swap) h += '<button class="bigbtn sec" ' + act(() => set({ sheet: { kind: 'swap', di: o.di0, id: o.sid, back: S.sheet } })) + '>⇅ Swap with another stop</button>';
   if (o.from) h += '<button class="bigbtn sec" ' + act(() => { const ag = Object.assign({}, S.again); delete ag[o.from]; set({ again: ag, sheet: null }); flash('Taken off this day'); }) + '>🚫 Take it off this day</button>';
   else if (o.skippable) h += S.skip[o.sid] ? '<button class="bigbtn" ' + act(() => { set(Object.assign(bringBack(o.sid), { sheet: null })); flash('Back in the plan'); }) + '>↩ Bring it back</button>'
     : '<button class="bigbtn sec" ' + act(() => { set({ skip: Object.assign({}, S.skip, { [o.sid]: true }), sheet: chances(o.offer).length ? { kind: 'again', id: o.sid } : null }); if (!chances(o.offer).length) flash('Skipped. Time freed up'); }) + '>🚫 Not doing this</button>';
@@ -1651,7 +1775,7 @@ function travelRow(s, di, past, isT, now) {
   return '<button class="trv' + (past ? ' past' : '') + (going || soon ? ' next' : '') + '"' + dn(goKey(s)) + ' ' + act(() => set({ sheet: { kind: 'travel', di: di, id: s.id } })) + '>'
     + '<span class="tm"><span class="lv">' + (s.type === 'flight' ? 'To gate' : 'Leave') + '</span><span class="em">' + m[0] + '</span></span>'
     + '<span class="c">' + tag + '<span class="tt">' + nm(goKey(s)) + (s.planLeave != null && s.planLeave !== leave ? '<s class="was">' + fmt(s.planLeave) + '</s> ' : '') + fmt(leave) + '</span>'
-    + '<span class="mt">' + dur(t.minutes) + ' ' + m[1] + (buf ? ' · +' + buf + ' min spare' : '') + (s.type === 'flight' ? ' · departs ' : ' · arrive ') + fmt(arrive) + '</span>'
+    + '<span class="mt">' + dur(t.minutes) + ' ' + m[1] + (buf ? ' · +' + buf + ' min spare' : '') + (t.guess ? ' · a guess' : '') + (s.type === 'flight' ? ' · departs ' : ' · arrive ') + fmt(arrive) + '</span>'
     + (ls && S.filter !== 'travel' ? '<span class="ls">' + esc(ls) + '</span>' : '') + (s.warn ? '<span class="warn">⚠️ ' + esc(s.warn) + '</span>' : '') + '</span><span class="chev">' + icon('ChevronRight', 20) + '</span></button>';
 }
 function travelSheet(di, id) {
@@ -1660,7 +1784,7 @@ function travelSheet(di, id) {
   const all = stopsOf(di), prev = all[all.indexOf(s) - 1];
   const ent = entityOf(s);
   return { nk: goKey(s), stay: s.stayId || s.toStay, drv: s.inPark ? null : driverPlace(s, ent), way: placeOf(s.placeId || ent.placeId), emoji: m[0], when: dp(days[di].date).long + ' · leave ' + fmt(leave) + ' → arrive ' + fmt(arrive), title: TRANSIT[s.type] && stayMap[s.toStay] ? 'Back to ' + stayMap[s.toStay].name : 'Travel to ' + s.title, ja: s.titleJa, jaLang: s.titleLang,
-    route: s.route, rows: [['From', prev ? prev.title : ''], ['Journey', dur(t.minutes) + ' ' + m[1] + (buf ? ', plus ' + buf + ' min spare' : '')], ['Leave by', fmt(leave)]].concat(s.route ? [] : [['Route', 'Short hop: use the Directions link below.']]),
+    route: s.route, rows: [['From', prev ? prev.title : ''], ['Journey', dur(t.minutes) + ' ' + m[1] + (buf ? ', plus ' + buf + ' min spare' : '') + (t.guess ? '. This is a guess from the distance: check Google Maps' : '')], ['Leave by', fmt(leave)]].concat(s.route ? [] : [['Route', t.guess ? 'Not in the trip file. Use the Directions link below.' : 'Short hop: use the Directions link below.']]),
     links: [{ label: 'Directions in Google Maps', sub: 'Live public transport times', emoji: '🗺️', url: 'https://www.google.com/maps/dir/?api=1&travelmode=' + (t.mode === 'walk' ? 'walking' : 'transit') + '&destination=' + encodeURIComponent(destOf(s)) }] };
 }
 
@@ -1841,6 +1965,7 @@ window.WC = (function () {
         if (d.wet.drop != null && !arr(d.wet.drop)) E.push(w + '.wet: "drop" should be a list of stop ids');
       }
       if (d.choice) {
+        if (d.choice.at != null && !(arr(d.stops) ? d.stops : []).some(function (s) { return s && s.id === d.choice.at; })) E.push(w + '.choice: "at" should be the id of one of the stops in this day, got ' + JSON.stringify(d.choice.at));
         if (!arr(d.choice.options) || d.choice.options.length < 2) E.push(w + '.choice: needs at least two "options"');
         else d.choice.options.forEach(function (op, k) {
           var wo = w + '.choice.options[' + k + ']';

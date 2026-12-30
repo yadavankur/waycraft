@@ -179,6 +179,15 @@ A choice offers two or more alternatives for part of a day. The chosen option's 
     { "key": "castle", "label": "São Jorge castle", "emoji": "🏯", "summary": "…", "stops": [ … ] } ] }
 ```
 
+**Deciding on the spot.** Add `"at": "<stop id>"` when the choice is best made there and then (tired legs, weather, queues). `at` is the last stop both versions share, and it sits in the day's `stops`. The card then appears right after it, opens half an hour before you have to leave, shows what each option brings and when you'd be home, and can be changed until you reach the next stop. Set `selected` to the option that goes ahead if nobody chooses, and give each option a short `gain` and `lose`. Each option holds the whole rest of the day, trip home included, and the first stop of each needs a `travel` that works from `at`.
+
+### Swapping stops
+The traveller can swap two stops that are still ahead. The app works the times out again and won't offer a swap that breaks a booking or arrives after closing, so fill in `hours`, `by` and `timed`. For the new hops it uses, in this order:
+1. `legs` on a stop: `{ "<id of the stop before>": { "travel": { … }, "route": [ … ] } }`. Write one for a swap you can see coming.
+2. A guess from the distance, when both stops have a `geo` ([latitude, longitude], on the stop or on its place). It's marked as a guess.
+
+So give every place, and every stop without a place, a `geo`.
+
 ### Wet-weather plan
 ```json
 "wet": { "label": "Museums and arcades", "summary": "Mostly under cover",
