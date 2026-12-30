@@ -133,6 +133,8 @@ Time zones are IANA names (`Asia/Tokyo`, `Europe/Paris`).
 | `tz` | | Time zone if different from the day's |
 | `hours` | | Opening hours **on that date**, see below |
 | `by` | | Latest arrival that still makes sense, `"16:50"` for a sunset. When the day runs late, stops before it get shorter to keep it |
+| `until` | | `"HH:MM"`: don't leave before this, e.g. a sunset. It holds when the day moves up because you're early |
+| `extras` | | Small things to do here with spare time: `[{ "title", "titleJa", "emoji", "mins", "note", "q" }]`. `mins` is the whole detour, `q` the map search. Offered when the traveller is early |
 | `fixed` | | `true` if the time can't move but there's no booking, e.g. a parade. Booked stops, `timed` stops and flights are fixed already |
 | `must` | | `true` for something you can't leave out, like collecting luggage. It's never suggested for skipping |
 | `again` | | Other days this stop could still happen, see below |

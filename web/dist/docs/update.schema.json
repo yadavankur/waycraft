@@ -1101,6 +1101,39 @@
      },
      "minItems": 2,
      "maxItems": 2
+    },
+    "until": {
+     "type": "string"
+    },
+    "extras": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": [
+       "title",
+       "mins"
+      ],
+      "properties": {
+       "title": {
+        "type": "string"
+       },
+       "titleJa": {
+        "type": "string"
+       },
+       "emoji": {
+        "type": "string"
+       },
+       "note": {
+        "type": "string"
+       },
+       "q": {
+        "type": "string"
+       },
+       "mins": {
+        "type": "number"
+       }
+      }
+     }
     }
    }
   },

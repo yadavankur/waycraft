@@ -163,7 +163,7 @@ html.hc .wxb { background: #000; border: 2px solid #000; } html.hc .wxb button {
 .still { display: block; margin: 0 16px 10px; padding: 6px 0; border: 0; background: none; color: var(--ai); font: inherit; font-size: 15px; font-weight: 700; text-decoration: underline; text-align: left; cursor: pointer; }
 .lb { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 16px 10px; padding: 12px 14px; border-radius: 14px; background: #E4F0E6; color: #123D22; } .lb > span { flex: 1; min-width: 190px; } .lb b { display: block; font-size: 16px; line-height: 1.3; } .lb small { display: block; font-size: 14px; font-weight: 600; line-height: 1.35; margin-top: 2px; }
 .lb button { min-height: 44px; padding: 6px 14px; border: 2px solid currentColor; border-radius: 12px; background: #fff; color: inherit; font: inherit; font-size: 15px; font-weight: 800; text-align: left; cursor: pointer; }
-.lb.late, .lb.ask { background: #FFF3CF; color: #5E4708; } .lb.bad { background: #FBE3DF; color: #8A1C12; } .fx { display: grid; gap: 8px; width: 100%; }
+.lb.bon { background: #E8E6F7; color: #2B2560; } .lb.late, .lb.ask { background: #FFF3CF; color: #5E4708; } .lb.bad { background: #FBE3DF; color: #8A1C12; } .fx { display: grid; gap: 8px; width: 100%; }
 .wetb small { display: block; font-size: 14px; font-weight: 600; margin-top: 2px; }
 .wxf { margin: 0; padding: 12px 20px 4px; font-size: 13px; color: var(--muted); } .wxf a { color: inherit; }
 .stop .hr { font-size: 15px; font-weight: 700; color: var(--body); line-height: 1.35; }
@@ -733,8 +733,8 @@ const dayLabel = n => UI.stamp === 'kanji' ? (n <= 10 ? (n === 10 ? '十' : KNUM
 const KEY = TRIP.stateKey || ('trip-state-' + (TRIP.id || 'default'));
 let saved = {};
 try { saved = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { saved = {}; }
-const S = { contacts: saved.contacts || [], tab: saved.tab || 'day', dayIdx: null, filter: '', expandPast: false, choice: saved.choice || {}, status: saved.status || {}, packed: saved.packed || {}, lang: saved.lang || Object.keys(FOOD)[0], sz: saved.sz != null ? saved.sz : (saved.hc ? 2 : 1), hc: !!saved.hc, skip: saved.skip || {}, again: saved.again || {}, wet: saved.wet || {}, notes: saved.notes || {}, mine: saved.mine || [], shop: saved.shop || {}, left: saved.left || {}, here: saved.here || {}, swap: saved.swap || {}, tix: saved.tix || {}, legs: saved.legs || {}, lgOpen: {}, td: null, dcOpen: {}, okSq: saved.okSq || {}, doneOpen: {}, edit: null, np: null, q: '', find: false, peek: {}, story: null, sheet: null, show: null, toast: null, slide: '' };
-const persist = () => { try { localStorage.setItem(KEY, JSON.stringify({ contacts: S.contacts, tab: S.tab, choice: S.choice, status: S.status, packed: S.packed, lang: S.lang, hc: S.hc, sz: S.sz, skip: S.skip, again: S.again, wet: S.wet, notes: S.notes, mine: S.mine, shop: S.shop, left: S.left, here: S.here, swap: S.swap, tix: S.tix, legs: S.legs, okSq: S.okSq })); } catch (e) {} };
+const S = { contacts: saved.contacts || [], tab: saved.tab || 'day', dayIdx: null, filter: '', expandPast: false, choice: saved.choice || {}, status: saved.status || {}, packed: saved.packed || {}, lang: saved.lang || Object.keys(FOOD)[0], sz: saved.sz != null ? saved.sz : (saved.hc ? 2 : 1), hc: !!saved.hc, skip: saved.skip || {}, again: saved.again || {}, wet: saved.wet || {}, notes: saved.notes || {}, mine: saved.mine || [], shop: saved.shop || {}, left: saved.left || {}, here: saved.here || {}, swap: saved.swap || {}, tix: saved.tix || {}, legs: saved.legs || {}, early: saved.early || {}, stayOn: saved.stayOn || {}, lgOpen: {}, td: null, dcOpen: {}, okSq: saved.okSq || {}, doneOpen: {}, edit: null, np: null, q: '', find: false, peek: {}, story: null, sheet: null, show: null, toast: null, slide: '' };
+const persist = () => { try { localStorage.setItem(KEY, JSON.stringify({ contacts: S.contacts, tab: S.tab, choice: S.choice, status: S.status, packed: S.packed, lang: S.lang, hc: S.hc, sz: S.sz, skip: S.skip, again: S.again, wet: S.wet, notes: S.notes, mine: S.mine, shop: S.shop, left: S.left, here: S.here, swap: S.swap, tix: S.tix, legs: S.legs, early: S.early, stayOn: S.stayOn, okSq: S.okSq })); } catch (e) {} };
 const D = TRIP, days = D.days;
 const legMap = {}; D.flights.forEach(f => f.legs.forEach(l => { legMap[l.flight] = { f, l }; }));
 const stayMap = {}; D.stays.forEach(s => { stayMap[s.id] = s; });
@@ -972,7 +972,42 @@ function applySwap(raw, ida, idb) {
   return { list: out.concat(raw.filter(x => S.skip[x.id])).sort((x, y) => hm(x.time) - hm(y.time)), miss };
 }
 const swapped = i => { let list = basePlan(i), miss = []; (S.swap[days[i].date] || []).forEach(p => { const q = applySwap(list, p[0], p[1]); list = q.list; miss = q.miss; }); return { list, miss }; };
-const rawStops = i => swapped(i).list;
+/* ---------- bonus time ----------
+   S.early = { date: [{ id, m }] }: from stop id on, the plan moves up by m minutes. Opening hours, bookings and tickets hold their place,
+   and stop.until ("don't leave before", a sunset say) holds the ones after it. */
+function pullUp(list, id, m) {
+  const A = list.filter(x => !S.skip[x.id]), k0 = A.findIndex(x => x.id === id); if (k0 < 0 || !(m > 0)) return list;
+  const T = {}; let e = Math.max(hm(A[k0].time), hm(A[k0].time) + stayOf(list, A[k0]) - m); if (A[k0].until) e = Math.max(e, Math.min(hm(A[k0].until), hm(A[k0].time) + stayOf(list, A[k0])));
+  for (let k = k0 + 1; k < A.length; k++) {
+    const x = A[k], p = hm(x.time), d = stayOf(list, x), dl = deadline(x), hold = x.fixed || x.type === 'flight' || (dl && dl[1] === 'slot');
+    const a = hold ? p : Math.min(p, Math.max(p - m, x.hours && x.hours.open ? hm(x.hours.open) : 0, e + (x.travel ? x.travel.minutes + (x.travel.bufferMinutes || 0) : 0)));
+    if (a !== p) T[x.id] = hmOf(a); e = a + d; if (x.until) e = Math.max(e, Math.min(hm(x.until), p + d));
+  }
+  return list.map(x => T[x.id] ? Object.assign({}, x, { time: T[x.id], slot: slotAt(T[x.id]) }) : x).sort((x, y) => hm(x.time) - hm(y.time));
+}
+const rawStops = i => (S.early[days[i].date] || []).reduce((l, q) => pullUp(l, q.id, q.m), swapped(i).list);
+const dropEarly = id => { const E = {}; Object.keys(S.early).forEach(k => { const l = S.early[k].filter(q => q.id !== id); if (l.length) E[k] = l; }); S.early = E; const o = Object.assign({}, S.stayOn); delete o[id]; S.stayOn = o; };
+/* Minutes gained: you got here early, or left early. Only what is still left of it. */
+function bonusOf(di, R) {
+  const s = R.anchor, T = tripNow(); if (!s || rides(s) || !R.next || days[di].date !== T.date || R.late > 0) return 0;
+  const L = S.left[s.id], h = S.here[s.id], raw = rawStops(di), x = raw.find(y => y.id === s.id), plan = hm(x.time) + stayOf(raw, x); let b = 0;
+  if (L && L.d) b = plan - L.at; else if (!L && h) { const l0 = swapped(di).list; b = R.leave[s.id] - (h.at + stayOf(l0, l0.find(y => y.id === s.id))); }
+  return Math.max(0, Math.round(Math.min(b, (L && L.d ? plan : R.leave[s.id]) - T.min)));
+}
+function bonusBox(di, R) {
+  const m = bonusOf(di, R); if (m < 5) return '';
+  const s = R.anchor, dt = days[di].date, L = S.left[s.id], gone = L && L.d, off = x => hm(x.time) - (x.travel ? x.travel.minutes + (x.travel.bufferMinutes || 0) : 0), last = z => z.stops.filter(x => !S.skip[x.id]).slice(-1)[0], find = (z, id) => z.stops.find(x => x.id === id);
+  const q = { early: Object.assign({}, S.early, { [dt]: (S.early[dt] || []).filter(x => x.id !== s.id).concat([{ id: s.id, m: m + (S.early[dt] || []).reduce((a, x) => a + (x.id === s.id ? x.m : 0), 0) }]) }) }, Z = pretend(q, () => adjust(di)), n0 = find(R, R.next.id), n1 = find(Z, R.next.id), up = hm(n0.time) - hm(n1.time), home = hm(last(R).time) - hm(last(Z).time);
+  const why = up >= m ? '' : n0.hours && n0.hours.open && hm(n1.time) === hm(n0.hours.open) ? n0.title + ' opens at ' + wall(n0.hours.open) : up <= 0 ? n0.title + ' has a fixed time' : '';
+  const fits = (s.extras || []).filter(x => !gone && x.mins <= Math.max(m, off(n0) - tripNow().min));
+  const head = '<b>🎁 ' + dur(m) + ' bonus time</b>';
+  if (S.stayOn[s.id] || up < 3) return '<div class="lb bon"><span>' + head + '<small>' + (gone ? 'Free until ' : 'Stay until ') + fmt(hmOf(off(n0))) + (up < 3 && why ? '. ' + esc(why) : '') + '</small></span>' + (fits.length ? '<button ' + act(() => set({ sheet: { kind: 'stop', di, id: s.id } })) + '>⏳ ' + (fits.length === 1 ? esc(fits[0].title) : fits.length + ' things to do') + '</button>' : '') + '</div>';
+  return '<div class="lb bon"><span>' + head + '</span><div class="fx"><button ' + act(() => { set({ stayOn: Object.assign({}, S.stayOn, { [s.id]: 1 }) }); flash('Leave at ' + fmt(hmOf(off(n0)))); }) + '>' + (gone ? '🙂 Take it easy' : '🌿 Stay longer') + '<small>Leave at ' + fmt(hmOf(off(n0))) + ', as planned</small></button>'
+    + '<button ' + act(() => { set(q); flash('Moved up'); }) + '>⏩ Go early<small>' + (gone ? '' : 'Leave at ' + fmt(hmOf(off(n1))) + '. ') + esc(n1.title) + ' at ' + fmt(n1.time) + (why ? '. ' + esc(why) : '') + (home > 4 ? '. Day ends ' + dur(home) + ' earlier' : '') + '</small></button>'
+    + (fits.length ? '<button ' + act(() => set({ sheet: { kind: 'stop', di, id: s.id } })) + '>⏳ Do something here<small>' + fits.map(x => esc(x.title) + ', ' + dur(x.mins)).join('<br>') + '</small></button>' : '') + '</div></div>';
+}
+const earlyBar = di => (S.early[days[di].date] || []).map(q => { const s = (baseStop[q.id] || {}).s; return s ? '<div class="lb bon"><span><b>⏩ Running early</b><small>Stops after ' + esc(s.title) + ' moved up by up to ' + dur(q.m) + '</small></span><button ' + act(() => { dropEarly(q.id); set({}); flash('Back to the planned times'); }) + '>Undo</button></div>' : ''; }).join('');
+const extrasHtml = l => l && l.length ? '<div class="look"><h3>⏳ If you have time</h3><ul>' + l.map(x => '<li><span><b>' + (x.emoji ? x.emoji + ' ' : '') + esc(x.title) + '</b>' + (x.titleJa ? ' <span class="jn" lang="' + UI.lang + '">' + rbh(x.titleJa) + '</span>' : '') + ' · ' + dur(x.mins) + (x.note ? '<br>' + esc(x.note) : '') + (x.q ? '<br><a href="https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(x.q) + '" target="_blank" rel="noopener">Open in Maps ↗</a>' : '') + '</span></li>').join('') + '</ul></div>' : '';
 /* Runs fn as if patch were already in the state. For previews: nothing is saved or drawn. */
 function pretend(patch, fn) { const old = {}; Object.keys(patch).forEach(k => { old[k] = S[k]; S[k] = patch[k]; }); try { return fn(); } finally { Object.assign(S, old); } }
 const optKey = (d, id) => { const o = d.choice && d.choice.options.find(o => o.stops.some(x => x.id === id)); return o ? o.key : ''; };
@@ -1096,7 +1131,7 @@ function soaked(di, R) {
   const RL = rides(R.anchor) && !S.here[R.anchor.id] && lf(R.anchor); if (RL && (RL.d || RL.eta)) { const m = Math.round(hm(nx.time) - RL.at); return nx.title + ' ' + (m > 4 ? 'at ' + fmt(nx.time) + ', with ' + dur(m) + ' spare.' : 'is on time.'); }
   const was = o.travel.bufferMinutes || 0, left = nx.travel.bufferMinutes || 0; return was > left ? 'Still at ' + nx.title + ' by ' + fmt(nx.time) + '. ' + (left ? left + ' of ' + was + ' spare minutes left.' : 'No spare minutes left.') : '';
 }
-function unLeft(ids) { const l = Object.assign({}, S.left), k = Object.assign({}, S.okSq); ids.forEach(id => { if (l[id] && l[id].d) legReopen(id); delete l[id]; }); if (!Object.keys(l).length) Object.keys(k).forEach(x => delete k[x]); set({ left: l, okSq: k, sheet: null }); }
+function unLeft(ids) { ids.forEach(dropEarly); const l = Object.assign({}, S.left), k = Object.assign({}, S.okSq); ids.forEach(id => { if (l[id] && l[id].d) legReopen(id); delete l[id]; }); if (!Object.keys(l).length) Object.keys(k).forEach(x => delete k[x]); set({ left: l, okSq: k, sheet: null }); }
 /* "I'm here": also closes the stop before it, in case you forgot to tap Done there. Stops you clearly never went to are skipped. */
 const canHere = s => !rides(s) && !['flight', 'checkout', 'layover'].includes(s.type);
 function setHere(s, di) {
@@ -1108,7 +1143,7 @@ function setHere(s, di) {
   const R = adjust(di); flash(sk.length ? 'You’re here. Skipped ' + sk.map(x => x.title).join(', ') : R.miss.length ? 'Something has to give. See the red box' : R.late > 0 ? 'You’re here. Later stops moved ' + dur(R.late) : 'You’re here');
 }
 function unHere(id) {
-  const h = Object.assign({}, S.here), x = h[id], left = Object.assign({}, S.left), skip = Object.assign({}, S.skip); if (!x) return; delete h[id]; legReopen(id);
+  const h = Object.assign({}, S.here), x = h[id], left = Object.assign({}, S.left), skip = Object.assign({}, S.skip); if (!x) return; delete h[id]; legReopen(id); dropEarly(id);
   Object.keys(x.was || {}).forEach(k => { if (left[k] && left[k].auto) { if (x.was[k]) left[k] = x.was[k]; else delete left[k]; } }); (x.sk || []).forEach(k => { delete skip[k]; });
   set({ here: h, left, skip, sheet: null });
 }
@@ -1127,7 +1162,8 @@ function lateBox(di, isT, now) {
   const s = R.anchor, at = S.here[s.id], L = lf(s) || { at: R.leave[s.id], d: 0, here: 1 }, ids = rawStops(di).map(x => x.id).filter(id => S.left[id] || S.here[id] || S.legs[id]);
   const nx = R.next && R.stops.find(x => x.id === R.next.id), go = nx ? hm(nx.time) - (nx.travel ? nx.travel.minutes + (nx.travel.bufferMinutes || 0) : 0) : null;
   const st = !nx ? '' : R.late > 0 ? 'Running ' + dur(R.late) + ' late.' + (R.back ? ' Back on plan by ' + fmt(R.back.time) + ', ' + R.back.title + '.' : ' Later stops have moved.') : L.d && isT && !rides(s) && go - now >= 10 ? 'On time, with ' + dur(go - now) + ' free before you leave at ' + fmt(go) + '.' : soaked(di, R) || 'Still on time.';
-  let h = '<div class="lb' + (R.late > 0 ? ' late' : '') + '"><span><b>' + (L.here ? '📍 ' + esc(s.title) + ': here since ' + fmt(at.at) : L.eta ? '🚆 ' + esc(s.title) + ': there ' + about(L.at, false) : L.d ? '✓ ' + esc(s.title) + (rides(s) ? ': arrived ' : ': done at ') + fmt(L.at) : '⏱️ ' + esc(s.title) + (rides(s) ? ': ' + dur(Math.max(0, L.at - (hm(s.time) + planStay(di, s)))) + ' late' : ' until ' + fmt(L.at))) + '</b>' + (st ? '<small>' + esc(st) + '</small>' : '') + '</span><button ' + act(() => L.here ? unHere(s.id) : L.eta ? legUndo(s) : unLeft([s.id])) + '>Undo</button>' + (ids.length > 1 ? '<button ' + act(() => { ids.slice().reverse().forEach(unHere); unLeft(ids); const T = Object.assign({}, S.legs); ids.forEach(id => { delete T[id]; }); set({ legs: T }); flash('Back to the original times'); }) + '>Reset day</button>' : '') + '</div>';
+  const bon = isT ? bonusBox(di, R) : '';
+  let h = '<div class="lb' + (R.late > 0 ? ' late' : '') + '"><span><b>' + (L.here ? '📍 ' + esc(s.title) + ': here since ' + fmt(at.at) : L.eta ? '🚆 ' + esc(s.title) + ': there ' + about(L.at, false) : L.d ? '✓ ' + esc(s.title) + (rides(s) ? ': arrived ' : ': done at ') + fmt(L.at) : '⏱️ ' + esc(s.title) + (rides(s) ? ': ' + dur(Math.max(0, L.at - (hm(s.time) + planStay(di, s)))) + ' late' : ' until ' + fmt(L.at))) + '</b>' + (st && !bon ? '<small>' + esc(st) + '</small>' : '') + '</span><button ' + act(() => L.here ? unHere(s.id) : L.eta ? legUndo(s) : unLeft([s.id])) + '>Undo</button>' + (ids.length > 1 ? '<button ' + act(() => { ids.slice().reverse().forEach(unHere); unLeft(ids); const T = Object.assign({}, S.legs); ids.forEach(id => { delete T[id]; }); set({ legs: T }); flash('Back to the original times'); }) + '>Reset day</button>' : '') + '</div>' + bon;
   R.miss.forEach(m => {
     const f = m.s, e = entityOf(f), over = 'You’d get there at ' + fmt(m.at) + '. ' + (m.why === 'shut' ? (f.hours.last ? 'Last entry is ' : 'It’s only worth it before ') + fmt(m.limit) : m.why === 'by' ? 'You wanted to be there by ' + fmt(m.limit) : 'You need to be there by ' + fmt(m.limit)) + '. Shorter stops alone won’t fix it.';
     const opts = R.fixable.filter(x => x.id !== f.id && hm(x.time) < hm(f.time)).map(x => { const q = adjust(di, x.id), left = q.miss.find(y => y.id === f.id); return { x, by: left ? left.by : 0 }; }).filter(o => o.by < m.by).sort((a, b) => a.by - b.by).slice(0, 3);
@@ -1277,7 +1313,7 @@ function syncNative() { if (!NATIVE) return; clearTimeout(syncT); syncT = setTim
   const skip = Object.assign({}, S.skip), alerts = {};
   days.filter(wetOn).forEach(d => { (d.wet.drop || []).forEach(id => { skip[id] = true; }); added.push({ date: d.date, stops: d.wet.stops || [] }); if (d.wet.alerts) alerts[d.date] = d.wet.alerts; });
   // Same trick for a day that is running late.
-  if (Object.keys(S.left).length || Object.keys(S.here).length || Object.keys(S.swap).length || Object.keys(S.tix).length || Object.keys(S.legs).length || days.some(d => (d.stops || []).some(tixDep))) days.forEach((d, i) => { const b = {}, sig = x => x.time + JSON.stringify(x.travel || 0); planRaw(i).forEach(x => { b[x.id] = sig(x); }); const c = stopsOf(i).filter(x => !S.skip[x.id] && b[x.id] !== sig(x)); if (c.length) { c.forEach(x => { skip[x.id] = true; }); added.push({ date: d.date, stops: c.map(x => Object.assign({}, x, { id: x.id + '~' })) }); } });
+  if (Object.keys(S.left).length || Object.keys(S.here).length || Object.keys(S.swap).length || Object.keys(S.tix).length || Object.keys(S.legs).length || Object.keys(S.early).length || days.some(d => (d.stops || []).some(tixDep))) days.forEach((d, i) => { const b = {}, sig = x => x.time + JSON.stringify(x.travel || 0); planRaw(i).forEach(x => { b[x.id] = sig(x); }); const c = stopsOf(i).filter(x => !S.skip[x.id] && b[x.id] !== sig(x)); if (c.length) { c.forEach(x => { skip[x.id] = true; }); added.push({ date: d.date, stops: c.map(x => Object.assign({}, x, { id: x.id + '~' })) }); } });
   // A choice made on the spot still needs a nudge, 10 minutes before you have to leave.
   days.forEach((d, i) => { if (!d.choice || !d.choice.at || S.choice[d.date]) return; const f = stopsOf(i).find(x => !S.skip[x.id] && optKey(d, x.id)); if (f) alerts[d.date] = alertsOf(d).concat({ type: 'decide', time: hmOf(hm(f.time) - (f.travel ? f.travel.minutes + (f.travel.bufferMinutes || 0) : 0)), label: 'Decide: ' + d.choice.prompt }); });
   return { choice: S.choice, skip, added, times, alerts };
@@ -1360,7 +1396,7 @@ function viewDay() {
   const k = isT ? actS.filter(s => hm(s.time) <= now).length : isPast ? actS.length : 0;
   const curDone = isT && k > 0 && k < actS.length && isDone(actS[k - 1]), gone = curDone ? k : k - 1;
   const hidden = isT && gone > 0 && !S.expandPast ? stops.indexOf(actS[gone]) : 0;
-  h += tixBad(selIdx) + swapBar(selIdx) + lateBox(selIdx, isT, now);
+  h += tixBad(selIdx) + swapBar(selIdx) + earlyBar(selIdx) + lateBox(selIdx, isT, now);
   let split = !!(day.choice && day.choice.at);
   if (isT && gone > 0) h += '<button class="collapsed" ' + act(() => set({ expandPast: !S.expandPast })) + '><span>' + (S.expandPast ? 'Hide earlier' : 'Earlier today') + '</span><span class="emos">' + (S.expandPast ? '' : actS.slice(0, gone).map(s => s.emoji || EMO[s.type] || '📍').join(' ')) + '</span>' + icon(S.expandPast ? 'ChevronUp' : 'ChevronDown', 22) + '</button>';
   if (isT && actS.length && (k === 0 || (curDone && !S.expandPast))) h += '<div class="nowline"><span>' + fmt(now) + '</span><span></span></div>';
@@ -1671,7 +1707,7 @@ function sheetHtml() {
     if (e.provider) rows.push(['Booked with', e.provider]);
     if (e.notes) rows.push([s.stayId ? 'Address' : 'Booking notes', e.notes]);
     const links = (s.links || []).concat(e.links.filter(x => !(s.links || []).some(y => y.url === x.url))).concat([{ label: 'Directions in Google Maps', emoji: '🗺️', url: 'https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(destOf(s)) }]);
-    const cT = clock(); o = { di0: S.sheet.di, arr: S.sheet.di === cT.todayIdx && hm(s.time) > cT.now && canHere(s) && !S.here[s.id] ? s : null, here: S.here[s.id], swap: swapList(S.sheet.di, s.id).length > 0, late: S.sheet.di === cT.todayIdx && hm(s.time) <= cT.now ? s : null, nk: stopKey(s), codes: s.type === 'hotel' ? e.codes : null, steps: s.type === 'hotel' ? e.steps : null, house: s.type === 'hotel' ? e.house : null, skippable: isPlace && !['flight', 'hotel', 'checkout'].includes(s.type) && e.status !== 'booked', sid: s.id, from: s.from, offer: s, goTo: hasTrv && !s.inPark ? s.id : null, eat: s.eat, route: isPlace ? null : s.route, rs: s, stay: s.stayId || s.toStay, drv: s.inPark ? null : driverPlace(s, e), way: null, bja: e.bja, emoji: s.emoji || EMO[s.type] || '📍', when: dp(days[S.sheet.di].date).long + ' · ' + fmt(s.time), title: s.title, ja: s.titleJa, jaLang: s.titleLang, about: s.about, look: s.lookFor, status: e.status, key: e.key, ref: e.ref, rows, links };
+    const cT = clock(); o = { di0: S.sheet.di, arr: S.sheet.di === cT.todayIdx && hm(s.time) > cT.now && canHere(s) && !S.here[s.id] ? s : null, here: S.here[s.id], swap: swapList(S.sheet.di, s.id).length > 0, late: S.sheet.di === cT.todayIdx && hm(s.time) <= cT.now ? s : null, nk: stopKey(s), codes: s.type === 'hotel' ? e.codes : null, steps: s.type === 'hotel' ? e.steps : null, house: s.type === 'hotel' ? e.house : null, skippable: isPlace && !['flight', 'hotel', 'checkout'].includes(s.type) && e.status !== 'booked', sid: s.id, from: s.from, offer: s, goTo: hasTrv && !s.inPark ? s.id : null, eat: s.eat, route: isPlace ? null : s.route, rs: s, extras: s.extras, stay: s.stayId || s.toStay, drv: s.inPark ? null : driverPlace(s, e), way: null, bja: e.bja, emoji: s.emoji || EMO[s.type] || '📍', when: dp(days[S.sheet.di].date).long + ' · ' + fmt(s.time), title: s.title, ja: s.titleJa, jaLang: s.titleLang, about: s.about, look: s.lookFor, status: e.status, key: e.key, ref: e.ref, rows, links };
   } else {
     const e = entities().find(x => x.key === S.sheet.key); if (!e) return '';
     o = { nk: 'ent:' + e.key, drv: driverPlace(null, e), way: placeOf(e.placeId), bja: e.bja, emoji: e.emoji, when: dp(e.date).long, title: e.title, ja: e.key.startsWith('s:') ? null : e.ja, status: e.status, key: e.key, ref: e.ref, rows: e.rows, slots: e.slots, codes: e.codes, steps: e.steps, house: e.house, links: e.links, di: e.di };
@@ -1689,6 +1725,7 @@ function sheetHtml() {
   h += jaButtons(o.way, o.ref, o.bja, o.title);
   if (o.about) h += '<p class="sh-about">' + esc(o.about) + '</p>';
   if (o.look && o.look.length) h += '<div class="look"><h3><span class="mincho" lang="' + UI.lang + '">' + esc(LX('lookFor')) + '</span> Look for</h3><ul>' + o.look.map(x => '<li><span>' + esc(x) + '</span></li>').join('') + '</ul></div>';
+  h += extrasHtml(o.extras);
   if (o.goTo) h += '<div class="btns" style="padding-top:0;padding-bottom:12px"><button class="bigbtn" ' + act(() => set({ sheet: { kind: 'travel', di: S.sheet.di, id: o.goTo } })) + '>🚆 How to get here</button></div>';
   if (o.offer) h += againBtns(o.offer);
   if (o.eat) h += eatHtml(o.eat);
@@ -1756,7 +1793,7 @@ function buildIndex() {
     const d = days[di], c = d.choice, op = c && c.options.find(o => o.stops.includes(s)), inWet = !!(d.wet && (d.wet.stops || []).includes(s)), off = (inWet && !wetOn(d)) || (wetOn(d) && (d.wet.drop || []).includes(s.id));
     const go = () => { if (off) { S.tab = 'day'; S.filter = ''; S.dayIdx = di; S.sheet = null; setTimeout(() => flash(inWet ? 'Part of the wet plan. Tap ☔ to switch' : 'Not in the wet plan. Tap ☔ to switch back'), 50); } else if (op && choiceSel(days[di]) !== op.key) { S.tab = 'day'; S.filter = ''; S.dayIdx = di; S.sheet = null; setTimeout(() => flash('Part of “' + op.label + '”. Tap Change to pick it'), 50); } else jump(di, s.id); };
     const where = day(di) + ' · ' + fmt(s.time) + (op ? ' · ' + op.label : '') + (inWet ? ' · ☔ wet plan' : '');
-    add('Plan', s.emoji || EMO[s.type] || '📍', s.title, where, [s.titleJa, s.about, s.note, s.warn, s.lookFor || [], (s.route || []).map(r => [r.line, r.lineJa, r.frm, r.to, r.toJa, r.text, r.note])], go, s.titleJa && readingsOf(s.titleJa), off || (op && choiceSel(days[di]) !== op.key));
+    add('Plan', s.emoji || EMO[s.type] || '📍', s.title, where, [s.titleJa, s.about, s.note, s.warn, s.lookFor || [], (s.extras || []).map(x => [x.title, x.titleJa, x.note]), (s.route || []).map(r => [r.line, r.lineJa, r.frm, r.to, r.toJa, r.text, r.note])], go, s.titleJa && readingsOf(s.titleJa), off || (op && choiceSel(days[di]) !== op.key));
     (s.eat || []).forEach(x => add('Food', (EKIND[x.kind] || ['🍽️'])[0], x.name, 'Near: ' + s.title + ' · ' + where, [x.note, (EKIND[x.kind] || ['', ''])[1]], go, '', off || (op && choiceSel(days[di]) !== op.key)));
   });
   entities().forEach(e => add('Bookings', e.emoji, e.title, dp(e.date).long + (e.ref ? ' · ' + e.ref : ''), [e.ref, e.sub, e.ja, (e.rows || []).map(r => r[1]), (e.codes || []).map(c => [c[0] + ' ' + c[1]]), e.steps || [], e.house || [], (e.slots || []).map(x => x.join(' '))], () => { S.tab = 'bookings'; S.sheet = { kind: 'entity', key: e.key }; }));
@@ -2130,6 +2167,8 @@ window.WC = (function () {
       if (SLOTS.indexOf(s.slot) < 0) E.push(w + ': "slot" should be morning, noon or evening, got ' + JSON.stringify(s.slot));
       if (s.travel && typeof s.travel.minutes !== 'number') E.push(w + ': travel.minutes should be a number');
       if (s.hours != null) ['open', 'close', 'last'].forEach(function (k) { if (s.hours[k] != null && !T.test(s.hours[k])) E.push(w + ': hours.' + k + ' should be HH:MM, got ' + JSON.stringify(s.hours[k])); });
+      if (s.until != null && !T.test(s.until)) E.push(w + ': "until" should be HH:MM, got ' + JSON.stringify(s.until));
+      if (s.extras != null) { if (!arr(s.extras)) E.push(w + ': "extras" should be a list'); else s.extras.forEach(function (x) { if (!x || !x.title || typeof x.mins !== 'number') E.push(w + ': each "extras" item needs a "title" and "mins" (a number)'); }); }
       if (s.by != null && !T.test(s.by)) E.push(w + ': "by" should be HH:MM, got ' + JSON.stringify(s.by));
       if (s.again != null) { if (!arr(s.again)) E.push(w + ': "again" should be a list'); else s.again.forEach(function (a) { if (!a || !D.test(a.date || '') || !T.test(a.time || '')) E.push(w + ': each "again" needs a "date" (YYYY-MM-DD) and a "time" (HH:MM)'); }); }
       if (s.bookingId && !bk[s.bookingId]) E.push(w + ': bookingId "' + s.bookingId + '" is not in "bookings"');
