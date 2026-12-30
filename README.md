@@ -40,6 +40,7 @@ The format is documented for AIs as much as for people. Change the doc, and ever
 - **Tickets**: say reserved or unreserved and type in the train and seats. The card shows when to get off, and the day is timed from that train.
 - **Leg by leg**: a trip with changes is ticked off one train at a time, with a countdown to where you get off.
 - **Bonus time**: when you're early, stay longer, move the rest of the day up, or do something small nearby. Opening hours, bookings and sunsets hold their place.
+- **How far is it**: straight-line distance to the next stop from the phone's GPS, offline. Off until you switch it on, and your position never leaves the phone.
 - **Your own notes** on anything: a gate, a seat, a reminder. Tap a card to write one, long-press to read it.
 - **Pack + Shop**: what to pack, what to buy there, what to have ready before landing. Add your own items; ticked ones shrink to one line.
 - **Rain**: the day's chance of rain, and a ☔ button that swaps outdoor stops for a wet-weather plan. Booked stops stay.

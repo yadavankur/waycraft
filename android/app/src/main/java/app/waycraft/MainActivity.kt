@@ -37,14 +37,17 @@ private const val WEATHER = "api.open-meteo.com"
 class MainActivity : ComponentActivity() {
     private lateinit var web: WebView
     lateinit var speaker: Speaker
+    lateinit var locator: Locator
 
     private val pickTrip = registerForActivityResult(ActivityResultContracts.OpenDocument()) { uri -> if (uri != null) importFrom(uri) }
+    private val askLocation = registerForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) { locator.answered(it.values.any { ok -> ok }) }
     private val askNotify = registerForActivityResult(ActivityResultContracts.RequestPermission()) { reschedule() }
 
     @SuppressLint("SetJavaScriptEnabled")
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         speaker = Speaker(this)
+        locator = Locator(this, { askLocation.launch(arrayOf(Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.ACCESS_COARSE_LOCATION)) }) { js -> web.evaluateJavascript(js, null) }
         web = WebView(this)
         // A WebView ignores its own padding, so it sits inside a frame that takes the system-bar insets.
         val root = FrameLayout(this)
@@ -105,7 +108,13 @@ class MainActivity : ComponentActivity() {
 
     override fun onResume() {
         super.onResume()
+        locator.resume()
         web.evaluateJavascript("window.render && render()", null)   // catch up on "now" after the phone slept
+    }
+
+    override fun onPause() {
+        locator.pause()
+        super.onPause()
     }
 
     override fun onDestroy() {

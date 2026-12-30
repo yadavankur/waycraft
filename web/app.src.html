@@ -147,7 +147,7 @@ html.hc .wxb { background: #000; border: 2px solid #000; } html.hc .wxb button {
 .still { display: block; margin: 0 16px 10px; padding: 6px 0; border: 0; background: none; color: var(--ai); font: inherit; font-size: 15px; font-weight: 700; text-decoration: underline; text-align: left; cursor: pointer; }
 .lb { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 16px 10px; padding: 12px 14px; border-radius: 14px; background: #E4F0E6; color: #123D22; } .lb > span { flex: 1; min-width: 190px; } .lb b { display: block; font-size: 16px; line-height: 1.3; } .lb small { display: block; font-size: 14px; font-weight: 600; line-height: 1.35; margin-top: 2px; }
 .lb button { min-height: 44px; padding: 6px 14px; border: 2px solid currentColor; border-radius: 12px; background: #fff; color: inherit; font: inherit; font-size: 15px; font-weight: 800; text-align: left; cursor: pointer; }
-.lb.bon { background: #E8E6F7; color: #2B2560; } .lb.late, .lb.ask { background: #FFF3CF; color: #5E4708; } .lb.bad { background: #FBE3DF; color: #8A1C12; } .fx { display: grid; gap: 8px; width: 100%; }
+.lb.loc { background: #E3EEF6; color: #14374F; } .lb.loc .go { background: var(--green); border-color: var(--green); color: #fff; } .still.far { margin-left: 20px; } .lb.bon { background: #E8E6F7; color: #2B2560; } .lb.late, .lb.ask { background: #FFF3CF; color: #5E4708; } .lb.bad { background: #FBE3DF; color: #8A1C12; } .fx { display: grid; gap: 8px; width: 100%; }
 .wetb small { display: block; font-size: 14px; font-weight: 600; margin-top: 2px; }
 .wxf { margin: 0; padding: 12px 20px 4px; font-size: 13px; color: var(--muted); } .wxf a { color: inherit; }
 .stop .hr { font-size: 15px; font-weight: 700; color: var(--body); line-height: 1.35; }
@@ -717,8 +717,8 @@ const dayLabel = n => UI.stamp === 'kanji' ? (n <= 10 ? (n === 10 ? '十' : KNUM
 const KEY = TRIP.stateKey || ('trip-state-' + (TRIP.id || 'default'));
 let saved = {};
 try { saved = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { saved = {}; }
-const S = { contacts: saved.contacts || [], tab: saved.tab || 'day', dayIdx: null, filter: '', expandPast: false, choice: saved.choice || {}, status: saved.status || {}, packed: saved.packed || {}, lang: saved.lang || Object.keys(FOOD)[0], sz: saved.sz != null ? saved.sz : (saved.hc ? 2 : 1), hc: !!saved.hc, skip: saved.skip || {}, again: saved.again || {}, wet: saved.wet || {}, notes: saved.notes || {}, mine: saved.mine || [], shop: saved.shop || {}, left: saved.left || {}, here: saved.here || {}, swap: saved.swap || {}, tix: saved.tix || {}, legs: saved.legs || {}, early: saved.early || {}, stayOn: saved.stayOn || {}, lgOpen: {}, td: null, dcOpen: {}, okSq: saved.okSq || {}, doneOpen: {}, edit: null, np: null, q: '', find: false, peek: {}, story: null, sheet: null, show: null, toast: null, slide: '' };
-const persist = () => { try { localStorage.setItem(KEY, JSON.stringify({ contacts: S.contacts, tab: S.tab, choice: S.choice, status: S.status, packed: S.packed, lang: S.lang, hc: S.hc, sz: S.sz, skip: S.skip, again: S.again, wet: S.wet, notes: S.notes, mine: S.mine, shop: S.shop, left: S.left, here: S.here, swap: S.swap, tix: S.tix, legs: S.legs, early: S.early, stayOn: S.stayOn, okSq: S.okSq })); } catch (e) {} };
+const S = { contacts: saved.contacts || [], tab: saved.tab || 'day', dayIdx: null, filter: '', expandPast: false, choice: saved.choice || {}, status: saved.status || {}, packed: saved.packed || {}, lang: saved.lang || Object.keys(FOOD)[0], sz: saved.sz != null ? saved.sz : (saved.hc ? 2 : 1), hc: !!saved.hc, skip: saved.skip || {}, again: saved.again || {}, wet: saved.wet || {}, notes: saved.notes || {}, mine: saved.mine || [], shop: saved.shop || {}, left: saved.left || {}, here: saved.here || {}, swap: saved.swap || {}, tix: saved.tix || {}, legs: saved.legs || {}, near: !!saved.near, early: saved.early || {}, stayOn: saved.stayOn || {}, lgOpen: {}, td: null, dcOpen: {}, okSq: saved.okSq || {}, doneOpen: {}, edit: null, np: null, q: '', find: false, peek: {}, story: null, sheet: null, show: null, toast: null, slide: '' };
+const persist = () => { try { localStorage.setItem(KEY, JSON.stringify({ contacts: S.contacts, tab: S.tab, choice: S.choice, status: S.status, packed: S.packed, lang: S.lang, hc: S.hc, sz: S.sz, skip: S.skip, again: S.again, wet: S.wet, notes: S.notes, mine: S.mine, shop: S.shop, left: S.left, here: S.here, swap: S.swap, tix: S.tix, legs: S.legs, near: S.near, early: S.early, stayOn: S.stayOn, okSq: S.okSq })); } catch (e) {} };
 const D = TRIP, days = D.days;
 const legMap = {}; D.flights.forEach(f => f.legs.forEach(l => { legMap[l.flight] = { f, l }; }));
 const stayMap = {}; D.stays.forEach(s => { stayMap[s.id] = s; });
@@ -1168,6 +1168,42 @@ const shortDay = d => { const p = dp(d); return p.wk + ' ' + p.d + ' ' + p.mo; }
 function moveStop(id, date) { set({ again: Object.assign({}, S.again, { [id]: date }), skip: Object.assign({}, S.skip, { [id]: true }), sheet: null }); flash('Added to ' + shortDay(date)); }
 function bringBack(id) { const sk = Object.assign({}, S.skip), ag = Object.assign({}, S.again); delete sk[id]; delete ag[id]; return { skip: sk, again: ag }; }
 
+/* ---------- how far is it ----------
+   Straight-line distance from the phone's own position. Only while it's switched on and the app is on screen; never stored, never sent. */
+let LOC = null, locErr = '', locWatch = null, locDrawn = 0;
+const dirOf = (a, b) => { const x = (b[1] - a[1]) * Math.cos(a[0] * Math.PI / 180), y = b[0] - a[0]; return ['north', 'north-east', 'east', 'south-east', 'south', 'south-west', 'west', 'north-west'][Math.round(((Math.atan2(x, y) * 180 / Math.PI) + 360) % 360 / 45) % 8]; };
+const metres = m => m < 1000 ? Math.max(10, Math.round(m / 10) * 10) + ' m' : (m < 10000 ? (m / 1000).toFixed(1) : Math.round(m / 1000)) + ' km';
+window.__loc = (la, lo, acc, at) => {
+  const n = { p: [la, lo], acc: acc || 50, at: at || Date.now() };
+  if (LOC && n.acc > LOC.acc * 2 && n.at - LOC.at < 30000) return; // a rough fix right after a good one
+  const moved = !LOC || kmBetween(LOC.p, n.p) > .008; LOC = n; locErr = '';
+  if (S.tab === 'day' && !S.sheet && !S.show && !S.story && !S.exp && !S.find && !S.sos && (moved || Date.now() - locDrawn > 30000)) { locDrawn = Date.now(); render(); }
+};
+window.__locErr = e => { locErr = e; if (e === 'denied') S.near = false; persist(); render(); };
+function locate(on) {
+  if (!on) LOC = null; locErr = '';
+  if (NATIVE && NATIVE.locate) { nat('locate', on); return; }
+  if (locWatch != null) { navigator.geolocation.clearWatch(locWatch); locWatch = null; }
+  if (!on) return;
+  if (NATIVE || !navigator.geolocation) { locErr = 'none'; return; }
+  locWatch = navigator.geolocation.watchPosition(q => window.__loc(q.coords.latitude, q.coords.longitude, q.coords.accuracy, q.timestamp), e => window.__locErr(e.code === 1 ? 'denied' : LOC ? '' : 'off'), { enableHighAccuracy: true, maximumAge: 10000, timeout: 30000 });
+}
+/* Where you're heading: the stop you should be at but haven't tapped "I'm here" on, otherwise the next one. */
+function heading(actS, k) {
+  const c = actS[k - 1], open = c && canHere(c) && !S.here[c.id] && !S.left[c.id] && spot(c) ? c : null; if (open) return open;
+  for (const x of actS.slice(k, k + 2)) if (spot(x) && !x.inPark) return x; else if (!rides(x)) return null;
+  return null;
+}
+function nearBox(di, actS, k) {
+  const s = heading(actS, k); if (!s) return '';
+  const name = esc(s.title.replace(/ \(.*\)$/, '')), off = '<button ' + act(() => { set({ near: false }); locate(false); }) + '>Off</button>';
+  if (!S.near) return (locErr === 'denied' ? '<p class="fnone">Location is blocked. Allow it for this app in the phone’s settings.</p>' : '') + '<button class="still far" ' + act(() => { S.near = true; locate(true); set({}); }) + '>📏 How far is ' + name + '?</button>';
+  if (!LOC || Date.now() - LOC.at > 180000) return '<div class="lb loc"><span><b>📏 ' + (locErr === 'off' ? 'Turn on location on your phone' : locErr === 'none' ? 'Location doesn’t work here' : 'Finding you…') + '</b></span>' + off + '</div>';
+  const g = spot(s), m = kmBetween(LOC.p, g) * 1000, r = Math.max(s.radius || 100, Math.min(LOC.acc, 150)), w = Math.ceil(m / 1000 * 1.3 / 4.5 * 60);
+  if (m <= r && canHere(s) && !S.here[s.id]) return '<div class="lb loc"><span><b>📍 You look like you’re at ' + name + '</b><small>' + metres(m) + ' away</small></span><button class="go" ' + act(() => setHere(s, di)) + '>I’m here</button>' + off + '</div>';
+  return '<div class="lb loc"><span><b>📏 ' + metres(m) + ' to ' + name + '</b><small>Straight line, ' + dirOf(LOC.p, g) + (m <= 3000 ? '. About ' + w + ' min on foot' : '') + (LOC.acc > 120 ? '. Rough position' : '') + '</small></span>' + off + '</div>';
+}
+
 /* ---------- rain forecast (Open-Meteo, no key) ----------
    Sends only a rounded location from the trip file (ui.geo or day.geo). The last answer is kept for offline. */
 let WX = { at: 0, days: {} };
@@ -1384,6 +1420,7 @@ function viewDay() {
   let split = !!(day.choice && day.choice.at);
   if (isT && gone > 0) h += '<button class="collapsed" ' + act(() => set({ expandPast: !S.expandPast })) + '><span>' + (S.expandPast ? 'Hide earlier' : 'Earlier today') + '</span><span class="emos">' + (S.expandPast ? '' : actS.slice(0, gone).map(s => s.emoji || EMO[s.type] || '📍').join(' ')) + '</span>' + icon(S.expandPast ? 'ChevronUp' : 'ChevronDown', 22) + '</button>';
   if (isT && actS.length && (k === 0 || (curDone && !S.expandPast))) h += '<div class="nowline"><span>' + fmt(now) + '</span><span></span></div>';
+  if (isT && !F) h += nearBox(selIdx, actS, k);
   let lastSlot = null, inSec = false, lastSec = null;
   h += '<div class="secs">';
   const startOf = x => hm(x.time) - (x.travel ? x.travel.minutes + (x.travel.bufferMinutes || 0) : 0);
@@ -2082,6 +2119,7 @@ document.addEventListener('visibilitychange', () => { if (!document.hidden) load
 render();
 checkHash();
 syncNative();
+if (S.near) locate(true);
 if (window.__WC_ERRS) set({ impErrs: window.__WC_ERRS });
 if (window.__WC_PENDING) set({ confirm: window.__WC_PENDING });
 try { const m = sessionStorage.getItem('wc-msg'); if (m) { sessionStorage.removeItem('wc-msg'); setTimeout(() => flash(m), 400); } } catch (e) {}

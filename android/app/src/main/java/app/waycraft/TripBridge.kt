@@ -32,6 +32,10 @@ class TripBridge(private val act: MainActivity) {
     @JavascriptInterface
     fun keepAwake(on: Boolean) = act.runOnUiThread { act.keepAwake(on) }
 
+    /** Distance to the next stop: position updates on or off. Answers through window.__loc / window.__locErr. */
+    @JavascriptInterface
+    fun locate(on: Boolean) = act.runOnUiThread { act.locator.want(on) }
+
     @JavascriptInterface
     fun canSpeak(lang: String): Boolean = act.speaker.canSpeak(lang)
 

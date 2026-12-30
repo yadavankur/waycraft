@@ -3,6 +3,10 @@
 
     <!-- Only for the rain forecast. MainActivity blocks every other address. -->
     <uses-permission android:name="android.permission.INTERNET" />
+    <!-- Only for "how far is the next stop", asked for when it's switched on. The position never leaves the phone. -->
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <uses-feature android:name="android.hardware.location.gps" android:required="false" />
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
     <uses-permission android:name="android.permission.USE_EXACT_ALARM" />
