@@ -72,6 +72,7 @@ window.WC = (function () {
       if (s.by != null && !T.test(s.by)) E.push(w + ': "by" should be HH:MM, got ' + JSON.stringify(s.by));
       if (s.again != null) { if (!arr(s.again)) E.push(w + ': "again" should be a list'); else s.again.forEach(function (a) { if (!a || !D.test(a.date || '') || !T.test(a.time || '')) E.push(w + ': each "again" needs a "date" (YYYY-MM-DD) and a "time" (HH:MM)'); }); }
       if (s.bookingId && !bk[s.bookingId]) E.push(w + ': bookingId "' + s.bookingId + '" is not in "bookings"');
+      (arr(s.route) ? s.route : []).forEach(function (r, n) { ['depart', 'arrive'].forEach(function (k) { if (r && r[k] != null && !T.test(r[k])) E.push(w + '.route[' + n + ']: "' + k + '" should be HH:MM, got ' + JSON.stringify(r[k])); }); });
       if (s.stayId && !st[s.stayId]) E.push(w + ': stayId "' + s.stayId + '" is not in "stays"');
       if (s.toStay && !st[s.toStay]) E.push(w + ': toStay "' + s.toStay + '" is not in "stays"');
       if (s.placeId && !pl[s.placeId]) E.push(w + ': placeId "' + s.placeId + '" is not in "places"');

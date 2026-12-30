@@ -136,6 +136,10 @@ html.hc .wxb { background: #000; border: 2px solid #000; } html.hc .wxb button {
 .dch { display: flex; align-items: center; gap: 8px; width: 100%; min-height: 48px; padding: 8px 14px; border: 0; background: none; color: var(--ink); font: inherit; text-align: left; cursor: pointer; } .dch > span { flex: 1; } .dch b { display: block; font-size: 17px; } .dch small { display: block; font-size: 14px; color: var(--muted); line-height: 1.35; }
 .dco { display: flex; flex-direction: column; gap: 5px; width: calc(100% - 20px); margin: 0 10px 10px; padding: 12px 14px; border: 2px solid var(--line); border-radius: 14px; background: var(--paper); color: var(--ink); font: inherit; font-size: 15px; line-height: 1.4; text-align: left; cursor: pointer; } .dco b { font-size: 18px; line-height: 1.25; } .dco em { font-style: normal; font-size: 14px; font-weight: 800; color: var(--green); } .dco.on { border-color: var(--green); } .dco .no { color: var(--shu); font-weight: 700; } .dco .hm { font-weight: 800; }
 .sws { display: grid; gap: 10px; padding: 4px 20px 16px; } .sw { display: block; width: 100%; padding: 12px 14px; border: 2px solid var(--line); border-radius: 14px; background: var(--paper); color: var(--ink); font: inherit; text-align: left; } button.sw { cursor: pointer; border-color: var(--ai-2); } .sw b { display: block; font-size: 17px; line-height: 1.3; } .sw small { display: block; font-size: 15px; line-height: 1.4; margin-top: 4px; color: var(--muted); } .sw.no small { color: var(--shu); font-weight: 700; }
+.goff { display: block; margin: 2px 0 4px; padding: 6px 10px; border-radius: 10px; background: var(--shu); color: #fff; font-size: 17px; font-weight: 800; line-height: 1.3; } .hr.eta b { font-weight: 900; }
+.tk { display: grid; gap: 8px; margin: 8px 0 4px; } .tk.has { padding: 12px; border: 2px solid var(--green); border-radius: 14px; } .tk b { font-size: 17px; } .tk .big { font-size: 20px; font-weight: 800; line-height: 1.3; }
+.tixf { display: grid; gap: 12px; padding: 4px 20px 20px; } .tf { display: grid; gap: 4px; min-width: 0; font-size: 15px; font-weight: 700; color: var(--muted); } .tf input { width: 100%; min-width: 0; min-height: 50px; padding: 8px 12px; border: 2px solid var(--line); border-radius: 12px; background: var(--paper); color: var(--ink); font: inherit; font-size: 18px; box-sizing: border-box; } .tf2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; align-items: end; }
+.segb { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; } .segb button { min-height: 50px; border: 2px solid var(--line); border-radius: 12px; background: var(--paper); color: var(--ink); font: inherit; font-size: 17px; font-weight: 800; cursor: pointer; } .segb .on { background: var(--ai); border-color: var(--ai); color: #fff; }
 .still { display: block; margin: 0 16px 10px; padding: 6px 0; border: 0; background: none; color: var(--ai); font: inherit; font-size: 15px; font-weight: 700; text-decoration: underline; text-align: left; cursor: pointer; }
 .lb { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 16px 10px; padding: 12px 14px; border-radius: 14px; background: #E4F0E6; color: #123D22; } .lb > span { flex: 1; min-width: 190px; } .lb b { display: block; font-size: 16px; line-height: 1.3; } .lb small { display: block; font-size: 14px; font-weight: 600; line-height: 1.35; margin-top: 2px; }
 .lb button { min-height: 44px; padding: 6px 14px; border: 2px solid currentColor; border-radius: 12px; background: #fff; color: inherit; font: inherit; font-size: 15px; font-weight: 800; text-align: left; cursor: pointer; }
@@ -709,8 +713,8 @@ const dayLabel = n => UI.stamp === 'kanji' ? (n <= 10 ? (n === 10 ? '十' : KNUM
 const KEY = TRIP.stateKey || ('trip-state-' + (TRIP.id || 'default'));
 let saved = {};
 try { saved = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { saved = {}; }
-const S = { contacts: saved.contacts || [], tab: saved.tab || 'day', dayIdx: null, filter: '', expandPast: false, choice: saved.choice || {}, status: saved.status || {}, packed: saved.packed || {}, lang: saved.lang || Object.keys(FOOD)[0], sz: saved.sz != null ? saved.sz : (saved.hc ? 2 : 1), hc: !!saved.hc, skip: saved.skip || {}, again: saved.again || {}, wet: saved.wet || {}, notes: saved.notes || {}, mine: saved.mine || [], shop: saved.shop || {}, left: saved.left || {}, here: saved.here || {}, swap: saved.swap || {}, dcOpen: {}, okSq: saved.okSq || {}, doneOpen: {}, edit: null, np: null, q: '', find: false, peek: {}, story: null, sheet: null, show: null, toast: null, slide: '' };
-const persist = () => { try { localStorage.setItem(KEY, JSON.stringify({ contacts: S.contacts, tab: S.tab, choice: S.choice, status: S.status, packed: S.packed, lang: S.lang, hc: S.hc, sz: S.sz, skip: S.skip, again: S.again, wet: S.wet, notes: S.notes, mine: S.mine, shop: S.shop, left: S.left, here: S.here, swap: S.swap, okSq: S.okSq })); } catch (e) {} };
+const S = { contacts: saved.contacts || [], tab: saved.tab || 'day', dayIdx: null, filter: '', expandPast: false, choice: saved.choice || {}, status: saved.status || {}, packed: saved.packed || {}, lang: saved.lang || Object.keys(FOOD)[0], sz: saved.sz != null ? saved.sz : (saved.hc ? 2 : 1), hc: !!saved.hc, skip: saved.skip || {}, again: saved.again || {}, wet: saved.wet || {}, notes: saved.notes || {}, mine: saved.mine || [], shop: saved.shop || {}, left: saved.left || {}, here: saved.here || {}, swap: saved.swap || {}, tix: saved.tix || {}, td: null, dcOpen: {}, okSq: saved.okSq || {}, doneOpen: {}, edit: null, np: null, q: '', find: false, peek: {}, story: null, sheet: null, show: null, toast: null, slide: '' };
+const persist = () => { try { localStorage.setItem(KEY, JSON.stringify({ contacts: S.contacts, tab: S.tab, choice: S.choice, status: S.status, packed: S.packed, lang: S.lang, hc: S.hc, sz: S.sz, skip: S.skip, again: S.again, wet: S.wet, notes: S.notes, mine: S.mine, shop: S.shop, left: S.left, here: S.here, swap: S.swap, tix: S.tix, okSq: S.okSq })); } catch (e) {} };
 const D = TRIP, days = D.days;
 const legMap = {}; D.flights.forEach(f => f.legs.forEach(l => { legMap[l.flight] = { f, l }; }));
 const stayMap = {}; D.stays.forEach(s => { stayMap[s.id] = s; });
@@ -733,6 +737,7 @@ const allStops = []; days.forEach((d, di) => { (d.stops || []).forEach(s => allS
 /* ---------- second chances: a stop moved to another day ----------
    S.again = { stopId: date }. The copy gets its own id, and the stops it pushes back that day get new times. */
 const baseStop = {}; allStops.forEach(x => { baseStop[x.s.id] = x; });
+Object.keys(S.left).forEach(id => { const b = baseStop[id], L = S.left[id]; if (b && L && !L.d && ({ train: 1, bus: 1, taxi: 1 })[b.s.type] && L.at <= hm(b.s.time)) delete S.left[id]; }); // a delay from before the trip file changed
 const slotAt = t => hm(t) < 720 ? 'morning' : hm(t) < 1020 ? 'noon' : 'evening';
 const againOf = (id, date) => ((baseStop[id] || { s: {} }).s.again || []).find(a => a.date === date);
 function movedTo(date) {
@@ -746,7 +751,92 @@ function movedTo(date) {
   });
   return { add, times };
 }
-const basePlan = i => { const m = movedTo(days[i].date); return planOf(i).map(x => m.times[x.id] ? Object.assign({}, x, { time: m.times[x.id] }) : x).concat(m.add).sort((a, b) => hm(a.time) - hm(b.time)); };
+const planRaw = i => { const m = movedTo(days[i].date); return planOf(i).map(x => m.times[x.id] ? Object.assign({}, x, { time: m.times[x.id] }) : x).concat(m.add).sort((a, b) => hm(a.time) - hm(b.time)); };
+/* ---------- tickets: reserved or not, and when you get there ----------
+   A route step can carry seat ('reserved' | 'unreserved'), train, depart, arrive, platform, car and seats, from the trip file or typed in on the
+   phone (S.tix). A departure time on a ticket moves the stop to it, and the day after it is timed from that train. */
+const TF = ['seat', 'train', 'depart', 'arrive', 'platform', 'car', 'seats'];
+const tixKey = (s, st) => String(s.id).split('@')[0] + ':' + st.frm + '>' + st.to;
+const ticketed = st => !!st.line && (st.mode === 'shinkansen' || !!(st.seat || st.reserved || st.unreserved || st.depart));
+function tixOf(s, st) { const u = S.tix[tixKey(s, st)]; if (u) return u; if (!st.seat && !st.depart) return null; const o = {}; TF.forEach(f => { if (st[f]) o[f] = st[f]; }); return o; }
+const arrivesThen = s => !!(s.toStay && s.travel && s.travel.mode !== 'walk'); // "Train home, 21:00": the time is when you get there, not when you leave
+function tixDep(s) { if (!rides(s) || !s.route || arrivesThen(s)) return null; for (const st of s.route) { if (!st.line) continue; const x = tixOf(s, st); if (x && x.depart) return { x, st, dep: hm(x.depart), extra: x.arrive && st.mins ? Math.max(0, hm(x.arrive) - hm(x.depart) - st.mins) : 0 }; } return null; }
+function ticketTimes(raw) {
+  const miss = []; let list = raw;
+  raw.filter(s => tixDep(s)).forEach(s0 => {
+    const T = tixDep(s0), k = list.findIndex(x => x.id === s0.id), p0 = hm(list[k].time); if (T.dep === p0 && !T.extra) { list = list.map((x, i) => i === k ? Object.assign({}, x, { fixed: true }) : x); return; }
+    const d = list.map(x => stayOf(list, x)); let e = 0, m = 0; // m: the same, with every stop cut to its shortest
+    list = list.map((x, i) => {
+      if (i < k) return x;
+      if (i === k) { e = m = T.dep; return Object.assign({}, x, { time: hmOf(T.dep), slot: slotAt(hmOf(T.dep)), fixed: true }); }
+      if (S.skip[x.id]) return x;
+      const p = hm(x.time), tr = (x.travel ? x.travel.minutes : 0) + (i === k + 1 ? T.extra : 0), q = Math.max(p, m + tr), dl = deadline(x); let a = Math.max(p, e + tr);
+      if (dl && a > dl[0]) { a = Math.max(q, dl[0]); if (q > dl[0] && !miss.length) miss.push({ s: x, at: q, why: dl[1], limit: dl[0], by: s0 }); }
+      e = a + d[i]; m = Math.min(a, q) + (rides(x) ? d[i] : Math.min(d[i], FLOOR));
+      if (a === p) return x;
+      return Object.assign({}, x, { time: hmOf(a), slot: slotAt(hmOf(a)) });
+    });
+  });
+  return { list: list.slice().sort((a, b) => hm(a.time) - hm(b.time)), miss };
+}
+const basePlan = i => ticketTimes(planRaw(i)).list;
+/* When you reach each change and the last stop. Exact when it's on a ticket, otherwise "about": ride times plus up to 10 minutes' wait for each train. */
+function etas(s, lim) {
+  const E = etaRun(s, 10), L = E[E.length - 1]; if (!L || lim == null || L.arrX || L.arr <= lim) return E;
+  for (const w of [5, 2, 0]) { const X = etaRun(s, w); if (X[X.length - 1].arr <= lim || !w) return X; } // don't contradict the plan over a guessed wait
+}
+function etaRun(s, wait) {
+  const R = (s.route || []).filter(x => x.mode !== 'alt'), out = []; if (!R.some(x => x.line)) return out;
+  let i = R.findIndex(x => x.line && (tixOf(s, x) || {}).depart), t = i >= 0 ? hm(tixOf(s, R[i]).depart) : arrivesThen(s) || !rides(s) ? hm(s.time) - (s.travel ? s.travel.minutes + (s.travel.bufferMinutes || 0) : 0) : hm(s.time), first = true;
+  for (i = Math.max(0, i); i < R.length; i++) {
+    const st = R[i]; if (!st.line) { t += st.mins || 0; continue; }
+    const x = tixOf(s, st) || {}, dep = x.depart ? hm(x.depart) : t + (first ? 0 : wait); if (!x.arrive && !st.mins) return out;
+    const arr = x.arrive ? hm(x.arrive) : dep + st.mins; out.push({ st, x, dep, depX: !!x.depart, arr, arrX: !!x.arrive }); t = arr; first = false;
+  }
+  return out;
+}
+const about = (m, exact) => exact ? fmt(hmOf(m)) : 'about ' + fmt(hmOf(Math.round(m / 5) * 5));
+const seatTxt = x => [x.seat === 'unreserved' ? 'Unreserved' : x.seat === 'reserved' ? 'Reserved' : '', x.platform ? 'Platform ' + x.platform : '', x.car ? 'Car ' + x.car : '', x.seats ? (/[,&]| and /.test(x.seats) ? 'Seats ' : 'Seat ') + x.seats : ''].filter(Boolean).join(' · ');
+function rideLines(s, isT, now, lim) {
+  const E = etas(s, lim); if (!E.length) return '';
+  const on = isT ? E.find(e => (e.depX || e.arrX) && now >= e.dep && now < e.arr) : null;
+  return (on ? '<span class="goff">🔔 Get off in ' + (on.arrX ? '' : 'about ') + dur(on.arr - now) + ': ' + esc(on.st.to) + '</span>' : '')
+    + E.map(e => seatTxt(e.x)).filter(Boolean).map(x => '<span class="hr">🎟️ ' + esc(x) + '</span>').join('')
+    + E.slice(-3).map(e => '<span class="hr eta">' + (e.depX ? fmt(hmOf(e.dep)) + ' ' : '') + '→ ' + (e.arrX ? '<b>' + about(e.arr, true) + '</b>' : about(e.arr, false)) + ' ' + esc(e.st.to) + '</span>').join('');
+}
+function seatShow(st, x) {
+  const fill = k => LX(k).replace('{car}', x.car || '').replace('{seats}', x.seats || '').replace('{dep}', String(x.depart || '').replace(/^0/, '')).replace('{arr}', String(x.arrive || '').replace(/^0/, '')), L = [];
+  if (x.car || x.seats) L.push({ emo: '💺', l: x.car && x.seats && LX('seatLine') ? fill('seatLine') : [x.car ? 'Car ' + x.car : '', x.seats || ''].filter(Boolean).join(' · '), e: seatTxt({ car: x.car, seats: x.seats }), size: 46, plain: true });
+  L.push({ emo: '🚄', l: [st.lineJa || st.line, x.train || ''].filter(Boolean).join(' '), e: st.line + (x.train ? ' · ' + x.train : ''), size: 32, plain: true });
+  if (x.depart) L.push({ emo: '🕒', l: x.arrive && LX('timeLine') ? fill('timeLine') : x.depart + (x.arrive ? ' → ' + x.arrive : ''), e: fmt(x.depart) + ' from ' + st.frm + (x.platform ? ', platform ' + x.platform : '') + (x.arrive ? '. ' + fmt(x.arrive) + ' at ' + st.to : ''), size: 32, plain: true });
+  if (LX('whereSeat')) L.push({ l: LX('whereSeat'), e: 'Where is this?', size: 32, plain: true });
+  return { lines: L };
+}
+function openTix(s, st) { S.td = Object.assign({ seat: 'reserved' }, tixOf(s, st) || {}); set({ sheet: { kind: 'tix', di: S.sheet ? S.sheet.di : selDay(), id: s.id, step: tixKey(s, st), back: S.sheet } }); }
+const selDay = () => S.dayIdx != null ? S.dayIdx : Math.max(0, clock().todayIdx);
+function saveTix(di, key, val, id) {
+  const T = Object.assign({}, S.tix), left = Object.assign({}, S.left), back = S.sheet.back; if (val) T[key] = val; else delete T[key]; if (left[id] && !left[id].d) delete left[id];
+  S.td = null; set({ tix: T, left, sheet: back || null }); flash(!val ? 'Ticket removed' : ticketTimes(planRaw(di)).miss.length ? 'Saved. That train is too late for something: see the day' : 'Saved');
+}
+function tixSheet(di, id, key) {
+  const s = stopsOf(di).find(x => x.id === id), st = s && (s.route || []).find(x => x.line && tixKey(s, x) === key); if (!st || !S.td) return null;
+  const f = (k, l, ph, type) => '<label class="tf"><span>' + l + '</span><input data-tf="' + k + '" type="' + (type || 'text') + '" value="' + esc(S.td[k] || '') + '" placeholder="' + esc(ph || '') + '" autocomplete="off"></label>', on = v => S.td.seat === v;
+  const h = '<div class="tixf"><div class="segb">' + [['reserved', 'Reserved'], ['unreserved', 'Unreserved']].map(v => '<button class="' + (on(v[0]) ? 'on' : '') + '" aria-pressed="' + on(v[0]) + '" ' + act(() => { S.td.seat = v[0]; renderLayer(); }) + '>' + v[1] + '</button>').join('') + '</div>'
+    + f('train', 'Train', 'Name and number') + '<div class="tf2">' + f('depart', 'Leaves', '', 'time') + f('arrive', 'Arrives at ' + esc(st.to), '', 'time') + '</div><div class="tf2">' + f('platform', 'Platform') + f('car', 'Car') + '</div>' + (on('unreserved') ? '' : f('seats', 'Seats', '3-A, 3-B, 3-C'))
+    + '<button class="bigbtn" ' + act(() => { const v = {}; TF.forEach(k => { const x = String(S.td[k] || '').trim(); if (x && !(k === 'seats' && on('unreserved'))) v[k] = x; }); saveTix(di, key, v, id); }) + '>Save</button>' + (S.tix[key] ? '<button class="bigbtn sec" ' + act(() => saveTix(di, key, null, id)) + '>Remove what I typed</button>' : '') + '</div>';
+  return { emoji: '🎟️', when: st.frm + ' to ' + st.to, title: 'My tickets', html: h, rows: [], links: [] };
+}
+document.addEventListener('input', ev => { const k = ev.target.dataset && ev.target.dataset.tf; if (k && S.td) S.td[k] = ev.target.value; });
+/* The ticket part of a route step. */
+function tixStep(s, st) {
+  if (!s || !ticketed(st)) return '';
+  const x = tixOf(s, st), ask = (o, l) => o && o.showJa ? '<button class="bigbtn" ' + act(() => set({ show: { lines: [{ l: o.showJa, e: o.showEn, size: 40, lang: UI.lang }] } })) + '>🎫 Ask for ' + l + '</button>' : '';
+  if (!x || !(x.train || x.depart || x.car || x.seats)) return '<div class="tk">' + (x && x.seat ? '<b>' + seatTxt({ seat: x.seat }) + '</b>' : '') + ask(st.reserved, 'reserved seats') + (x && x.seat === 'reserved' ? '' : ask(st.unreserved, 'unreserved seats')) + '<button class="bigbtn sec" ' + act(() => openTix(s, st)) + '>🎟️ Got tickets? Add train and seats</button></div>';
+  return '<div class="tk has"><b>' + esc(x.train || st.line) + '</b>' + (x.depart || x.arrive ? '<span class="big">' + (x.depart ? fmt(x.depart) : '') + (x.arrive ? ' → ' + fmt(x.arrive) : '') + '</span>' : '') + (seatTxt(x) ? '<span class="big">' + esc(seatTxt(x)) + '</span>' : '')
+    + '<button class="bigbtn" ' + act(() => set({ show: seatShow(st, x) })) + '>💺 Show to staff</button><button class="bigbtn sec" ' + act(() => openTix(s, st)) + '>✏️ Change</button></div>';
+}
+const tixNote = (s, st) => { const x = s && ticketed(st) ? tixOf(s, st) : null, o = x && x.seat && st[x.seat]; return (o && o.note) || st.note; };
+const tixBad = di => ticketTimes(planRaw(di)).miss.map(m => '<div class="lb bad" role="alert"><span><b>⚠️ ' + esc(m.s.title) + ' won’t work</b><small>' + esc(m.by.title) + ' gets you there at ' + fmt(hmOf(m.at)) + '. ' + (m.why === 'shut' ? 'It’s too close to closing.' : 'You need to be there by ' + fmt(hmOf(m.limit)) + '.') + '</small></span></div>').join('');
 /* ---------- swapping two stops ----------
    S.swap = { date: [[idA, idB], ...] }. The two trade places and the times from there on are worked out again.
    Getting there: stop.legs[previousStopId] if the trip file has it, otherwise a guess from the distance (travel.guess). */
@@ -843,7 +933,7 @@ const rides = s => !!TRANSIT[s.type];
 function deadline(s) {
   const p = hm(s.time), out = [], e = entityOf(s);
   if (s.timed) { const t = String(s.timed).match(/\d{1,2}:\d{2}/g) || []; if (t.length) out.push([Math.max(p, hm(t[t.length - 1])), 'slot']); }
-  else if (s.type === 'flight' && s.travel) out.push([p, 'slot']);
+  else if (s.type === 'flight' && s.travel && !s.by) out.push([p, 'slot']);
   else if (s.fixed || (s.bookingId && e.status === 'booked' && !s.inPark && !rides(s))) out.push([p, 'slot']);
   if (s.by && hm(s.by) >= p) out.push([hm(s.by), 'by']);
   const H = s.hours; if (H && (H.last || H.close)) { let c = H.last ? hm(H.last) : hm(H.close); if (H.open && c <= hm(H.open)) c += 1440; if (!H.last) c -= FLOOR; if (c >= p) out.push([c, 'shut']); }
@@ -1090,7 +1180,7 @@ function syncNative() { if (!NATIVE) return; clearTimeout(syncT); syncT = setTim
   const skip = Object.assign({}, S.skip), alerts = {};
   days.filter(wetOn).forEach(d => { (d.wet.drop || []).forEach(id => { skip[id] = true; }); added.push({ date: d.date, stops: d.wet.stops || [] }); if (d.wet.alerts) alerts[d.date] = d.wet.alerts; });
   // Same trick for a day that is running late.
-  if (Object.keys(S.left).length || Object.keys(S.here).length || Object.keys(S.swap).length) days.forEach((d, i) => { const b = {}, sig = x => x.time + JSON.stringify(x.travel || 0); basePlan(i).forEach(x => { b[x.id] = sig(x); }); const c = stopsOf(i).filter(x => !S.skip[x.id] && b[x.id] !== sig(x)); if (c.length) { c.forEach(x => { skip[x.id] = true; }); added.push({ date: d.date, stops: c.map(x => Object.assign({}, x, { id: x.id + '~' })) }); } });
+  if (Object.keys(S.left).length || Object.keys(S.here).length || Object.keys(S.swap).length || Object.keys(S.tix).length || days.some(d => (d.stops || []).some(tixDep))) days.forEach((d, i) => { const b = {}, sig = x => x.time + JSON.stringify(x.travel || 0); planRaw(i).forEach(x => { b[x.id] = sig(x); }); const c = stopsOf(i).filter(x => !S.skip[x.id] && b[x.id] !== sig(x)); if (c.length) { c.forEach(x => { skip[x.id] = true; }); added.push({ date: d.date, stops: c.map(x => Object.assign({}, x, { id: x.id + '~' })) }); } });
   // A choice made on the spot still needs a nudge, 10 minutes before you have to leave.
   days.forEach((d, i) => { if (!d.choice || !d.choice.at || S.choice[d.date]) return; const f = stopsOf(i).find(x => !S.skip[x.id] && optKey(d, x.id)); if (f) alerts[d.date] = alertsOf(d).concat({ type: 'decide', time: hmOf(hm(f.time) - (f.travel ? f.travel.minutes + (f.travel.bufferMinutes || 0) : 0)), label: 'Decide: ' + d.choice.prompt }); });
   return { choice: S.choice, skip, added, times, alerts };
@@ -1173,7 +1263,7 @@ function viewDay() {
   const k = isT ? actS.filter(s => hm(s.time) <= now).length : isPast ? actS.length : 0;
   const curDone = isT && k > 0 && k < actS.length && isDone(actS[k - 1]), gone = curDone ? k : k - 1;
   const hidden = isT && gone > 0 && !S.expandPast ? stops.indexOf(actS[gone]) : 0;
-  h += swapBar(selIdx) + lateBox(selIdx, isT, now);
+  h += tixBad(selIdx) + swapBar(selIdx) + lateBox(selIdx, isT, now);
   let split = !!(day.choice && day.choice.at);
   if (isT && gone > 0) h += '<button class="collapsed" ' + act(() => set({ expandPast: !S.expandPast })) + '><span>' + (S.expandPast ? 'Hide earlier' : 'Earlier today') + '</span><span class="emos">' + (S.expandPast ? '' : actS.slice(0, gone).map(s => s.emoji || EMO[s.type] || '📍').join(' ')) + '</span>' + icon(S.expandPast ? 'ChevronUp' : 'ChevronDown', 22) + '</button>';
   if (isT && actS.length && (k === 0 || (curDone && !S.expandPast))) h += '<div class="nowline"><span>' + fmt(now) + '</span><span></span></div>';
@@ -1223,7 +1313,7 @@ function viewDay() {
     }
     const xtra = !F ? '' : F === 'travel' ? flightLine(s) : whereLine(s, prev, isT && !isCur && !isNxt ? hm(s.time) - now : null, isCur);
     const eats = !s.eat ? '' : F === 'food' ? '<span class="el">' + s.eat.map(x => '<span>' + (EKIND[x.kind] || ['🍽️'])[0] + ' ' + esc(x.name) + '</span>').join('') + '</span>' : null;
-    h += '<button data-s="' + esc(s.id) + '"' + dn(stopKey(s)) + ' class="' + cls + '" ' + act(() => set({ sheet: { kind: 'stop', di: selIdx, id: s.id } })) + '><span class="tm">' + wasAt(s) + fmt(s.time) + '<span class="em">' + (s.emoji || EMO[s.type] || '📍') + '</span></span><span class="c">' + (cur || next ? '<span class="tag">' + (next ? 'Next · in ' + dur(hm(s.time) - now) : 'Now') + '</span>' : '') + '<span class="st">' + nm(stopKey(s)) + esc(s.title) + (s.titleJa ? ' <span class="sj" lang="' + (s.titleLang || UI.lang) + '">' + rbh(s.titleJa, s.titleLang) + '</span>' : '') + '</span>' + (S.here[s.id] && !isDone(s) ? '<span class="hr">📍 Here since ' + fmt(S.here[s.id].at) + '</span>' : '') + (S.left[s.id] ? '<span class="hr">' + (!isDone(s) && rides(s) ? '⏱️ Running ' + dur(Math.max(0, S.left[s.id].at - (hm(s.time) + planStay(selIdx, s)))) + ' late' : (isDone(s) ? '✓ ' + (rides(s) ? 'Arrived ' : 'Left at ') : '⏱️ Until ') + fmt(S.left[s.id].at)) + '</span>' : '') + (s.sq && !past ? '<span class="hr sq">↔ ' + dur(s.sq[1]) + ' instead of ' + dur(s.sq[0]) + '</span>' : '') + (hl ? '<span class="hr' + (hl.bad ? ' bad' : '') + '">' + (hl.bad ? '⚠️ ' : '🕒 ') + esc(hl.txt) + '</span>' : '') + (ch && !F ? '<span class="hr ch">↻ If you miss it: ' + shortDay(ch.date) + ', ' + wall(ch.time) + '</span>' : '') + xtra + (eats != null ? eats : s.eat ? '<span class="eh">🍽️ ' + s.eat.length + (s.eat.length === 1 ? ' place' : ' places') + (s.inPark ? ' to eat: ' : ' nearby: ') + esc(s.eat.map(x => (EKIND[x.kind] || [''])[0]).join(' ')) + '</span>' : '') + (s.about && !F ? '<span class="ab">' + esc(s.about) + '</span>' : '') + '</span>' + pills + '</button>';
+    h += '<button data-s="' + esc(s.id) + '"' + dn(stopKey(s)) + ' class="' + cls + '" ' + act(() => set({ sheet: { kind: 'stop', di: selIdx, id: s.id } })) + '><span class="tm">' + wasAt(s) + fmt(s.time) + '<span class="em">' + (s.emoji || EMO[s.type] || '📍') + '</span></span><span class="c">' + (cur || next ? '<span class="tag">' + (next ? 'Next · in ' + dur(hm(s.time) - now) : 'Now') + '</span>' : '') + '<span class="st">' + nm(stopKey(s)) + esc(s.title) + (s.titleJa ? ' <span class="sj" lang="' + (s.titleLang || UI.lang) + '">' + rbh(s.titleJa, s.titleLang) + '</span>' : '') + '</span>' + (rides(s) && !past && !isDone(s) && F !== 'food' ? rideLines(s, isT, now, arrivesThen(s) ? hm(s.time) : actS[ia + 1] ? hm(actS[ia + 1].time) : null) : '') + (S.here[s.id] && !isDone(s) ? '<span class="hr">📍 Here since ' + fmt(S.here[s.id].at) + '</span>' : '') + (S.left[s.id] ? '<span class="hr">' + (!isDone(s) && rides(s) ? '⏱️ Running ' + dur(Math.max(0, S.left[s.id].at - (hm(s.time) + planStay(selIdx, s)))) + ' late' : (isDone(s) ? '✓ ' + (rides(s) ? 'Arrived ' : 'Left at ') : '⏱️ Until ') + fmt(S.left[s.id].at)) + '</span>' : '') + (s.sq && !past ? '<span class="hr sq">↔ ' + dur(s.sq[1]) + ' instead of ' + dur(s.sq[0]) + '</span>' : '') + (hl ? '<span class="hr' + (hl.bad ? ' bad' : '') + '">' + (hl.bad ? '⚠️ ' : '🕒 ') + esc(hl.txt) + '</span>' : '') + (ch && !F ? '<span class="hr ch">↻ If you miss it: ' + shortDay(ch.date) + ', ' + wall(ch.time) + '</span>' : '') + xtra + (eats != null ? eats : s.eat ? '<span class="eh">🍽️ ' + s.eat.length + (s.eat.length === 1 ? ' place' : ' places') + (s.inPark ? ' to eat: ' : ' nearby: ') + esc(s.eat.map(x => (EKIND[x.kind] || [''])[0]).join(' ')) + '</span>' : '') + (s.about && !F ? '<span class="ab">' + esc(s.about) + '</span>' : '') + '</span>' + pills + '</button>';
     if (F === 'travel' && s.route && TRANSIT[s.type] && !past) h += legsHtml(s.route.slice(firstLine(s.route)));
     if (isT && ia === k - 1 && !curDone) {
       h += doneRow(s, selIdx);
@@ -1403,7 +1493,7 @@ function jaButtons(way, ref, bja, title) {
   return h ? '<div class="btns" style="padding-top:4px;padding-bottom:12px">' + h + '</div>' : '';
 }
 const RMODE = { shinkansen: '🚄', ticket: '🎫', train: '🚆', bus: '🚌', cable: '🚡', walk: '🚶', taxi: '🚕', alt: '↪️' };
-function routeHtml(route, title) {
+function routeHtml(route, title, s) {
   if (!route || !route.length) return '';
   return '<div class="route"><h3>🗺️ Route' + (title ? ' · ' + esc(title) : '') + ' <small>works offline</small></h3><ol>' + route.map(st => {
     if (!st.line) return '<li class="' + (st.mode === 'alt' ? 'alt' : 'w') + '"><span class="ic">' + (RMODE[st.mode] || '🚶') + '</span><div><span class="tx">' + esc(st.text) + '</span>' + (st.mins ? '<span class="mt">' + dur(st.mins) + '</span>' : '') + (st.showJa ? '<button class="bigbtn" style="margin-top:8px" ' + act(() => set({ show: { lines: [{ l: st.showJa, e: st.showEn, size: 40, lang: 'ja' }] } })) + '>🎫 Show this at the ticket counter</button>' : '') + '</div></li>';
@@ -1411,7 +1501,7 @@ function routeHtml(route, title) {
       + '<span class="dir">Towards ' + esc(st.toward) + ' · <span class="jn" lang="' + UI.lang + '">' + rbh(st.towardJa) + '</span></span>'
       + '<span class="ft">' + esc(st.frm) + ' <span class="jn" lang="' + UI.lang + '">' + rbh(st.frmJa) + '</span> → <b>' + esc(st.to) + ' <span class="jn" lang="' + UI.lang + '">' + rbh(st.toJa) + '</span></b></span>'
       + '<span class="mt">' + [st.stops ? st.stops + (st.stops === 1 ? ' stop' : ' stops') : '', st.mins ? dur(st.mins) : ''].filter(Boolean).join(' · ') + '</span>'
-      + (st.note ? '<span class="nt">' + esc(st.note) + '</span>' : '') + '</div></li>';
+      + (tixNote(s, st) ? '<span class="nt">' + esc(tixNote(s, st)) + '</span>' : '') + tixStep(s, st) + '</div></li>';
   }).join('') + '</ol></div>';
 }
 const EKIND = { veg: ['🥬', 'Vegetarian'], indian: ['🍛', 'Indian'], jp: ['🍣', UI.cuisine], both: ['🥬🍣', 'Veg + ' + UI.cuisine] };
@@ -1462,6 +1552,8 @@ function sheetHtml() {
   if (S.sheet.kind === 'again') {
     const s = (baseStop[S.sheet.id] || {}).s; if (!s) return '';
     o = { emoji: '↻', when: 'Skipped', title: 'Do it another day?', offer: s, rows: [], links: [], keep: true };
+  } else if (S.sheet.kind === 'tix') {
+    o = tixSheet(S.sheet.di, S.sheet.id, S.sheet.step); if (!o) return '';
   } else if (S.sheet.kind === 'swap') {
     o = swapSheet(S.sheet.di, S.sheet.id); if (!o) return '';
   } else if (S.sheet.kind === 'travel') {
@@ -1477,7 +1569,7 @@ function sheetHtml() {
     if (e.provider) rows.push(['Booked with', e.provider]);
     if (e.notes) rows.push([s.stayId ? 'Address' : 'Booking notes', e.notes]);
     const links = (s.links || []).concat(e.links.filter(x => !(s.links || []).some(y => y.url === x.url))).concat([{ label: 'Directions in Google Maps', emoji: '🗺️', url: 'https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(destOf(s)) }]);
-    const cT = clock(); o = { di0: S.sheet.di, arr: S.sheet.di === cT.todayIdx && hm(s.time) > cT.now && canHere(s) && !S.here[s.id] ? s : null, here: S.here[s.id], swap: swapList(S.sheet.di, s.id).length > 0, late: S.sheet.di === cT.todayIdx && hm(s.time) <= cT.now ? s : null, nk: stopKey(s), codes: s.type === 'hotel' ? e.codes : null, steps: s.type === 'hotel' ? e.steps : null, house: s.type === 'hotel' ? e.house : null, skippable: isPlace && !['flight', 'hotel', 'checkout'].includes(s.type) && e.status !== 'booked', sid: s.id, from: s.from, offer: s, goTo: hasTrv && !s.inPark ? s.id : null, eat: s.eat, route: isPlace ? null : s.route, stay: s.stayId || s.toStay, drv: s.inPark ? null : driverPlace(s, e), way: null, bja: e.bja, emoji: s.emoji || EMO[s.type] || '📍', when: dp(days[S.sheet.di].date).long + ' · ' + fmt(s.time), title: s.title, ja: s.titleJa, jaLang: s.titleLang, about: s.about, look: s.lookFor, status: e.status, key: e.key, ref: e.ref, rows, links };
+    const cT = clock(); o = { di0: S.sheet.di, arr: S.sheet.di === cT.todayIdx && hm(s.time) > cT.now && canHere(s) && !S.here[s.id] ? s : null, here: S.here[s.id], swap: swapList(S.sheet.di, s.id).length > 0, late: S.sheet.di === cT.todayIdx && hm(s.time) <= cT.now ? s : null, nk: stopKey(s), codes: s.type === 'hotel' ? e.codes : null, steps: s.type === 'hotel' ? e.steps : null, house: s.type === 'hotel' ? e.house : null, skippable: isPlace && !['flight', 'hotel', 'checkout'].includes(s.type) && e.status !== 'booked', sid: s.id, from: s.from, offer: s, goTo: hasTrv && !s.inPark ? s.id : null, eat: s.eat, route: isPlace ? null : s.route, rs: s, stay: s.stayId || s.toStay, drv: s.inPark ? null : driverPlace(s, e), way: null, bja: e.bja, emoji: s.emoji || EMO[s.type] || '📍', when: dp(days[S.sheet.di].date).long + ' · ' + fmt(s.time), title: s.title, ja: s.titleJa, jaLang: s.titleLang, about: s.about, look: s.lookFor, status: e.status, key: e.key, ref: e.ref, rows, links };
   } else {
     const e = entities().find(x => x.key === S.sheet.key); if (!e) return '';
     o = { nk: 'ent:' + e.key, drv: driverPlace(null, e), way: placeOf(e.placeId), bja: e.bja, emoji: e.emoji, when: dp(e.date).long, title: e.title, ja: e.key.startsWith('s:') ? null : e.ja, status: e.status, key: e.key, ref: e.ref, rows: e.rows, slots: e.slots, codes: e.codes, steps: e.steps, house: e.house, links: e.links, di: e.di };
@@ -1498,7 +1590,7 @@ function sheetHtml() {
   if (o.goTo) h += '<div class="btns" style="padding-top:0;padding-bottom:12px"><button class="bigbtn" ' + act(() => set({ sheet: { kind: 'travel', di: S.sheet.di, id: o.goTo } })) + '>🚆 How to get here</button></div>';
   if (o.offer) h += againBtns(o.offer);
   if (o.eat) h += eatHtml(o.eat);
-  if (o.route) h += routeHtml(o.route);
+  if (o.route) h += routeHtml(o.route, '', o.rs);
   if (o.ref) h += '<button class="ref" ' + act(() => copyText(o.ref)) + '><span><small>Booking reference · tap to copy</small><code>' + esc(o.ref) + '</code></span>' + icon('Copy', 22) + '</button>';
   if (o.slots) h += '<div class="kv"><small>Times</small>' + slotsHtml(o.slots) + '</div>';
   if (o.codes) h += '<div class="codes">' + o.codes.map(c => '<div class="code"><small>' + c[2] + ' ' + esc(c[0]) + '</small><b>' + esc(c[1]) + '</b></div>').join('') + '</div>';
@@ -1631,6 +1723,7 @@ if (!TABS.some(t => t[0] === S.tab)) S.tab = 'day';
 function exportData() {
   const out = JSON.parse(JSON.stringify(TRIP));
   out.days.forEach(d => { if (d.choice && S.choice[d.date] !== undefined) d.choice.selected = S.choice[d.date] || null; });
+  out.days.forEach(d => [].concat(d.stops || [], ...((d.choice || {}).options || []).map(o => o.stops), (d.wet || {}).stops || []).forEach(s => (s.route || []).forEach(st => { const u = st.line && S.tix[tixKey(s, st)]; if (u) { TF.forEach(f => { delete st[f]; }); Object.assign(st, u); } })));
   out.flights.forEach(f => { if (S.status['f:' + f.id]) f.status = S.status['f:' + f.id]; });
   out.stays.forEach(x => { if (S.status['s:' + x.id]) x.status = S.status['s:' + x.id]; });
   out.bookings.forEach(b => { if (S.status['b:' + b.id]) b.status = S.status['b:' + b.id]; });
@@ -1775,7 +1868,7 @@ function travelSheet(di, id) {
   const all = stopsOf(di), prev = all[all.indexOf(s) - 1];
   const ent = entityOf(s);
   return { nk: goKey(s), stay: s.stayId || s.toStay, drv: s.inPark ? null : driverPlace(s, ent), way: placeOf(s.placeId || ent.placeId), emoji: m[0], when: dp(days[di].date).long + ' · leave ' + fmt(leave) + ' → arrive ' + fmt(arrive), title: TRANSIT[s.type] && stayMap[s.toStay] ? 'Back to ' + stayMap[s.toStay].name : 'Travel to ' + s.title, ja: s.titleJa, jaLang: s.titleLang,
-    route: s.route, rows: [['From', prev ? prev.title : ''], ['Journey', dur(t.minutes) + ' ' + m[1] + (buf ? ', plus ' + buf + ' min spare' : '') + (t.guess ? '. This is a guess from the distance: check Google Maps' : '')], ['Leave by', fmt(leave)]].concat(s.route ? [] : [['Route', t.guess ? 'Not in the trip file. Use the Directions link below.' : 'Short hop: use the Directions link below.']]),
+    route: s.route, rs: s, rows: [['From', prev ? prev.title : ''], ['Journey', dur(t.minutes) + ' ' + m[1] + (buf ? ', plus ' + buf + ' min spare' : '') + (t.guess ? '. This is a guess from the distance: check Google Maps' : '')], ['Leave by', fmt(leave)]].concat(s.route ? [] : [['Route', t.guess ? 'Not in the trip file. Use the Directions link below.' : 'Short hop: use the Directions link below.']]),
     links: [{ label: 'Directions in Google Maps', sub: 'Live public transport times', emoji: '🗺️', url: 'https://www.google.com/maps/dir/?api=1&travelmode=' + (t.mode === 'walk' ? 'walking' : 'transit') + '&destination=' + encodeURIComponent(destOf(s)) }] };
 }
 

@@ -1223,6 +1223,59 @@
     },
     "stops": {
      "type": "integer"
+    },
+    "train": {
+     "type": "string"
+    },
+    "platform": {
+     "type": "string"
+    },
+    "car": {
+     "type": "string"
+    },
+    "seats": {
+     "type": "string"
+    },
+    "depart": {
+     "type": "string"
+    },
+    "arrive": {
+     "type": "string"
+    },
+    "seat": {
+     "type": "string",
+     "enum": [
+      "reserved",
+      "unreserved"
+     ]
+    },
+    "reserved": {
+     "type": "object",
+     "properties": {
+      "note": {
+       "type": "string"
+      },
+      "showJa": {
+       "type": "string"
+      },
+      "showEn": {
+       "type": "string"
+      }
+     }
+    },
+    "unreserved": {
+     "type": "object",
+     "properties": {
+      "note": {
+       "type": "string"
+      },
+      "showJa": {
+       "type": "string"
+      },
+      "showEn": {
+       "type": "string"
+      }
+     }
     }
    }
   },

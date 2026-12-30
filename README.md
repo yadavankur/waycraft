@@ -37,6 +37,7 @@ The format is documented for AIs as much as for people. Change the doc, and ever
 - **I'm here**: one tap when you arrive. It closes the stop before, so a forgotten Done doesn't matter.
 - **Decide on the spot**: a choice can wait until you reach the place where the paths split. The card shows what each way brings and when you'd be home.
 - **Swap**: trade two stops that are still ahead. Swaps that miss a booking or arrive after closing aren't offered.
+- **Tickets**: say reserved or unreserved and type in the train and seats. The card shows when to get off, and the day is timed from that train.
 - **Your own notes** on anything: a gate, a seat, a reminder. Tap a card to write one, long-press to read it.
 - **Pack + Shop**: what to pack, what to buy there, what to have ready before landing. Add your own items; ticked ones shrink to one line.
 - **Rain**: the day's chance of rain, and a ☔ button that swaps outdoor stops for a wet-weather plan. Booked stops stay.

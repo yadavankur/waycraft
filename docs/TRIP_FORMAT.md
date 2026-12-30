@@ -64,7 +64,7 @@ Time zones are IANA names (`Asia/Tokyo`, `Europe/Paris`).
 | `askTheWay` | `false` hides the "ask the way" cards |
 | `local` | Translated labels and phrases (below) |
 
-`ui.local` keys (all strings, all optional, in the local language): `welcomeHome`, `lookFor`, `bookings`, `flights`, `food`, `packing`, `bookAhead`, `booked`, `optional`, `payOnDay`, `wantToGo` ("I want to go here."), `driver` ("Please take us to this address.", on the big address screen for taxi drivers), `showWay` ("Could you show me the way?"), `whereLift` ("Where is the lift?"), `nearestStation` ("Nearest station: "), `listSep` (list separator, e.g. `"、"` or `", "`), `phone` ("Phone: "), `haveRes` ("I have a reservation."), `bookingNo` ("Booking number: "), `party` ("Party: "), `thanks` ("Thank you.").
+`ui.local` keys (all strings, all optional, in the local language): `welcomeHome`, `lookFor`, `bookings`, `flights`, `food`, `packing`, `bookAhead`, `booked`, `optional`, `payOnDay`, `wantToGo` ("I want to go here."), `driver` ("Please take us to this address.", on the big address screen for taxi drivers), `seatLine` (`"{car}"` and `"{seats}"` are filled in), `timeLine` (`"{dep}"`, `"{arr}"`), `whereSeat` ("Where is this seat?"), `showWay` ("Could you show me the way?"), `whereLift` ("Where is the lift?"), `nearestStation` ("Nearest station: "), `listSep` (list separator, e.g. `"、"` or `", "`), `phone` ("Phone: "), `haveRes` ("I have a reservation."), `bookingNo` ("Booking number: "), `party` ("Party: "), `thanks` ("Thank you.").
 
 ---
 
@@ -147,6 +147,17 @@ Time zones are IANA names (`Asia/Tokyo`, `Europe/Paris`).
   "stops": 12, "mins": 40, "note": "Trains every 20 min" }
 ```
 A walking leg can be just `{ "mode": "walk", "text": "Walk 5 min to the bus stop.", "mins": 5 }`. `showJa` / `showEn` add a "show this at the ticket counter" card.
+
+**Tickets.** On a train that sells reserved seats, a line step can also carry:
+
+| Field | What it is |
+|---|---|
+| `seat` | `"reserved"` or `"unreserved"`, once you know which |
+| `train`, `platform`, `car`, `seats` | As printed on the ticket, e.g. `"Express 12"`, `"3"`, `"7"`, `"4-A, 4-B"` |
+| `depart`, `arrive` | `"HH:MM"` from the ticket. The stop's own `time` follows `depart`, and the day after it is timed from that train |
+| `reserved`, `unreserved` | What to do in each case: `{ "note": "…", "showJa": "…", "showEn": "…" }`. The two `show` texts are what you'd say at the counter, in the local language and in English |
+
+The traveller can type these in on the phone, so leave `train`, `depart` and the rest out until there's a real ticket, and write both `reserved` and `unreserved` when either could happen. Say in `note` where the ticket ends and how to pay for the next train. Give every line step `mins`: the card uses them to say about when you reach each change.
 
 #### `hours`
 ```json
