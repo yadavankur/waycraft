@@ -140,6 +140,10 @@ html.hc .wxb { background: #000; border: 2px solid #000; } html.hc .wxb button {
 .tk { display: grid; gap: 8px; margin: 8px 0 4px; } .tk.has { padding: 12px; border: 2px solid var(--green); border-radius: 14px; } .tk b { font-size: 17px; } .tk .big { font-size: 20px; font-weight: 800; line-height: 1.3; }
 .tixf { display: grid; gap: 12px; padding: 4px 20px 20px; } .tf { display: grid; gap: 4px; min-width: 0; font-size: 15px; font-weight: 700; color: var(--muted); } .tf input { width: 100%; min-width: 0; min-height: 50px; padding: 8px 12px; border: 2px solid var(--line); border-radius: 12px; background: var(--paper); color: var(--ink); font: inherit; font-size: 18px; box-sizing: border-box; } .tf2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; align-items: end; }
 .segb { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; } .segb button { min-height: 50px; border: 2px solid var(--line); border-radius: 12px; background: var(--paper); color: var(--ink); font: inherit; font-size: 17px; font-weight: 800; cursor: pointer; } .segb .on { background: var(--ai); border-color: var(--ai); color: #fff; }
+.lg { margin: 2px 12px 10px; border: 2px solid var(--ai-2); border-radius: 16px; background: var(--paper); overflow: hidden; } .lgh { display: flex; align-items: center; width: 100%; min-height: 46px; padding: 6px 12px; border: 0; border-bottom: 1.5px solid var(--line-soft); background: none; color: var(--ink); font: inherit; font-size: 15px; font-weight: 800; text-align: left; cursor: pointer; } .lgh span { flex: 1; } .lgh small { margin-left: 10px; font-size: 15px; font-weight: 700; color: var(--muted); }
+.lg ol { list-style: none; margin: 0; padding: 6px 0; } .lg li { display: flex; gap: 10px; align-items: flex-start; padding: 6px 12px; } .lg .i { width: 26px; flex: none; text-align: center; font-size: 20px; } .lg .m { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; font-size: 16px; line-height: 1.4; } .lg .m small { font-size: 16px; font-weight: 700; color: var(--body); } .lg .l { font-size: 18px; line-height: 1.35; }
+.lg .dn, .lg .nx { font-size: 15px; } .lg .dn .m, .lg .nx .m { display: block; font-size: 15px; } .lg .dn { color: var(--green); } .lg .dn .t { font-weight: 800; white-space: nowrap; } .lg .bk { display: block; margin: 2px 0 0 auto; padding: 6px 0; border: 0; background: none; color: var(--ai); font: inherit; font-size: 14px; font-weight: 700; text-decoration: underline; cursor: pointer; } .lg .nx .m small { display: block; font-size: 14px; } .lg .cu { background: color-mix(in srgb, var(--shu-soft) 55%, transparent); }
+.lg .ac { flex-wrap: wrap; gap: 8px; align-items: center; } .lg .ac button, .lg .s { min-height: 46px; padding: 0 14px; border: 2px solid var(--line); border-radius: 999px; background: var(--paper); color: var(--ink); font: inherit; font-size: 16px; font-weight: 800; cursor: pointer; } .lg .ac .d { background: var(--green); border-color: var(--green); color: #fff; } .lg .ac .h { border-color: var(--green); color: var(--green); } .lg .s { min-height: 40px; font-size: 14px; flex: none; } .lg .sg { display: flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 700; color: var(--muted); } .lg .th { margin: 0; padding: 0 12px 10px 48px; font-size: 15px; color: var(--body); line-height: 1.4; } .lg .still { margin: 0 12px 8px; }
 .still { display: block; margin: 0 16px 10px; padding: 6px 0; border: 0; background: none; color: var(--ai); font: inherit; font-size: 15px; font-weight: 700; text-decoration: underline; text-align: left; cursor: pointer; }
 .lb { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 16px 10px; padding: 12px 14px; border-radius: 14px; background: #E4F0E6; color: #123D22; } .lb > span { flex: 1; min-width: 190px; } .lb b { display: block; font-size: 16px; line-height: 1.3; } .lb small { display: block; font-size: 14px; font-weight: 600; line-height: 1.35; margin-top: 2px; }
 .lb button { min-height: 44px; padding: 6px 14px; border: 2px solid currentColor; border-radius: 12px; background: #fff; color: inherit; font: inherit; font-size: 15px; font-weight: 800; text-align: left; cursor: pointer; }
@@ -713,8 +717,8 @@ const dayLabel = n => UI.stamp === 'kanji' ? (n <= 10 ? (n === 10 ? '十' : KNUM
 const KEY = TRIP.stateKey || ('trip-state-' + (TRIP.id || 'default'));
 let saved = {};
 try { saved = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { saved = {}; }
-const S = { contacts: saved.contacts || [], tab: saved.tab || 'day', dayIdx: null, filter: '', expandPast: false, choice: saved.choice || {}, status: saved.status || {}, packed: saved.packed || {}, lang: saved.lang || Object.keys(FOOD)[0], sz: saved.sz != null ? saved.sz : (saved.hc ? 2 : 1), hc: !!saved.hc, skip: saved.skip || {}, again: saved.again || {}, wet: saved.wet || {}, notes: saved.notes || {}, mine: saved.mine || [], shop: saved.shop || {}, left: saved.left || {}, here: saved.here || {}, swap: saved.swap || {}, tix: saved.tix || {}, td: null, dcOpen: {}, okSq: saved.okSq || {}, doneOpen: {}, edit: null, np: null, q: '', find: false, peek: {}, story: null, sheet: null, show: null, toast: null, slide: '' };
-const persist = () => { try { localStorage.setItem(KEY, JSON.stringify({ contacts: S.contacts, tab: S.tab, choice: S.choice, status: S.status, packed: S.packed, lang: S.lang, hc: S.hc, sz: S.sz, skip: S.skip, again: S.again, wet: S.wet, notes: S.notes, mine: S.mine, shop: S.shop, left: S.left, here: S.here, swap: S.swap, tix: S.tix, okSq: S.okSq })); } catch (e) {} };
+const S = { contacts: saved.contacts || [], tab: saved.tab || 'day', dayIdx: null, filter: '', expandPast: false, choice: saved.choice || {}, status: saved.status || {}, packed: saved.packed || {}, lang: saved.lang || Object.keys(FOOD)[0], sz: saved.sz != null ? saved.sz : (saved.hc ? 2 : 1), hc: !!saved.hc, skip: saved.skip || {}, again: saved.again || {}, wet: saved.wet || {}, notes: saved.notes || {}, mine: saved.mine || [], shop: saved.shop || {}, left: saved.left || {}, here: saved.here || {}, swap: saved.swap || {}, tix: saved.tix || {}, legs: saved.legs || {}, lgOpen: {}, td: null, dcOpen: {}, okSq: saved.okSq || {}, doneOpen: {}, edit: null, np: null, q: '', find: false, peek: {}, story: null, sheet: null, show: null, toast: null, slide: '' };
+const persist = () => { try { localStorage.setItem(KEY, JSON.stringify({ contacts: S.contacts, tab: S.tab, choice: S.choice, status: S.status, packed: S.packed, lang: S.lang, hc: S.hc, sz: S.sz, skip: S.skip, again: S.again, wet: S.wet, notes: S.notes, mine: S.mine, shop: S.shop, left: S.left, here: S.here, swap: S.swap, tix: S.tix, legs: S.legs, okSq: S.okSq })); } catch (e) {} };
 const D = TRIP, days = D.days;
 const legMap = {}; D.flights.forEach(f => f.legs.forEach(l => { legMap[l.flight] = { f, l }; }));
 const stayMap = {}; D.stays.forEach(s => { stayMap[s.id] = s; });
@@ -837,6 +841,82 @@ function tixStep(s, st) {
 }
 const tixNote = (s, st) => { const x = s && ticketed(st) ? tixOf(s, st) : null, o = x && x.seat && st[x.seat]; return (o && o.note) || st.note; };
 const tixBad = di => ticketTimes(planRaw(di)).miss.map(m => '<div class="lb bad" role="alert"><span><b>⚠️ ' + esc(m.s.title) + ' won’t work</b><small>' + esc(m.by.title) + ' gets you there at ' + fmt(hmOf(m.at)) + '. ' + (m.why === 'shut' ? 'It’s too close to closing.' : 'You need to be there by ' + fmt(hmOf(m.limit)) + '.') + '</small></span></div>').join('');
+/* ---------- a trip, leg by leg ----------
+   S.legs = { stopId: { n, at: { leg: minute you finished it }, on: { leg: minute you got on }, dl: { leg: minutes late }, h: [undo steps] } }.
+   Works for a ride stop and for the trip to a place. Until it's finished, the time you'd get there is worked out from the last tap. */
+const legsOf = s => (s.route || []).filter(x => x.mode !== 'alt');
+const splits = s => legsOf(s).some(x => x.line);
+const prog = s => { const g = S.legs[s.id]; return g && g.n === legsOf(s).length && Object.keys(g.at).length + Object.keys(g.on).length + Object.keys(g.dl).length ? g : null; };
+const isToday = s => { const d = String(s.id).split('@')[1] || (baseStop[s.id] ? days[baseStop[s.id].di].date : ''); return d === tripNow().date; };
+function legRun(s, start) {
+  const R = legsOf(s), g = prog(s) || { at: {}, on: {}, dl: {} }, now = tripNow().min, live = isToday(s) && !!prog(s), sum = n => R.slice(0, n).reduce((a, x) => a + (x.mins || 0), 0);
+  const f = R.findIndex(x => x.line && (tixOf(s, x) || {}).depart), cur = R.findIndex((x, j) => g.at[j] == null), out = [];
+  let t = f >= 0 ? hm(tixOf(s, R[f]).depart) - sum(f) : g.t0 != null ? g.t0 : start != null ? start : hm(s.time) - (rides(s) && !arrivesThen(s) || !s.travel ? 0 : s.travel.minutes + (s.travel.bufferMinutes || 0));
+  R.forEach((st, j) => {
+    const x = (st.line && tixOf(s, st)) || {}, o = { st, x, j, state: g.at[j] != null ? 'done' : j === cur ? 'cur' : 'next', on: g.on[j] }; let to, dep = t, exact = false;
+    if (st.line) {
+      const tk = x.depart ? hm(x.depart) : null, ok = tk != null && (g.on[j] != null ? g.on[j] <= tk + 10 : t <= tk + 5); // caught the train on the ticket, or a later one
+      dep = g.on[j] != null ? g.on[j] : ok ? tk : t + (j && R.slice(0, j).some(y => y.line) ? 5 : 0);
+      exact = !!x.arrive && ok && !g.dl[j]; to = x.arrive && ok ? Math.max(dep, hm(x.arrive)) : dep + (st.mins || 0);
+    } else to = t + (st.mins || 0);
+    to += g.dl[j] || 0;
+    if (g.at[j] != null) { to = g.at[j]; exact = true; } else if (live && j === cur && to < now && now - to < 45) { to = now; exact = false; }
+    o.from = dep; o.to = to; o.exact = exact; out.push(o); t = to;
+  });
+  if (!prog(s) && isToday(s)) { // nothing tapped yet: go by the clock
+    let k = out.findIndex(o => o.to > now); if (k < 0) k = out.length - 1; out.forEach((o, j) => { o.state = j < k ? 'done' : j === k ? 'cur' : 'next'; });
+  }
+  return out;
+}
+const legEnd = (s, start) => { const L = legRun(s, start); return L.length ? L[L.length - 1].to : null; };
+/* What the day should believe about leaving a stop: a tap, or the trip in progress. */
+const lf = x => { const L = S.left[x.id]; return L && L.d ? L : rides(x) && prog(x) ? { at: legEnd(x), d: 0, eta: 1 } : L; };
+function legTap(s, di, j, kind, more) {
+  let L = legRun(s); const now = tripNow().min, g0 = prog(s), left = Object.assign({}, S.left), was = {};
+  const g = g0 ? { n: g0.n, t0: g0.t0, at: Object.assign({}, g0.at), on: Object.assign({}, g0.on), dl: Object.assign({}, g0.dl) } : { n: L.length, t0: null, at: {}, on: {}, dl: {} };
+  if (!rides(s) && !g0) { // setting off means you've left the stop before
+    const A = adjust(di).stops.filter(x => !S.skip[x.id]), pv = A[A.findIndex(x => x.id === s.id) - 1];
+    if (pv && !isDone(pv)) { was[pv.id] = S.left[pv.id] || null; const gone = L.slice(0, j).reduce((a, o) => a + (o.st.mins || 0), 0) + (kind === 'off' ? L[j].st.mins || 0 : 0); left[pv.id] = { at: Math.max(Math.min(hm(pv.time), now), now - gone), d: 1, auto: 1 }; }
+    if (pv && left[pv.id]) L = legRun(s, left[pv.id].at);
+  }
+  if (!g0) g.t0 = L[0].from;
+  if (kind === 'late') g.dl[j] = (g.dl[j] || 0) + more;
+  else {
+    let last = 0; for (let i = 0; i < j; i++) { if (g.at[i] == null) g.at[i] = Math.max(last, Math.min(now, L[i].to)); last = g.at[i]; }
+    if (kind === 'cur') { g.dl[j] = g.dl[j] || 0; for (let i = j; i < L.length; i++) { delete g.at[i]; if (i > j) { delete g.on[i]; delete g.dl[i]; } } } // "still on this one"
+    else if (kind === 'on') g.on[j] = now; else { if (L[j].st.line && g.on[j] == null) g.on[j] = Math.max(last, Math.min(now, now - (L[j].st.mins || 0))); g.at[j] = now; }
+  }
+  const end = kind === 'off' && j === L.length - 1; if (end && rides(s)) { was[s.id] = S.left[s.id] || null; left[s.id] = { at: now, d: 1 }; }
+  g.h = ((g0 && g0.h) || []).concat([{ g: g0 ? { n: g0.n, t0: g0.t0, at: g0.at, on: g0.on, dl: g0.dl } : null, was }]).slice(-12);
+  S.legs = Object.assign({}, S.legs, { [s.id]: g }); S.left = left;
+  if (end && !rides(s)) { setHere(s, di); return; }
+  set({ sheet: null }); const R = adjust(di), nx = L[j + 1];
+  flash(R.miss.length ? 'Something has to give. See the red box' : end ? 'Arrived' : kind === 'cur' ? 'OK, still on that step' : kind === 'on' ? 'On board. Get off at ' + L[j].st.to : R.late > 0 ? 'Later stops moved ' + dur(R.late) : kind === 'late' ? 'Still on time' : nx ? 'Next: ' + (nx.st.line || brief(nx.st.text)) : 'Done');
+}
+function legUndo(s) {
+  const g = S.legs[s.id], h = g && g.h && g.h[g.h.length - 1], T = Object.assign({}, S.legs), left = Object.assign({}, S.left); if (!g) return;
+  if (h) { Object.keys(h.was).forEach(k => { if (h.was[k]) left[k] = h.was[k]; else delete left[k]; }); if (h.g) T[s.id] = Object.assign({}, h.g, { h: g.h.slice(0, -1) }); else delete T[s.id]; } else delete T[s.id];
+  set({ legs: T, left });
+}
+/* After "Undo" on a finished trip: open its last leg again. */
+const legReopen = id => { const g = S.legs[id]; if (g && g.at[g.n - 1] != null) { const at = Object.assign({}, g.at); delete at[g.n - 1]; S.legs = Object.assign({}, S.legs, { [id]: Object.assign({}, g, { at, h: (g.h || []).slice(0, -1) }) }); } };
+const brief = x => { const m = String(x || '').match(/^.*?[.!?](?= |$)/); let q = m ? m[0] : String(x || ''); return q.replace(/\.$/, ''); };
+function legsCard(s, di, now) {
+  const L = legRun(s), c = L.find(o => o.state === 'cur'), g = prog(s), open = !!S.lgOpen[s.id]; if (!L.length || !c) return '';
+  const name = o => o.st.line ? esc(o.st.line) + (o.x.train ? ' · ' + esc(o.x.train) : '') + ' → <b>' + esc(o.st.to) + '</b>' : esc(brief(o.st.text)), ic = o => RMODE[o.st.mode] || (o.st.line ? '🚆' : '🚶');
+  const riding = o => o.st.line && (o.on != null || (o.x.depart && now >= hm(o.x.depart) && now < o.to));
+  const row = o => {
+    if (o.state === 'done') return '<li class="dn"><span class="i">✓</span><span class="m">' + name(o) + '</span><span class="t">' + (g ? '' : '~') + fmt(hmOf(o.to)) + (o.j === c.j - 1 ? '<button class="bk" ' + act(() => legTap(s, di, o.j, 'cur')) + '>Still here</button>' : '') + '</span></li>';
+    const when = (o.st.line && o.x.depart && o.on == null ? fmt(hmOf(o.from)) + ' → ' : '') + about(o.to, o.exact);
+    if (o.state === 'next') return '<li class="nx"><span class="i">' + ic(o) + '</span><span class="m">' + name(o) + '<small>' + when + (seatTxt(o.x) ? ' · ' + esc(seatTxt(o.x)) : '') + '</small></span>' + (o.st.line ? '<button class="s" ' + act(() => legTap(s, di, o.j, 'on')) + '>On board</button>' : '') + '</li>';
+    const ja = x => x ? ' <span class="jn" lang="' + UI.lang + '">' + rbh(x) + '</span>' : '', last = o.j === L.length - 1, on = o.on != null, off = last ? (rides(s) ? '✓ Arrived' : '📍 I’m here') : o.st.line ? '✓ Got off' : '✓ Done';
+    return '<li class="cu"><span class="i">' + ic(o) + '</span><span class="m">' + (riding(o) ? '<span class="goff">🔔 ' + (o.to - now < 2 ? 'Nearly there: ' : 'Get off in ' + (o.exact ? '' : 'about ') + dur(o.to - now) + ': ') + esc(o.st.to) + '</span>' : '') + (o.st.line ? '<b class="l">' + esc(o.st.line) + ja(o.st.lineJa) + '</b>' + (o.x.train ? '<span>' + esc(o.x.train) + '</span>' : '') + (o.st.toward ? '<span>Towards ' + esc(o.st.toward) + ja(o.st.towardJa) + '</span>' : '') + '<span>Get off at <b>' + esc(o.st.to) + '</b>' + ja(o.st.toJa) + '</span>' : '<b class="l">' + esc(o.st.text || '') + '</b>') + (seatTxt(o.x) ? '<span>🎟️ ' + esc(seatTxt(o.x)) + '</span>' : '')
+      + '<small>' + when + (g && g.dl[o.j] ? ' · ' + dur(g.dl[o.j]) + ' late' : '') + '</small></span></li><li class="ac">' + (o.st.line && !on ? '<button class="d" ' + act(() => legTap(s, di, o.j, 'on')) + '>🚆 On board</button><button class="h" ' : '<button class="d" ') + act(() => legTap(s, di, o.j, 'off')) + '>' + off + '</button><span class="sg"><span>Late</span>' + [10, 20, 30].map(m => '<button ' + act(() => legTap(s, di, o.j, 'late', m)) + ' aria-label="' + m + ' minutes late">+' + m + '</button>').join('') + '</span></li>';
+  };
+  const nx = L[c.j + 1], end = L[L.length - 1];
+  return '<div class="lg">' + (L.length > 1 ? '<button class="lgh" aria-expanded="' + open + '" ' + act(() => { S.lgOpen = Object.assign({}, S.lgOpen, { [s.id]: !open }); render(); }) + '><span>Step ' + (c.j + 1) + ' of ' + L.length + '<small>There ' + about(end.to, end.exact) + '</small></span>' + icon(open ? 'ChevronUp' : 'ChevronDown', 22) + '</button>' : '')
+    + '<ol>' + (open ? L.map(row).join('') : row(c)) + '</ol>' + (!open && nx ? '<p class="th">Then ' + ic(nx) + ' ' + name(nx) + '</p>' : '') + (g ? '<button class="still" ' + act(() => legUndo(s)) + '>↩ Undo last tap</button>' : '') + '</div>';
+}
 /* ---------- swapping two stops ----------
    S.swap = { date: [[idA, idB], ...] }. The two trade places and the times from there on are worked out again.
    Getting there: stop.legs[previousStopId] if the trip file has it, otherwise a guess from the distance (travel.guess). */
@@ -944,13 +1024,13 @@ function adjust(i, without) {
   const p = A.map(x => hm(x.time)), tr = A.map(x => x.travel ? x.travel.minutes : 0), bf = A.map(x => x.travel ? x.travel.bufferMinutes || 0 : 0);
   // How long you planned to be there: up to the leave time for the next stop, even if that one is skipped now.
   const d = A.map(x => stayOf(raw, x));
-  let k0 = -1; A.forEach((x, k) => { R.leave[x.id] = p[k] + d[k]; if (S.left[x.id] || S.here[x.id]) k0 = k; });
+  let k0 = -1; A.forEach((x, k) => { R.leave[x.id] = p[k] + d[k]; if (lf(x) || S.here[x.id]) k0 = k; });
   if (k0 < 0) return R;
   // S.here = { stopId: { at } }: when you got there. The stop you are at now can still be cut short, so it counts as "after" the anchor.
-  const Hr = A.map(x => S.here[x.id] ? S.here[x.id].at : null), cap = Hr[k0], an = S.left[A[k0].id] ? k0 : k0 - 1;
-  const L = A.map(x => S.left[x.id] || null), dl = A.map((x, k) => k > an && k !== k0 ? deadline(x) : null), cut = A.map(() => 0), missed = {}, a = [], e = [];
+  const Hr = A.map(x => S.here[x.id] ? S.here[x.id].at : null), cap = Hr[k0], an = lf(A[k0]) ? k0 : k0 - 1;
+  const L = A.map(x => lf(x) || null), G = A.map((x, k) => k && !rides(x) && !S.here[x.id] && prog(x) ? legEnd(x, L[k - 1] ? L[k - 1].at : null) : null), dl = A.map((x, k) => k > an && k !== k0 ? deadline(x) : null), cut = A.map(() => 0), missed = {}, a = [], e = [];
   const run = () => { for (let k = 0; k < n; k++) {
-    a[k] = Hr[k] != null ? Hr[k] : k === 0 ? p[0] : k <= an && !L[k - 1] ? p[k] : Math.max(p[k], rides(A[k - 1]) && L[k - 1] && L[k - 1].d ? e[k - 1] : e[k - 1] + tr[k]);
+    a[k] = Hr[k] != null ? Hr[k] : G[k] != null ? Math.max(p[k], G[k]) : k === 0 ? p[0] : k <= an && !L[k - 1] ? Math.max(p[k], Math.min(a[k - 1], cap != null ? cap : 1439)) : Math.max(p[k], rides(A[k - 1]) && L[k - 1] && (L[k - 1].d || L[k - 1].eta) ? e[k - 1] : e[k - 1] + tr[k]);
     if (cap != null && k < k0) a[k] = Math.min(a[k], cap);
     e[k] = L[k] ? L[k].at : (Hr[k] != null ? Math.max(a[k], p[k]) : a[k]) + d[k] - cut[k];
     if (cap != null && k < k0) e[k] = Math.min(e[k], cap);
@@ -997,9 +1077,10 @@ function setLeft(s, di, plus) {
 /* Says where a delay went when it didn't move anything: into the spare minutes before the next stop. */
 function soaked(di, R) {
   const nx = R.next && R.stops.find(x => x.id === R.next.id), o = nx && rawStops(di).find(x => x.id === nx.id); if (!o || !o.travel || R.late > 0) return '';
+  const RL = rides(R.anchor) && !S.here[R.anchor.id] && lf(R.anchor); if (RL && (RL.d || RL.eta)) { const m = Math.round(hm(nx.time) - RL.at); return nx.title + ' ' + (m > 4 ? 'at ' + fmt(nx.time) + ', with ' + dur(m) + ' spare.' : 'is on time.'); }
   const was = o.travel.bufferMinutes || 0, left = nx.travel.bufferMinutes || 0; return was > left ? 'Still at ' + nx.title + ' by ' + fmt(nx.time) + '. ' + (left ? left + ' of ' + was + ' spare minutes left.' : 'No spare minutes left.') : '';
 }
-function unLeft(ids) { const l = Object.assign({}, S.left), k = Object.assign({}, S.okSq); ids.forEach(id => { delete l[id]; }); if (!Object.keys(l).length) Object.keys(k).forEach(x => delete k[x]); set({ left: l, okSq: k, sheet: null }); }
+function unLeft(ids) { const l = Object.assign({}, S.left), k = Object.assign({}, S.okSq); ids.forEach(id => { if (l[id] && l[id].d) legReopen(id); delete l[id]; }); if (!Object.keys(l).length) Object.keys(k).forEach(x => delete k[x]); set({ left: l, okSq: k, sheet: null }); }
 /* "I'm here": also closes the stop before it, in case you forgot to tap Done there. Stops you clearly never went to are skipped. */
 const canHere = s => !rides(s) && !['flight', 'checkout', 'layover'].includes(s.type);
 function setHere(s, di) {
@@ -1011,7 +1092,7 @@ function setHere(s, di) {
   const R = adjust(di); flash(sk.length ? 'You’re here. Skipped ' + sk.map(x => x.title).join(', ') : R.miss.length ? 'Something has to give. See the red box' : R.late > 0 ? 'You’re here. Later stops moved ' + dur(R.late) : 'You’re here');
 }
 function unHere(id) {
-  const h = Object.assign({}, S.here), x = h[id], left = Object.assign({}, S.left), skip = Object.assign({}, S.skip); if (!x) return; delete h[id];
+  const h = Object.assign({}, S.here), x = h[id], left = Object.assign({}, S.left), skip = Object.assign({}, S.skip); if (!x) return; delete h[id]; legReopen(id);
   Object.keys(x.was || {}).forEach(k => { if (left[k] && left[k].auto) { if (x.was[k]) left[k] = x.was[k]; else delete left[k]; } }); (x.sk || []).forEach(k => { delete skip[k]; });
   set({ here: h, left, skip, sheet: null });
 }
@@ -1027,10 +1108,10 @@ function skipNow(s) { set({ skip: Object.assign({}, S.skip, { [s.id]: true }), s
 /* What the delay means, above the day: status, squeezes to confirm, and what can give when it doesn't fit. */
 function lateBox(di, isT, now) {
   const R = adjust(di); if (!R.anchor) return '';
-  const s = R.anchor, at = S.here[s.id], L = S.left[s.id] || { at: R.leave[s.id], d: 0, here: 1 }, ids = rawStops(di).map(x => x.id).filter(id => S.left[id] || S.here[id]);
+  const s = R.anchor, at = S.here[s.id], L = lf(s) || { at: R.leave[s.id], d: 0, here: 1 }, ids = rawStops(di).map(x => x.id).filter(id => S.left[id] || S.here[id] || S.legs[id]);
   const nx = R.next && R.stops.find(x => x.id === R.next.id), go = nx ? hm(nx.time) - (nx.travel ? nx.travel.minutes + (nx.travel.bufferMinutes || 0) : 0) : null;
   const st = !nx ? '' : R.late > 0 ? 'Running ' + dur(R.late) + ' late.' + (R.back ? ' Back on plan by ' + fmt(R.back.time) + ', ' + R.back.title + '.' : ' Later stops have moved.') : L.d && isT && !rides(s) && go - now >= 10 ? 'On time, with ' + dur(go - now) + ' free before you leave at ' + fmt(go) + '.' : soaked(di, R) || 'Still on time.';
-  let h = '<div class="lb' + (R.late > 0 ? ' late' : '') + '"><span><b>' + (L.here ? '📍 ' + esc(s.title) + ': here since ' + fmt(at.at) : L.d ? '✓ ' + esc(s.title) + (rides(s) ? ': arrived ' : ': done at ') + fmt(L.at) : '⏱️ ' + esc(s.title) + (rides(s) ? ': ' + dur(Math.max(0, L.at - (hm(s.time) + planStay(di, s)))) + ' late' : ' until ' + fmt(L.at))) + '</b>' + (st ? '<small>' + esc(st) + '</small>' : '') + '</span><button ' + act(() => L.here ? unHere(s.id) : unLeft([s.id])) + '>Undo</button>' + (ids.length > 1 ? '<button ' + act(() => { ids.slice().reverse().forEach(unHere); unLeft(ids); flash('Back to the original times'); }) + '>Reset day</button>' : '') + '</div>';
+  let h = '<div class="lb' + (R.late > 0 ? ' late' : '') + '"><span><b>' + (L.here ? '📍 ' + esc(s.title) + ': here since ' + fmt(at.at) : L.eta ? '🚆 ' + esc(s.title) + ': there ' + about(L.at, false) : L.d ? '✓ ' + esc(s.title) + (rides(s) ? ': arrived ' : ': done at ') + fmt(L.at) : '⏱️ ' + esc(s.title) + (rides(s) ? ': ' + dur(Math.max(0, L.at - (hm(s.time) + planStay(di, s)))) + ' late' : ' until ' + fmt(L.at))) + '</b>' + (st ? '<small>' + esc(st) + '</small>' : '') + '</span><button ' + act(() => L.here ? unHere(s.id) : L.eta ? legUndo(s) : unLeft([s.id])) + '>Undo</button>' + (ids.length > 1 ? '<button ' + act(() => { ids.slice().reverse().forEach(unHere); unLeft(ids); const T = Object.assign({}, S.legs); ids.forEach(id => { delete T[id]; }); set({ legs: T }); flash('Back to the original times'); }) + '>Reset day</button>' : '') + '</div>';
   R.miss.forEach(m => {
     const f = m.s, e = entityOf(f), over = 'You’d get there at ' + fmt(m.at) + '. ' + (m.why === 'shut' ? (f.hours.last ? 'Last entry is ' : 'It’s only worth it before ') + fmt(m.limit) : m.why === 'by' ? 'You wanted to be there by ' + fmt(m.limit) : 'You need to be there by ' + fmt(m.limit)) + '. Shorter stops alone won’t fix it.';
     const opts = R.fixable.filter(x => x.id !== f.id && hm(x.time) < hm(f.time)).map(x => { const q = adjust(di, x.id), left = q.miss.find(y => y.id === f.id); return { x, by: left ? left.by : 0 }; }).filter(o => o.by < m.by).sort((a, b) => a.by - b.by).slice(0, 3);
@@ -1180,7 +1261,7 @@ function syncNative() { if (!NATIVE) return; clearTimeout(syncT); syncT = setTim
   const skip = Object.assign({}, S.skip), alerts = {};
   days.filter(wetOn).forEach(d => { (d.wet.drop || []).forEach(id => { skip[id] = true; }); added.push({ date: d.date, stops: d.wet.stops || [] }); if (d.wet.alerts) alerts[d.date] = d.wet.alerts; });
   // Same trick for a day that is running late.
-  if (Object.keys(S.left).length || Object.keys(S.here).length || Object.keys(S.swap).length || Object.keys(S.tix).length || days.some(d => (d.stops || []).some(tixDep))) days.forEach((d, i) => { const b = {}, sig = x => x.time + JSON.stringify(x.travel || 0); planRaw(i).forEach(x => { b[x.id] = sig(x); }); const c = stopsOf(i).filter(x => !S.skip[x.id] && b[x.id] !== sig(x)); if (c.length) { c.forEach(x => { skip[x.id] = true; }); added.push({ date: d.date, stops: c.map(x => Object.assign({}, x, { id: x.id + '~' })) }); } });
+  if (Object.keys(S.left).length || Object.keys(S.here).length || Object.keys(S.swap).length || Object.keys(S.tix).length || Object.keys(S.legs).length || days.some(d => (d.stops || []).some(tixDep))) days.forEach((d, i) => { const b = {}, sig = x => x.time + JSON.stringify(x.travel || 0); planRaw(i).forEach(x => { b[x.id] = sig(x); }); const c = stopsOf(i).filter(x => !S.skip[x.id] && b[x.id] !== sig(x)); if (c.length) { c.forEach(x => { skip[x.id] = true; }); added.push({ date: d.date, stops: c.map(x => Object.assign({}, x, { id: x.id + '~' })) }); } });
   // A choice made on the spot still needs a nudge, 10 minutes before you have to leave.
   days.forEach((d, i) => { if (!d.choice || !d.choice.at || S.choice[d.date]) return; const f = stopsOf(i).find(x => !S.skip[x.id] && optKey(d, x.id)); if (f) alerts[d.date] = alertsOf(d).concat({ type: 'decide', time: hmOf(hm(f.time) - (f.travel ? f.travel.minutes + (f.travel.bufferMinutes || 0) : 0)), label: 'Decide: ' + d.choice.prompt }); });
   return { choice: S.choice, skip, added, times, alerts };
@@ -1297,7 +1378,11 @@ function viewDay() {
     const full = !F || isNxt || (fKeep(F, s) && !past && !stale) || (fKeep(F, s) && isPast);
     const bigLeave = !F || (F === 'travel' ? !arrived : full && !arrived);
     if (hasLeave && bigLeave) h += travelRow(s, selIdx, past, isT, now);
-    if (F === 'travel' && s.route && !arrived) h += legsHtml(TRANSIT[s.type] ? s.route.slice(0, firstLine(s.route)) : s.route);
+    const after = actS.slice(ia + 1).some(x => S.left[x.id] || S.here[x.id] || prog(x)); // already further on
+    const lgR = !after && isT && rides(s) && splits(s) && !isDone(s) && F !== 'food' && ((isCur && !curDone) || prog(s) || (isNxt && now >= hm(s.time) - 20));
+    const lgP = isT && !rides(s) && hasLeave && splits(s) && !S.here[s.id] && !isDone(s) && F !== 'food' && (prog(s) || ((isNxt || isCur) && now >= startOf(s) - 20 && now < hm(s.time) + 45));
+    if (lgP && !after) h += legsCard(s, selIdx, now);
+    if (F === 'travel' && s.route && !arrived && !lgR && !lgP) h += legsHtml(TRANSIT[s.type] ? s.route.slice(0, firstLine(s.route)) : s.route);
     const e = entityOf(s), ahead = e.status === 'tbd' && !past;
     const cls = ['stop' + sc, TRANSIT[s.type] ? 'trv-stop' : '', slotStart ? 'slot-start' : '', past ? 'past' : '', next ? 'next' : '', s.type === 'checkout' ? 'checkout' : '', s.type === 'layover' ? 'layover' : '', ahead ? 'ahead' : ''].join(' ');
     const pill = ahead ? '<span class="pill ahead">Book ahead</span>' : (e.status === 'booked' && !past ? '<span class="pill booked">Booked</span>' : e.status === 'optional' && !past ? '<span class="pill opt">Optional</span>' : '<span></span>');
@@ -1313,10 +1398,11 @@ function viewDay() {
     }
     const xtra = !F ? '' : F === 'travel' ? flightLine(s) : whereLine(s, prev, isT && !isCur && !isNxt ? hm(s.time) - now : null, isCur);
     const eats = !s.eat ? '' : F === 'food' ? '<span class="el">' + s.eat.map(x => '<span>' + (EKIND[x.kind] || ['🍽️'])[0] + ' ' + esc(x.name) + '</span>').join('') + '</span>' : null;
-    h += '<button data-s="' + esc(s.id) + '"' + dn(stopKey(s)) + ' class="' + cls + '" ' + act(() => set({ sheet: { kind: 'stop', di: selIdx, id: s.id } })) + '><span class="tm">' + wasAt(s) + fmt(s.time) + '<span class="em">' + (s.emoji || EMO[s.type] || '📍') + '</span></span><span class="c">' + (cur || next ? '<span class="tag">' + (next ? 'Next · in ' + dur(hm(s.time) - now) : 'Now') + '</span>' : '') + '<span class="st">' + nm(stopKey(s)) + esc(s.title) + (s.titleJa ? ' <span class="sj" lang="' + (s.titleLang || UI.lang) + '">' + rbh(s.titleJa, s.titleLang) + '</span>' : '') + '</span>' + (rides(s) && !past && !isDone(s) && F !== 'food' ? rideLines(s, isT, now, arrivesThen(s) ? hm(s.time) : actS[ia + 1] ? hm(actS[ia + 1].time) : null) : '') + (S.here[s.id] && !isDone(s) ? '<span class="hr">📍 Here since ' + fmt(S.here[s.id].at) + '</span>' : '') + (S.left[s.id] ? '<span class="hr">' + (!isDone(s) && rides(s) ? '⏱️ Running ' + dur(Math.max(0, S.left[s.id].at - (hm(s.time) + planStay(selIdx, s)))) + ' late' : (isDone(s) ? '✓ ' + (rides(s) ? 'Arrived ' : 'Left at ') : '⏱️ Until ') + fmt(S.left[s.id].at)) + '</span>' : '') + (s.sq && !past ? '<span class="hr sq">↔ ' + dur(s.sq[1]) + ' instead of ' + dur(s.sq[0]) + '</span>' : '') + (hl ? '<span class="hr' + (hl.bad ? ' bad' : '') + '">' + (hl.bad ? '⚠️ ' : '🕒 ') + esc(hl.txt) + '</span>' : '') + (ch && !F ? '<span class="hr ch">↻ If you miss it: ' + shortDay(ch.date) + ', ' + wall(ch.time) + '</span>' : '') + xtra + (eats != null ? eats : s.eat ? '<span class="eh">🍽️ ' + s.eat.length + (s.eat.length === 1 ? ' place' : ' places') + (s.inPark ? ' to eat: ' : ' nearby: ') + esc(s.eat.map(x => (EKIND[x.kind] || [''])[0]).join(' ')) + '</span>' : '') + (s.about && !F ? '<span class="ab">' + esc(s.about) + '</span>' : '') + '</span>' + pills + '</button>';
-    if (F === 'travel' && s.route && TRANSIT[s.type] && !past) h += legsHtml(s.route.slice(firstLine(s.route)));
+    h += '<button data-s="' + esc(s.id) + '"' + dn(stopKey(s)) + ' class="' + cls + '" ' + act(() => set({ sheet: { kind: 'stop', di: selIdx, id: s.id } })) + '><span class="tm">' + wasAt(s) + fmt(s.time) + '<span class="em">' + (s.emoji || EMO[s.type] || '📍') + '</span></span><span class="c">' + (cur || next ? '<span class="tag">' + (next ? 'Next · in ' + dur(hm(s.time) - now) : 'Now') + '</span>' : '') + '<span class="st">' + nm(stopKey(s)) + esc(s.title) + (s.titleJa ? ' <span class="sj" lang="' + (s.titleLang || UI.lang) + '">' + rbh(s.titleJa, s.titleLang) + '</span>' : '') + '</span>' + (rides(s) && !past && !lgR && !isDone(s) && F !== 'food' ? rideLines(s, isT, now, arrivesThen(s) ? hm(s.time) : actS[ia + 1] ? hm(actS[ia + 1].time) : null) : '') + (S.here[s.id] && !isDone(s) ? '<span class="hr">📍 Here since ' + fmt(S.here[s.id].at) + '</span>' : '') + (S.left[s.id] ? '<span class="hr">' + (!isDone(s) && rides(s) ? '⏱️ Running ' + dur(Math.max(0, S.left[s.id].at - (hm(s.time) + planStay(selIdx, s)))) + ' late' : (isDone(s) ? '✓ ' + (rides(s) ? 'Arrived ' : 'Left at ') : '⏱️ Until ') + fmt(S.left[s.id].at)) + '</span>' : '') + (s.sq && !past ? '<span class="hr sq">↔ ' + dur(s.sq[1]) + ' instead of ' + dur(s.sq[0]) + '</span>' : '') + (hl ? '<span class="hr' + (hl.bad ? ' bad' : '') + '">' + (hl.bad ? '⚠️ ' : '🕒 ') + esc(hl.txt) + '</span>' : '') + (ch && !F ? '<span class="hr ch">↻ If you miss it: ' + shortDay(ch.date) + ', ' + wall(ch.time) + '</span>' : '') + xtra + (eats != null ? eats : s.eat ? '<span class="eh">🍽️ ' + s.eat.length + (s.eat.length === 1 ? ' place' : ' places') + (s.inPark ? ' to eat: ' : ' nearby: ') + esc(s.eat.map(x => (EKIND[x.kind] || [''])[0]).join(' ')) + '</span>' : '') + (s.about && !F ? '<span class="ab">' + esc(s.about) + '</span>' : '') + '</span>' + pills + '</button>';
+    if (F === 'travel' && s.route && TRANSIT[s.type] && !past && !lgR) h += legsHtml(s.route.slice(firstLine(s.route)));
+    if (lgR && !isCur) h += legsCard(s, selIdx, now);
     if (isT && ia === k - 1 && !curDone) {
-      h += doneRow(s, selIdx);
+      h += lgR ? legsCard(s, selIdx, now) : doneRow(s, selIdx);
       const pv = actS[ia - 1]; if (pv && !S.left[pv.id] && !S.left[s.id] && !S.here[s.id] && now - hm(s.time) < 45) h += '<button class="still" ' + act(() => set({ sheet: { kind: 'stop', di: selIdx, id: pv.id } })) + '>' + (rides(pv) ? 'Still on the way?' : 'Still at ' + esc(pv.title) + '?') + '</button>';
     }
     if (isNxt && canHere(s) && (curDone || now >= startOf(s) - 20)) h += '<div class="dr">' + hereBtn(s, selIdx, true) + '</div>';

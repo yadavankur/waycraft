@@ -148,6 +148,8 @@ Time zones are IANA names (`Asia/Tokyo`, `Europe/Paris`).
 ```
 A walking leg can be just `{ "mode": "walk", "text": "Walk 5 min to the bus stop.", "mins": 5 }`. `showJa` / `showEn` add a "show this at the ticket counter" card.
 
+**Steps become a checklist.** On the day, the traveller ticks off each step (On board, Got off, Done), and the time they'd get there is worked out again from the last tap. So give every step `mins`, include the walks and changes as steps of their own, and end the route at the next stop's door. Start each walk's `text` with a short first sentence ("Change to the airport line."): it's the step's name in the list.
+
 **Tickets.** On a train that sells reserved seats, a line step can also carry:
 
 | Field | What it is |
