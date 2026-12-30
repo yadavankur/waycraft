@@ -53,7 +53,7 @@ class Locator(private val ctx: Context, private val ask: () -> Unit, private val
         for (p in on) {
             try {
                 lm.getLastKnownLocation(p)?.let { if (System.currentTimeMillis() - it.time < 120_000) tell(it) }
-                lm.requestLocationUpdates(p, 8_000L, 8f, listener, Looper.getMainLooper())
+                lm.requestLocationUpdates(p, 8_000L, 0f, listener, Looper.getMainLooper())
                 running = true
             } catch (e: SecurityException) { /* approximate location only: this source isn't allowed */ }
               catch (e: IllegalArgumentException) { /* source not on this phone */ }

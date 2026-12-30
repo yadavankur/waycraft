@@ -38,7 +38,7 @@ The format is documented for AIs as much as for people. Change the doc, and ever
 - **Decide on the spot**: a choice can wait until you reach the place where the paths split. The card shows what each way brings and when you'd be home.
 - **Swap**: trade two stops that are still ahead. Swaps that miss a booking or arrive after closing aren't offered.
 - **Tickets**: say reserved or unreserved and type in the train and seats. The card shows when to get off, and the day is timed from that train.
-- **Leg by leg**: a trip with changes is ticked off one train at a time, with a countdown to where you get off.
+- **Leg by leg**: a trip with changes is ticked off one train at a time, with a countdown to where you get off. The countdown starts when the train pulls out (GPS if you have it on, or one tap), not when you board.
 - **Bonus time**: when you're early, stay longer, move the rest of the day up, or do something small nearby. Opening hours, bookings and sunsets hold their place.
 - **How far is it**: straight-line distance to the next stop from the phone's GPS, offline. Off until you switch it on, and your position never leaves the phone.
 - **Your own notes** on anything: a gate, a seat, a reminder. Tap a card to write one, long-press to read it.

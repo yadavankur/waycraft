@@ -146,6 +146,8 @@ html.hc .wxb { background: #000; border: 2px solid #000; } html.hc .wxb button {
 .lg .ac { flex-wrap: wrap; gap: 8px; align-items: center; } .lg .ac button, .lg .s { min-height: 46px; padding: 0 14px; border: 2px solid var(--line); border-radius: 999px; background: var(--paper); color: var(--ink); font: inherit; font-size: 16px; font-weight: 800; cursor: pointer; } .lg .ac .d { background: var(--green); border-color: var(--green); color: #fff; } .lg .ac .h { border-color: var(--green); color: var(--green); } .lg .s { min-height: 40px; font-size: 14px; flex: none; } .lg .sg { display: flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 700; color: var(--muted); } .lg .th { margin: 0; padding: 0 12px 10px 48px; font-size: 15px; color: var(--body); line-height: 1.4; } .lg .still { margin: 0 12px 8px; }
 .lgj { display: flex; align-items: center; gap: 10px; width: 100%; padding: 10px 12px; border: 0; background: none; color: var(--ink); font: inherit; text-align: left; cursor: pointer; } .lgj .m { gap: 1px !important; } .lgj .i { align-self: flex-start; margin-top: 2px; } .lgj .tag { font-size: 14px; font-weight: 800; color: var(--shu); } .lgj .tt { font-size: 20px; font-weight: 800; color: var(--ai); line-height: 1.3; font-variant-numeric: tabular-nums; } .lgj .was { display: inline; font-size: 15px; } .lgj .mt { font-size: 15px; font-weight: 700; color: var(--body); } .lgj .mt.bad, .lgj .warn { color: var(--shu); font-weight: 800; font-size: 15px; }
 .lg.jr .lgh { border-top: 1.5px solid var(--line-soft); border-bottom: 0; } .lg.jr ol { padding-top: 0; } .lgh > span { display: flex; align-items: center; } .lgh .pg { display: flex; flex: 1; gap: 4px; margin: 0 12px; } .pg i { flex: 1; height: 6px; border-radius: 3px; background: var(--line); } .pg i.done { background: var(--green); } .pg i.cur { background: var(--shu); }
+.goff .jn { white-space: nowrap; } .goff small { display: block; font-size: 14px !important; color: inherit !important; } .goff.wt { background: #E3EEF6; color: #14374F; } .goff.wt rt { color: inherit; }
+.lg .th { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; padding-bottom: 0; margin-bottom: 4px; } .lg .ft { display: flex; flex-wrap: wrap; gap: 0 22px; padding: 0 12px 4px; } .lg .ft button { min-height: 42px; padding: 0; border: 0; background: none; color: var(--ai); font: inherit; font-size: 15px; font-weight: 700; text-decoration: underline; cursor: pointer; }
 .still { display: block; margin: 0 16px 10px; padding: 6px 0; border: 0; background: none; color: var(--ai); font: inherit; font-size: 15px; font-weight: 700; text-decoration: underline; text-align: left; cursor: pointer; }
 .lb { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 16px 10px; padding: 12px 14px; border-radius: 14px; background: #E4F0E6; color: #123D22; } .lb > span { flex: 1; min-width: 190px; } .lb b { display: block; font-size: 16px; line-height: 1.3; } .lb small { display: block; font-size: 14px; font-weight: 600; line-height: 1.35; margin-top: 2px; }
 .lb button { min-height: 44px; padding: 6px 14px; border: 2px solid currentColor; border-radius: 12px; background: #fff; color: inherit; font: inherit; font-size: 15px; font-weight: 800; text-align: left; cursor: pointer; }
@@ -719,7 +721,7 @@ const dayLabel = n => UI.stamp === 'kanji' ? (n <= 10 ? (n === 10 ? '十' : KNUM
 const KEY = TRIP.stateKey || ('trip-state-' + (TRIP.id || 'default'));
 let saved = {};
 try { saved = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { saved = {}; }
-const S = { contacts: saved.contacts || [], tab: saved.tab || 'day', dayIdx: null, filter: '', expandPast: false, choice: saved.choice || {}, status: saved.status || {}, packed: saved.packed || {}, lang: saved.lang || Object.keys(FOOD)[0], sz: saved.sz != null ? saved.sz : (saved.hc ? 2 : 1), hc: !!saved.hc, skip: saved.skip || {}, again: saved.again || {}, wet: saved.wet || {}, notes: saved.notes || {}, mine: saved.mine || [], shop: saved.shop || {}, left: saved.left || {}, here: saved.here || {}, swap: saved.swap || {}, tix: saved.tix || {}, legs: saved.legs || {}, near: !!saved.near, early: saved.early || {}, stayOn: saved.stayOn || {}, lgOpen: {}, td: null, dcOpen: {}, okSq: saved.okSq || {}, doneOpen: {}, edit: null, np: null, q: '', find: false, peek: {}, story: null, sheet: null, show: null, toast: null, slide: '' };
+const S = { contacts: saved.contacts || [], tab: saved.tab || 'day', dayIdx: null, filter: '', expandPast: false, choice: saved.choice || {}, status: saved.status || {}, packed: saved.packed || {}, lang: saved.lang || Object.keys(FOOD)[0], sz: saved.sz != null ? saved.sz : (saved.hc ? 2 : 1), hc: !!saved.hc, skip: saved.skip || {}, again: saved.again || {}, wet: saved.wet || {}, notes: saved.notes || {}, mine: saved.mine || [], shop: saved.shop || {}, left: saved.left || {}, here: saved.here || {}, swap: saved.swap || {}, tix: saved.tix || {}, legs: saved.legs || {}, near: !!saved.near, early: saved.early || {}, stayOn: saved.stayOn || {}, lgOpen: {}, lgLt: {}, td: null, dcOpen: {}, okSq: saved.okSq || {}, doneOpen: {}, edit: null, np: null, q: '', find: false, peek: {}, story: null, sheet: null, show: null, toast: null, slide: '' };
 const persist = () => { try { localStorage.setItem(KEY, JSON.stringify({ contacts: S.contacts, tab: S.tab, choice: S.choice, status: S.status, packed: S.packed, lang: S.lang, hc: S.hc, sz: S.sz, skip: S.skip, again: S.again, wet: S.wet, notes: S.notes, mine: S.mine, shop: S.shop, left: S.left, here: S.here, swap: S.swap, tix: S.tix, legs: S.legs, near: S.near, early: S.early, stayOn: S.stayOn, okSq: S.okSq })); } catch (e) {} };
 const D = TRIP, days = D.days;
 const legMap = {}; D.flights.forEach(f => f.legs.forEach(l => { legMap[l.flight] = { f, l }; }));
@@ -844,12 +846,15 @@ function tixStep(s, st) {
 const tixNote = (s, st) => { const x = s && ticketed(st) ? tixOf(s, st) : null, o = x && x.seat && st[x.seat]; return (o && o.note) || st.note; };
 const tixBad = di => ticketTimes(planRaw(di)).miss.map(m => '<div class="lb bad" role="alert"><span><b>⚠️ ' + esc(m.s.title) + ' won’t work</b><small>' + esc(m.by.title) + ' gets you there at ' + fmt(hmOf(m.at)) + '. ' + (m.why === 'shut' ? 'It’s too close to closing.' : 'You need to be there by ' + fmt(hmOf(m.limit)) + '.') + '</small></span></div>').join('');
 /* ---------- a trip, leg by leg ----------
-   S.legs = { stopId: { n, at: { leg: minute you finished it }, on: { leg: minute you got on }, dl: { leg: minutes late }, h: [undo steps] } }.
+   S.legs = { stopId: { n, at: { leg: minute you finished it }, on: { leg: minute you got on }, mv: { leg: minute it pulled out }, dl: { leg: minutes late }, h: [undo steps] } }.
    Works for a ride stop and for the trip to a place. Until it's finished, the time you'd get there is worked out from the last tap. */
 const legsOf = s => (s.route || []).filter(x => x.mode !== 'alt');
 const splits = s => legsOf(s).some(x => x.line);
 const prog = s => { const g = S.legs[s.id]; return g && g.n === legsOf(s).length && Object.keys(g.at).length + Object.keys(g.on).length + Object.keys(g.dl).length ? g : null; };
 const isToday = s => { const d = String(s.id).split('@')[1] || (baseStop[s.id] ? days[baseStop[s.id].di].date : ''); return d === tripNow().date; };
+/* On board isn't moving yet: until it pulls out (GPS, a tap, or WAIT minutes at most) the ride is still all ahead. */
+const WAIT = 10;
+const pulled = (g, j, cur, now, o) => { const mv = (g.mv || {})[j]; if (mv != null || !cur) return mv != null ? mv : g.on[j]; if (now < g.on[j] + WAIT) { o.wait = true; return Math.max(now, g.on[j]); } return g.on[j] + WAIT; };
 function legRun(s, start) {
   const R = legsOf(s), g = prog(s) || { at: {}, on: {}, dl: {} }, now = tripNow().min, live = isToday(s) && !!prog(s), sum = n => R.slice(0, n).reduce((a, x) => a + (x.mins || 0), 0);
   const f = R.findIndex(x => x.line && (tixOf(s, x) || {}).depart), cur = R.findIndex((x, j) => g.at[j] == null), out = [];
@@ -858,11 +863,11 @@ function legRun(s, start) {
     const x = (st.line && tixOf(s, st)) || {}, o = { st, x, j, state: g.at[j] != null ? 'done' : j === cur ? 'cur' : 'next', on: g.on[j] }; let to, dep = t, exact = false;
     if (st.line) {
       const tk = x.depart ? hm(x.depart) : null, ok = tk != null && (g.on[j] != null ? g.on[j] <= tk + 10 : t <= tk + 5); // caught the train on the ticket, or a later one
-      dep = g.on[j] != null ? g.on[j] : ok ? tk : t + (j && R.slice(0, j).some(y => y.line) ? 5 : 0);
+      dep = ok ? Math.max(tk, g.on[j] != null ? g.on[j] : 0) : g.on[j] != null ? pulled(g, j, j === cur && live, now, o) : t + (j && R.slice(0, j).some(y => y.line) ? 5 : 0);
       exact = !!x.arrive && ok && !g.dl[j]; to = x.arrive && ok ? Math.max(dep, hm(x.arrive)) : dep + (st.mins || 0);
     } else to = t + (st.mins || 0);
     to += g.dl[j] || 0;
-    if (g.at[j] != null) { to = g.at[j]; exact = true; } else if (live && j === cur && to < now && now - to < 45) { to = now; exact = false; }
+    if (g.at[j] != null) { to = g.at[j]; exact = true; } else if (live && j === cur && to < now && now - to < 45) { o.over = now - to; to = now; exact = false; }
     o.from = dep; o.to = to; o.exact = exact; out.push(o); t = to;
   });
   if (!prog(s) && isToday(s)) { // nothing tapped yet: go by the clock
@@ -875,7 +880,7 @@ const legEnd = (s, start) => { const L = legRun(s, start); return L.length ? L[L
 const lf = x => { const L = S.left[x.id]; return L && L.d ? L : rides(x) && prog(x) ? { at: legEnd(x), d: 0, eta: 1 } : L; };
 function legTap(s, di, j, kind, more) {
   let L = legRun(s); const now = tripNow().min, g0 = prog(s), left = Object.assign({}, S.left), was = {};
-  const g = g0 ? { n: g0.n, t0: g0.t0, at: Object.assign({}, g0.at), on: Object.assign({}, g0.on), dl: Object.assign({}, g0.dl) } : { n: L.length, t0: null, at: {}, on: {}, dl: {} };
+  const g = g0 ? { n: g0.n, t0: g0.t0, at: Object.assign({}, g0.at), on: Object.assign({}, g0.on), mv: Object.assign({}, g0.mv), dl: Object.assign({}, g0.dl) } : { n: L.length, t0: null, at: {}, on: {}, mv: {}, dl: {} };
   if (!rides(s) && !g0) { // setting off means you've left the stop before
     const A = adjust(di).stops.filter(x => !S.skip[x.id]), pv = A[A.findIndex(x => x.id === s.id) - 1];
     if (pv && !isDone(pv)) { was[pv.id] = S.left[pv.id] || null; const gone = L.slice(0, j).reduce((a, o) => a + (o.st.mins || 0), 0) + (kind === 'off' ? L[j].st.mins || 0 : 0); left[pv.id] = { at: Math.max(Math.min(hm(pv.time), now), now - gone), d: 1, auto: 1 }; }
@@ -885,15 +890,15 @@ function legTap(s, di, j, kind, more) {
   if (kind === 'late') g.dl[j] = (g.dl[j] || 0) + more;
   else {
     let last = 0; for (let i = 0; i < j; i++) { if (g.at[i] == null) g.at[i] = Math.max(last, Math.min(now, L[i].to)); last = g.at[i]; }
-    if (kind === 'cur') { g.dl[j] = g.dl[j] || 0; for (let i = j; i < L.length; i++) { delete g.at[i]; if (i > j) { delete g.on[i]; delete g.dl[i]; } } } // "still on this one"
-    else if (kind === 'on') g.on[j] = now; else { if (L[j].st.line && g.on[j] == null) g.on[j] = Math.max(last, Math.min(now, now - (L[j].st.mins || 0))); g.at[j] = now; }
+    if (kind === 'cur') { g.dl[j] = g.dl[j] || 0; for (let i = j; i < L.length; i++) { delete g.at[i]; if (i > j) { delete g.on[i]; delete g.mv[i]; delete g.dl[i]; } } } // "still on this one"
+    else if (kind === 'on') { g.on[j] = now; delete g.mv[j]; } else if (kind === 'mv') g.mv[j] = now; else { if (L[j].st.line && g.on[j] == null) g.on[j] = Math.max(last, Math.min(now, now - (L[j].st.mins || 0))); g.at[j] = now; }
   }
   const end = kind === 'off' && j === L.length - 1; if (end && rides(s)) { was[s.id] = S.left[s.id] || null; left[s.id] = { at: now, d: 1 }; }
-  g.h = ((g0 && g0.h) || []).concat([{ g: g0 ? { n: g0.n, t0: g0.t0, at: g0.at, on: g0.on, dl: g0.dl } : null, was }]).slice(-12);
+  g.h = ((g0 && g0.h) || []).concat([{ g: g0 ? { n: g0.n, t0: g0.t0, at: g0.at, on: g0.on, mv: g0.mv, dl: g0.dl } : null, was }]).slice(-12);
   S.legs = Object.assign({}, S.legs, { [s.id]: g }); S.left = left;
   if (end && !rides(s)) { setHere(s, di); return; }
   set({ sheet: null }); const R = adjust(di), nx = L[j + 1];
-  flash(R.miss.length ? 'Something has to give. See the red box' : end ? 'Arrived' : kind === 'cur' ? 'OK, still on that step' : kind === 'on' ? 'On board. Get off at ' + L[j].st.to : R.late > 0 ? 'Later stops moved ' + dur(R.late) : kind === 'late' ? 'Still on time' : nx ? 'Next: ' + (nx.st.line || brief(nx.st.text)) : 'Done');
+  flash(R.miss.length ? 'Something has to give. See the red box' : end ? 'Arrived' : kind === 'cur' ? 'OK, still on that step' : kind === 'on' ? 'On board. Get off at ' + L[j].st.to : kind === 'mv' ? 'Counting down to ' + L[j].st.to : R.late > 0 ? 'Later stops moved ' + dur(R.late) : kind === 'late' ? 'Still on time' : nx ? 'Next: ' + (nx.st.line || brief(nx.st.text)) : 'Done');
 }
 function legUndo(s) {
   const g = S.legs[s.id], h = g && g.h && g.h[g.h.length - 1], T = Object.assign({}, S.legs), left = Object.assign({}, S.left); if (!g) return;
@@ -907,27 +912,36 @@ const brief = x => { const m = String(x || '').match(/^.*?[.!?](?= |$)/); let q 
 function legsCard(s, di, now, jr) {
   const L = legRun(s), c = L.find(o => o.state === 'cur'), g = prog(s), open = !!S.lgOpen[s.id]; if (!L.length || !c) return '';
   const name = o => o.st.line ? esc(o.st.line) + (o.x.train ? ' · ' + esc(o.x.train) : '') + ' → <b>' + esc(o.st.to) + '</b>' : esc(brief(o.st.text)), ic = o => RMODE[o.st.mode] || (o.st.line ? '🚆' : '🚶');
-  const riding = o => o.st.line && (o.on != null || (o.x.depart && now >= hm(o.x.depart) && now < o.to));
+  const riding = o => o.st.line && !o.wait && (o.on != null || (o.x.depart && now >= hm(o.x.depart) && now < o.to));
+  const late = open || !!S.lgLt[s.id];
   const row = o => {
     if (o.state === 'done') return '<li class="dn"><span class="i">✓</span><span class="m">' + name(o) + '</span><span class="t">' + (g ? '' : '~') + fmt(hmOf(o.to)) + (o.j === c.j - 1 ? '<button class="bk" ' + act(() => legTap(s, di, o.j, 'cur')) + '>Still here</button>' : '') + '</span></li>';
     const when = (o.st.line && o.x.depart && o.on == null ? fmt(hmOf(o.from)) + ' → ' : '') + about(o.to, o.exact);
     if (o.state === 'next') return '<li class="nx"><span class="i">' + ic(o) + '</span><span class="m">' + name(o) + '<small>' + when + (seatTxt(o.x) ? ' · ' + esc(seatTxt(o.x)) : '') + '</small></span>' + (o.st.line ? '<button class="s" ' + act(() => legTap(s, di, o.j, 'on')) + '>On board</button>' : '') + '</li>';
     const ja = x => x ? ' <span class="jn" lang="' + UI.lang + '">' + rbh(x) + '</span>' : '', last = o.j === L.length - 1, on = o.on != null, off = last ? (rides(s) ? '✓ Arrived' : '📍 I’m here') : o.st.line ? '✓ Got off' : '✓ Done';
-    return '<li class="cu"><span class="i">' + ic(o) + '</span><span class="m">' + (riding(o) ? '<span class="goff">🔔 ' + (o.to - now < 2 ? 'Nearly there: ' : 'Get off in ' + (o.exact ? '' : 'about ') + dur(o.to - now) + ': ') + esc(o.st.to) + '</span>' : '') + (o.st.line ? '<b class="l">' + esc(o.st.line) + ja(o.st.lineJa) + '</b>' + (o.x.train ? '<span>' + esc(o.x.train) + '</span>' : '') + (o.st.toward ? '<span>Towards ' + esc(o.st.toward) + ja(o.st.towardJa) + '</span>' : '') + '<span>Get off at <b>' + esc(o.st.to) + '</b>' + ja(o.st.toJa) + '</span>' : '<b class="l">' + esc(o.st.text || '') + '</b>') + (seatTxt(o.x) ? '<span>🎟️ ' + esc(seatTxt(o.x)) + '</span>' : '')
-      + '<small>' + when + (g && g.dl[o.j] ? ' · ' + dur(g.dl[o.j]) + ' late' : '') + '</small></span></li><li class="ac">' + (o.st.line && !on ? '<button class="d" ' + act(() => legTap(s, di, o.j, 'on')) + '>🚆 On board</button><button class="h" ' : '<button class="d" ') + act(() => legTap(s, di, o.j, 'off')) + '>' + off + '</button><span class="sg"><span>Late</span>' + [10, 20, 30].map(m => '<button ' + act(() => legTap(s, di, o.j, 'late', m)) + ' aria-label="' + m + ' minutes late">+' + m + '</button>').join('') + '</span></li>';
+    // Once you're on, only where to get off matters. The rest is one tap away.
+    const aboard = riding(o) || o.wait, gps = S.near && LOC, mins = dur(Math.max(1, Math.round(o.to - now)));
+    const pill = o.wait ? '<span class="goff wt">⏳ ' + mins + ' to <b>' + esc(o.st.to) + '</b>' + ja(o.st.toJa) + '<small>Counts down once it’s moving</small></span>'
+      : riding(o) ? '<span class="goff">🔔 ' + (o.over >= 2 ? 'Should be there by now: ' : o.to - now < 2 ? 'Nearly there: ' : 'Get off in ' + (o.exact ? '' : 'about ') + mins + ': ') + esc(o.st.to) + ja(o.st.toJa) + (o.over >= 2 ? '<small>Check the station signs</small>' : '') + '</span>' : '';
+    const full = !aboard || open, tm = o.wait || o.over >= 2 ? '' : when;
+    return '<li class="cu"><span class="i">' + ic(o) + '</span><span class="m">' + pill + (!full ? '' : o.st.line ? '<b class="l">' + esc(o.st.line) + ja(o.st.lineJa) + '</b>' + (o.x.train ? '<span>' + esc(o.x.train) + '</span>' : '') + (o.st.toward ? '<span>Towards ' + esc(o.st.toward) + ja(o.st.towardJa) + '</span>' : '') + (aboard ? '' : '<span>Get off at <b>' + esc(o.st.to) + '</b>' + ja(o.st.toJa) + '</span>') : '<b class="l">' + esc(o.st.text || '') + '</b>') + (seatTxt(o.x) ? '<span>🎟️ ' + esc(seatTxt(o.x)) + '</span>' : '')
+      + (full && tm || (g && g.dl[o.j]) ? '<small>' + (full ? tm : '') + (g && g.dl[o.j] ? (full && tm ? ' · ' : '') + dur(g.dl[o.j]) + ' late' : '') + '</small>' : '') + '</span></li><li class="ac">' + (o.st.line && !on ? '<button class="d" ' + act(() => legTap(s, di, o.j, 'on')) + '>🚆 On board</button><button class="h" ' : o.wait && !gps ? '<button class="d" ' + act(() => legTap(s, di, o.j, 'mv')) + '>▶ It’s moving</button><button class="h" ' : '<button class="d" ') + act(() => legTap(s, di, o.j, 'off')) + '>' + off + '</button>'
+      + (late ? '<span class="sg"><span>Late</span>' + [10, 20, 30].map(m => '<button ' + act(() => legTap(s, di, o.j, 'late', m)) + ' aria-label="' + m + ' minutes late">+' + m + '</button>').join('') + '</span>' : '') + '</li>';
   };
   const nx = L[c.j + 1], end = L[L.length - 1];
   let hd = '';
   if (jr) {
     const t = s.travel, m = MODE[t.mode] || ['➡️', ''], leave = hm(s.time) - t.minutes - (t.bufferMinutes || 0), going = !!g || now >= leave, d = Math.round(hm(s.time) - end.to);
-    const there = 'There ' + about(end.to, end.exact), sp = d >= 2 ? dur(d) + ' to spare' : d <= -2 ? dur(-d) + ' after the plan' : 'on time';
+    const rest = Math.round(end.to - c.to), there = c.wait ? 'There ' + dur(Math.max(1, Math.round(end.to - now))) + ' after it leaves' : c.over >= 2 ? (rest > 0 && c.st.line ? 'There ' + dur(rest) + ' after ' + esc(c.st.to) : 'Should be there by now') : 'There ' + about(end.to, end.exact), sp = c.over >= 2 ? '' : d >= 2 ? dur(d) + ' to spare' : d <= -2 ? dur(-d) + ' after the plan' : 'on time';
     const old = s.planLeave != null && s.planLeave !== leave ? '<s class="was">' + fmt(s.planLeave) + '</s> ' : '';
-    hd = '<button class="lgj"' + dn(goKey(s)) + ' ' + act(() => set({ sheet: { kind: 'travel', di: di, id: s.id } })) + '><span class="i">' + m[0] + '</span><span class="m"><span class="tag">' + (going ? 'On the way' : 'Leave in ' + dur(leave - now)) + '</span>'
-      + '<span class="tt">' + nm(goKey(s)) + (going ? there : 'Leave ' + old + fmt(leave)) + '</span><span class="mt' + (d <= -2 ? ' bad' : '') + '">' + (going ? '' : there + ' · ') + sp + (t.guess ? ' · a guess' : '') + '</span>'
+    hd = '<button class="lgj"' + dn(goKey(s)) + ' ' + act(() => set({ sheet: { kind: 'travel', di: di, id: s.id } })) + '><span class="i">' + m[0] + '</span><span class="m">' + (going ? '' : '<span class="tag">Leave in ' + dur(leave - now) + '</span>')
+      + '<span class="tt">' + nm(goKey(s)) + (going ? there : 'Leave ' + old + fmt(leave)) + '</span><span class="mt' + (d <= -2 ? ' bad' : '') + '">' + [going ? '' : there, sp, nearTxt(s), t.guess ? 'a guess' : ''].filter(Boolean).join(' · ') + '</span>'
       + (s.warn ? '<span class="warn">⚠️ ' + esc(s.warn) + '</span>' : '') + '</span>' + icon('ChevronRight', 20) + '</button>';
   }
   return '<div class="lg' + (jr ? ' jr' : '') + '">' + hd + (L.length > 1 ? '<button class="lgh" aria-expanded="' + open + '" ' + act(() => { S.lgOpen = Object.assign({}, S.lgOpen, { [s.id]: !open }); render(); }) + '><span>Step ' + (c.j + 1) + ' of ' + L.length + (jr ? '<span class="pg" aria-hidden="true">' + L.map(o => '<i class="' + o.state + '"></i>').join('') + '</span>' : '<small>There ' + about(end.to, end.exact) + '</small>') + '</span>' + icon(open ? 'ChevronUp' : 'ChevronDown', 22) + '</button>' : '')
-    + '<ol>' + (open ? L.map(row).join('') : row(c)) + '</ol>' + (!open && nx ? '<p class="th">Then ' + ic(nx) + ' ' + name(nx) + '</p>' : '') + (g ? '<button class="still" ' + act(() => legUndo(s)) + '>↩ Undo last tap</button>' : '') + '</div>';
+    + '<ol>' + (open ? L.map(row).join('') : row(c)) + '</ol>' + (!open && nx ? '<p class="th">Then ' + ic(nx) + ' ' + name(nx) + '</p>' : '')
+    + '<div class="ft">' + (g ? '<button ' + act(() => legUndo(s)) + '>↩ Undo</button>' : '') + (late ? '' : '<button ' + act(() => { S.lgLt = Object.assign({}, S.lgLt, { [s.id]: true }); render(); }) + '>Late?</button>')
+    + (jr && spot(s) ? '<button ' + act(() => nearOn(!S.near)) + '>📏 ' + (S.near ? 'Distance off' : 'How far?') + '</button>' : '') + '</div></div>';
 }
 /* ---------- swapping two stops ----------
    S.swap = { date: [[idA, idB], ...] }. The two trade places and the times from there on are worked out again.
@@ -1039,7 +1053,7 @@ function swapSheet(di, id) {
 function decideCard(di, first, isT, now, isPast) {
   const d = days[di], c = d.choice, sel = choiceSel(d), made = !!S.choice[d.date], ids = [].concat(...c.options.map(o => o.stops.map(s => s.id))), start = x => hm(x.time) - (x.travel ? x.travel.minutes + (x.travel.bufferMinutes || 0) : 0);
   const view = c.options.map(o => pretend({ choice: Object.assign({}, S.choice, { [d.date]: o.key }) }, () => { const R = adjust(di), L = R.stops.filter(x => !S.skip[x.id]), own = L.filter(x => o.stops.some(y => y.id === x.id)); return { o, own, miss: R.miss.filter(m => own.some(x => x.id === m.id)), end: L[L.length - 1], go: own.length ? start(own[0]) : 1439 }; }));
-  const by = Math.min(...view.map(v => v.go)), locked = isPast || ids.some(id => S.left[id] || S.here[id]) || (isT && now >= hm(first.time)), cur = view.find(v => v.o.key === sel) || view[0];
+  const by = Math.min(...view.map(v => v.go)), locked = isPast || ids.some(id => S.left[id] || S.here[id] || S.legs[id]) || (isT && now >= hm(first.time)), cur = view.find(v => v.o.key === sel) || view[0];
   const open = !locked && (S.dcOpen[d.date] !== undefined ? S.dcOpen[d.date] : isT && !made && now >= by - 30), where = (baseStop[c.at] || { s: {} }).s.title;
   if (locked) return '<div class="dc shut"><span>🔀 ' + (cur.o.emoji || '') + ' ' + esc(cur.o.label) + '</span></div>';
   const head = '<button class="dch" aria-expanded="' + open + '" ' + act(() => { S.dcOpen[d.date] = !open; render(); }) + '><span><b>🔀 ' + (made ? 'Your pick: ' + (cur.o.emoji || '') + ' ' + esc(cur.o.label) : 'Decide by ' + fmt(hmOf(by))) + '</b><small>' + (made ? 'You can still change until you leave' : esc(c.prompt) + (where ? ' · at ' + esc(where) : '')) + '</small></span>' + icon(open ? 'ChevronUp' : 'ChevronDown', 22) + '</button>';
@@ -1188,8 +1202,8 @@ const metres = m => m < 1000 ? Math.max(10, Math.round(m / 10) * 10) + ' m' : (m
 window.__loc = (la, lo, acc, at) => {
   const n = { p: [la, lo], acc: acc || 50, at: at || Date.now() };
   if (LOC && n.acc > LOC.acc * 2 && n.at - LOC.at < 30000) return; // a rough fix right after a good one
-  const moved = !LOC || kmBetween(LOC.p, n.p) > .008; LOC = n; locErr = '';
-  if (S.tab === 'day' && !S.sheet && !S.show && !S.story && !S.exp && !S.find && !S.sos && (moved || Date.now() - locDrawn > 30000)) { locDrawn = Date.now(); render(); }
+  const moved = !LOC || kmBetween(LOC.p, n.p) > .008; LOC = n; locErr = ''; const off = noticeMove();
+  if (S.tab === 'day' && !S.sheet && !S.show && !S.story && !S.exp && !S.find && !S.sos && (off || moved || Date.now() - locDrawn > 30000)) { locDrawn = Date.now(); render(); }
 };
 window.__locErr = e => { locErr = e; if (e === 'denied') S.near = false; persist(); render(); };
 function locate(on) {
@@ -1206,14 +1220,28 @@ function heading(actS, k) {
   for (const x of actS.slice(k, k + 2)) if (spot(x) && !x.inPark) return x; else if (!rides(x)) return null;
   return null;
 }
-function nearBox(di, actS, k) {
+const nearOn = on => { S.near = on; locate(on); set({}); };
+const nearTxt = s => { const g = S.near && spot(s); return !g ? '' : LOC && Date.now() - LOC.at <= 180000 ? metres(kmBetween(LOC.p, g) * 1000) + ' away' : locErr === 'off' ? 'turn on location' : locErr === 'none' ? '' : 'finding you…'; };
+/* With location on, the phone notices the train pulling out: well away from where you got on, further than you'd walk along the train. */
+let still = null;
+function noticeMove() {
+  const T = tripNow(), di = days.findIndex(d => d.date === T.date), s = di < 0 ? null : stopsOf(di).find(x => prog(x) && legRun(x).some(o => o.wait)); if (!s) { still = null; return false; }
+  const j = legRun(s).find(o => o.wait).j, g = S.legs[s.id], id = s.id + ':' + j + ':' + g.on[j]; if (LOC.acc > 120) return false;
+  if (!still || still.id !== id) { still = { id, p: LOC.p, acc: LOC.acc, min: T.min }; return false; }
+  const km = kmBetween(still.p, LOC.p); if (km * 1000 < 250 + still.acc + LOC.acc) { still.min = T.min; return false; }
+  S.legs = Object.assign({}, S.legs, { [s.id]: Object.assign({}, g, { mv: Object.assign({}, g.mv, { [j]: Math.max(g.on[j], still.min, Math.round(T.min - km / .6)) }) }) }); still = null; persist(); return true;
+}
+function nearBox(di, actS, k, shown) {
   const s = heading(actS, k); if (!s) return '';
-  const name = esc(s.title.replace(/ \(.*\)$/, '')), off = '<button ' + act(() => { set({ near: false }); locate(false); }) + '>Off</button>';
-  if (!S.near) return (locErr === 'denied' ? '<p class="fnone">Location is blocked. Allow it for this app in the phone’s settings.</p>' : '') + '<button class="still far" ' + act(() => { S.near = true; locate(true); set({}); }) + '>📏 How far is ' + name + '?</button>';
+  const name = esc(s.title.replace(/ \(.*\)$/, '')), off = '<button ' + act(() => nearOn(false)) + '>Off</button>';
+  const train = actS.slice(Math.max(0, k - 1), actS.indexOf(s) + 1).some(x => prog(x) && !isDone(x) && legRun(x).some(o => o.st.line && o.state !== 'done'));
+  if (shown === s.id && (!S.near || !LOC || train)) return locErr === 'denied' ? '<p class="fnone">Location is blocked. Allow it for this app in the phone’s settings.</p>' : '';
+  if (!S.near) return (locErr === 'denied' ? '<p class="fnone">Location is blocked. Allow it for this app in the phone’s settings.</p>' : '') + '<button class="still far" ' + act(() => nearOn(true)) + '>📏 How far is ' + name + '?</button>';
   if (!LOC || Date.now() - LOC.at > 180000) return '<div class="lb loc"><span><b>📏 ' + (locErr === 'off' ? 'Turn on location on your phone' : locErr === 'none' ? 'Location doesn’t work here' : 'Finding you…') + '</b></span>' + off + '</div>';
   const g = spot(s), m = kmBetween(LOC.p, g) * 1000, r = Math.max(s.radius || 100, Math.min(LOC.acc, 150)), w = Math.ceil(m / 1000 * 1.3 / 4.5 * 60);
-  if (m <= r && canHere(s) && !S.here[s.id]) return '<div class="lb loc"><span><b>📍 You look like you’re at ' + name + '</b><small>' + metres(m) + ' away</small></span><button class="go" ' + act(() => setHere(s, di)) + '>I’m here</button>' + off + '</div>';
-  return '<div class="lb loc"><span><b>📏 ' + metres(m) + ' to ' + name + '</b><small>Straight line, ' + dirOf(LOC.p, g) + (m <= 3000 ? '. About ' + w + ' min on foot' : '') + (LOC.acc > 120 ? '. Rough position' : '') + '</small></span>' + off + '</div>';
+  if (!train && m <= r && canHere(s) && !S.here[s.id]) return '<div class="lb loc"><span><b>📍 You look like you’re at ' + name + '</b><small>' + metres(m) + ' away</small></span><button class="go" ' + act(() => setHere(s, di)) + '>I’m here</button>' + off + '</div>';
+  if (shown === s.id) return '';
+  return '<div class="lb loc"><span><b>📏 ' + metres(m) + ' to ' + name + '</b><small>Straight line, ' + dirOf(LOC.p, g) + (m <= 3000 && !train ? '. About ' + w + ' min on foot' : '') + (LOC.acc > 120 ? '. Rough position' : '') + '</small></span>' + off + '</div>';
 }
 
 /* ---------- rain forecast (Open-Meteo, no key) ----------
@@ -1432,7 +1460,7 @@ function viewDay() {
   let split = !!(day.choice && day.choice.at);
   if (isT && gone > 0) h += '<button class="collapsed" ' + act(() => set({ expandPast: !S.expandPast })) + '><span>' + (S.expandPast ? 'Hide earlier' : 'Earlier today') + '</span><span class="emos">' + (S.expandPast ? '' : actS.slice(0, gone).map(s => s.emoji || EMO[s.type] || '📍').join(' ')) + '</span>' + icon(S.expandPast ? 'ChevronUp' : 'ChevronDown', 22) + '</button>';
   if (isT && actS.length && (k === 0 || (curDone && !S.expandPast))) h += '<div class="nowline"><span>' + fmt(now) + '</span><span></span></div>';
-  if (isT && !F) h += nearBox(selIdx, actS, k);
+  const nearAt = h.length; let jrId = null;
   let lastSlot = null, inSec = false, lastSec = null;
   h += '<div class="secs">';
   const startOf = x => hm(x.time) - (x.travel ? x.travel.minutes + (x.travel.bufferMinutes || 0) : 0);
@@ -1465,7 +1493,8 @@ function viewDay() {
     const after = actS.slice(ia + 1).some(x => S.left[x.id] || S.here[x.id] || prog(x)); // already further on
     const lgR = !after && isT && rides(s) && splits(s) && !isDone(s) && F !== 'food' && ((isCur && !curDone) || prog(s) || (isNxt && now >= hm(s.time) - 20));
     const lgP = isT && !rides(s) && hasLeave && splits(s) && !S.here[s.id] && !isDone(s) && F !== 'food' && (prog(s) || ((isNxt || isCur) && now >= startOf(s) - 20 && now < hm(s.time) + 45));
-    h += (lgP && !after && legsCard(s, selIdx, now, true)) || (hasLeave && bigLeave ? travelRow(s, selIdx, past, isT, now) : '');
+    const tile = lgP && !after ? legsCard(s, selIdx, now, true) : ''; if (tile) jrId = s.id;
+    h += tile || (hasLeave && bigLeave ? travelRow(s, selIdx, past, isT, now) : '');
     if (F === 'travel' && s.route && !arrived && !lgR && !lgP) h += legsHtml(TRANSIT[s.type] ? s.route.slice(0, firstLine(s.route)) : s.route);
     const e = entityOf(s), ahead = e.status === 'tbd' && !past;
     const cls = ['stop' + sc, TRANSIT[s.type] ? 'trv-stop' : '', slotStart ? 'slot-start' : '', past ? 'past' : '', next ? 'next' : '', s.type === 'checkout' ? 'checkout' : '', s.type === 'layover' ? 'layover' : '', ahead ? 'ahead' : ''].join(' ');
@@ -1494,6 +1523,7 @@ function viewDay() {
   });
   if (inSec) h += '</div>';
   h += '</div>';
+  if (isT && !F) h = h.slice(0, nearAt) + nearBox(selIdx, actS, k, jrId) + h.slice(nearAt); // last, once it's known which journey is open
   const n = day.night || {};
 
   const nd = days[selIdx + 1];
