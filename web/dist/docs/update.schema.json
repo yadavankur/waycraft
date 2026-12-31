@@ -227,6 +227,10 @@
        }
       },
       "additionalProperties": false
+     },
+     "base": {
+      "type": "string",
+      "description": "Where you're staying that day, in a word or two (\"Hoi An\"). Groups the date strip on trips longer than 8 days. Without it, the stay's area is used."
      }
     },
     "additionalProperties": false

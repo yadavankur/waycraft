@@ -1,5 +1,6 @@
 <resources>
     <string name="app_name">Waycraft</string>
+    <string name="widget_name">Waycraft · next up</string>
     <string name="channel_name">Trip reminders</string>
     <string name="channel_desc">Leave times, wake-up times and timed slots from your trip</string>
     <string name="widget_desc">Next stop, when to leave, and tomorrow’s wake-up</string>

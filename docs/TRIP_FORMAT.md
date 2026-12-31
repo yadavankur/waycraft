@@ -91,6 +91,7 @@ Arriving, changing hotel and leaving are planned around the luggage, not the sig
 | `date` | `YYYY-MM-DD`, required |
 | `title` | Short theme of the day, required |
 | `titleJa` | Title in local script (optional) |
+| `base` | Where you're staying that day, in a word or two (optional). Groups the dates on trips longer than 8 days. Left out, the stay's `area` is used |
 | `emoji` | One emoji shown in the date strip |
 | `tz` | Time zone for this day if different from `ui.timezone` (travel days) |
 | `alerts` | `type: "alarm"` = wake-up (becomes "Tomorrow, get up at…"). Any other `type` (e.g. `"leave"`) = a reminder 10 min before `time` |
