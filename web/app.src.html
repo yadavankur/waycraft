@@ -131,6 +131,7 @@ html.hc .wxb { background: #000; border: 2px solid #000; } html.hc .wxb button {
 .stop .hr.sq { color: var(--ai); }
 .dr { display: flex; align-items: center; gap: 8px; padding: 4px 16px 10px; flex-wrap: wrap; } .dr span { font-size: 14px; font-weight: 700; color: var(--muted); margin-left: 4px; }
 .dr button { min-height: 44px; min-width: 50px; padding: 0 12px; border: 2px solid var(--line); border-radius: 999px; background: var(--paper); color: var(--ink); font: inherit; font-size: 16px; font-weight: 800; cursor: pointer; } .dr .d { background: var(--green); border-color: var(--green); color: #fff; padding: 0 18px; }
+.dr.hin { background: var(--shu-soft); padding: 0 16px 12px; } .dr .aw { color: var(--ink); font-size: 15px; } .dr .lk { border: 0; background: none; padding: 0 6px; color: var(--ai); font-size: 15px; text-decoration: underline; }
 .dr .sg { display: flex; align-items: center; gap: 6px; margin-left: 0; } .dr .h { border-color: var(--green); color: var(--green); }
 .dc { margin: 6px 12px; border: 2px solid var(--ai-2); border-radius: 16px; background: var(--paper); overflow: hidden; } .dc.shut { border: 0; background: none; padding: 4px 8px; font-size: 15px; font-weight: 700; color: var(--muted); }
 .dch { display: flex; align-items: center; gap: 8px; width: 100%; min-height: 48px; padding: 8px 14px; border: 0; background: none; color: var(--ink); font: inherit; text-align: left; cursor: pointer; } .dch > span { flex: 1; } .dch b { display: block; font-size: 17px; } .dch small { display: block; font-size: 14px; color: var(--muted); line-height: 1.35; }
@@ -223,8 +224,8 @@ html.hc .wxb { background: #000; border: 2px solid #000; } html.hc .wxb button {
 .pill.booked { background: var(--green-soft); color: var(--green); }
 .pill.ahead { background: var(--shu); color: #fff; }
 .nowline { display: flex; align-items: center; padding: 4px 0 4px 14px; }
-.nowline span:first-child { background: var(--shu); color: #fff; font-size: 14px; font-weight: 800; padding: 3px 10px; border-radius: 999px; font-variant-numeric: tabular-nums; }
-.nowline span:last-child { flex: 1; height: 2.5px; background: var(--shu); }
+.nowline .nt { background: var(--shu); color: #fff; font-size: 14px; font-weight: 800; padding: 3px 10px; border-radius: 999px; font-variant-numeric: tabular-nums; }
+.nowline .nn { padding: 0 10px; font-size: 15px; font-weight: 800; color: var(--shu); } .nowline .nl { flex: 1; height: 2.5px; background: var(--shu); }
 .collapsed { display: flex; align-items: center; gap: 10px; width: 100%; border: 0; border-top: 1.5px solid var(--line-soft); background: #EDE5D4; padding: 12px 20px; cursor: pointer; text-align: left; font-weight: 700; color: var(--body); }
 .collapsed .emos { flex: 1; white-space: nowrap; overflow: hidden; letter-spacing: 2px; }
 
@@ -921,8 +922,9 @@ function legsCard(s, di, now, jr) {
     const ja = x => x ? ' <span class="jn" lang="' + UI.lang + '">' + rbh(x) + '</span>' : '', last = o.j === L.length - 1, on = o.on != null, off = last ? (rides(s) ? '✓ Arrived' : '📍 I’m here') : o.st.line ? '✓ Got off' : '✓ Done';
     // Once you're on, only where to get off matters. The rest is one tap away.
     const aboard = riding(o) || o.wait, gps = S.near && LOC, mins = dur(Math.max(1, Math.round(o.to - now)));
+    const mv = g && (g.mv || {})[o.j], from = !g || o.on == null || o.exact ? '' : mv != null ? 'Counted from ' + fmt(hmOf(mv)) + ', when it left' : 'A guess, from your ' + fmt(hmOf(o.on)) + ' tap';
     const pill = o.wait ? '<span class="goff wt">⏳ ' + mins + ' to <b>' + esc(o.st.to) + '</b>' + ja(o.st.toJa) + '<small>Counts down once it’s moving</small></span>'
-      : riding(o) ? '<span class="goff">🔔 ' + (o.over >= 2 ? 'Should be there by now: ' : o.to - now < 2 ? 'Nearly there: ' : 'Get off in ' + (o.exact ? '' : 'about ') + mins + ': ') + esc(o.st.to) + ja(o.st.toJa) + (o.over >= 2 ? '<small>Check the station signs</small>' : '') + '</span>' : '';
+      : riding(o) ? '<span class="goff">🔔 ' + (o.over >= 2 ? 'Should be there by now: ' : o.to - now < 2 ? 'Nearly there: ' : 'Get off in ' + (o.exact ? '' : 'about ') + mins + ': ') + esc(o.st.to) + ja(o.st.toJa) + (o.over >= 2 ? '<small>Check the station signs</small>' : from ? '<small>' + from + '</small>' : '') + '</span>' : '';
     const full = !aboard || open, tm = o.wait || o.over >= 2 ? '' : when;
     return '<li class="cu"><span class="i">' + ic(o) + '</span><span class="m">' + pill + (!full ? '' : o.st.line ? '<b class="l">' + esc(o.st.line) + ja(o.st.lineJa) + '</b>' + (o.x.train ? '<span>' + esc(o.x.train) + '</span>' : '') + (o.st.toward ? '<span>Towards ' + esc(o.st.toward) + ja(o.st.towardJa) + '</span>' : '') + (aboard ? '' : '<span>Get off at <b>' + esc(o.st.to) + '</b>' + ja(o.st.toJa) + '</span>') : '<b class="l">' + esc(o.st.text || '') + '</b>') + (seatTxt(o.x) ? '<span>🎟️ ' + esc(seatTxt(o.x)) + '</span>' : '')
       + (full && tm || (g && g.dl[o.j]) ? '<small>' + (full ? tm : '') + (g && g.dl[o.j] ? (full && tm ? ' · ' : '') + dur(g.dl[o.j]) + ' late' : '') + '</small>' : '') + '</span></li><li class="ac">' + (o.st.line && !on ? '<button class="d" ' + act(() => legTap(s, di, o.j, 'on')) + '>🚆 On board</button><button class="h" ' : o.wait && !gps ? '<button class="d" ' + act(() => legTap(s, di, o.j, 'mv')) + '>▶ It’s moving</button><button class="h" ' : '<button class="d" ') + act(() => legTap(s, di, o.j, 'off')) + '>' + off + '</button>'
@@ -940,7 +942,7 @@ function legsCard(s, di, now, jr) {
   }
   return '<div class="lg' + (jr ? ' jr' : '') + '">' + hd + (L.length > 1 ? '<button class="lgh" aria-expanded="' + open + '" ' + act(() => { S.lgOpen = Object.assign({}, S.lgOpen, { [s.id]: !open }); render(); }) + '><span>Step ' + (c.j + 1) + ' of ' + L.length + (jr ? '<span class="pg" aria-hidden="true">' + L.map(o => '<i class="' + o.state + '"></i>').join('') + '</span>' : '<small>There ' + about(end.to, end.exact) + '</small>') + '</span>' + icon(open ? 'ChevronUp' : 'ChevronDown', 22) + '</button>' : '')
     + '<ol>' + (open ? L.map(row).join('') : row(c)) + '</ol>' + (!open && nx ? '<p class="th">Then ' + ic(nx) + ' ' + name(nx) + '</p>' : '')
-    + '<div class="ft">' + (g ? '<button ' + act(() => legUndo(s)) + '>↩ Undo</button>' : '') + (late ? '' : '<button ' + act(() => { S.lgLt = Object.assign({}, S.lgLt, { [s.id]: true }); render(); }) + '>Late?</button>')
+    + '<div class="ft">' + (g ? '<button ' + act(() => legUndo(s)) + '>↩ Undo</button>' : '') + (open ? '' : '<button aria-expanded="' + late + '" ' + act(() => { S.lgLt = Object.assign({}, S.lgLt, { [s.id]: !late }); render(); }) + '>' + (late ? 'Hide late' : 'Late?') + '</button>')
     + (jr && spot(s) ? '<button ' + act(() => nearOn(!S.near)) + '>📏 ' + (S.near ? 'Distance off' : 'How far?') + '</button>' : '') + '</div></div>';
 }
 /* ---------- swapping two stops ----------
@@ -1231,17 +1233,25 @@ function noticeMove() {
   const km = kmBetween(still.p, LOC.p); if (km * 1000 < 250 + still.acc + LOC.acc) { still.min = T.min; return false; }
   S.legs = Object.assign({}, S.legs, { [s.id]: Object.assign({}, g, { mv: Object.assign({}, g.mv, { [j]: Math.max(g.on[j], still.min, Math.round(T.min - km / .6)) }) }) }); still = null; persist(); return true;
 }
-function nearBox(di, actS, k, shown) {
+const onRide = (actS, k, s) => actS.slice(Math.max(0, k - 1), actS.indexOf(s) + 1).some(x => prog(x) && !isDone(x) && legRun(x).some(o => o.st.line && o.state !== 'done'));
+const awayTxt = (s, train) => { const m = LOC && Date.now() - LOC.at <= 180000 ? kmBetween(LOC.p, spot(s)) * 1000 : null; return nearTxt(s) + (m != null && m > 150 && m <= 3000 && !train ? ', ' + Math.ceil(m / 1000 * 1.3 / 4.5 * 60) + ' min on foot' : ''); };
+/* Booking notes without the sentences the stop's own note already covers. Anything with a number or a "not" the note lacks stays. */
+function unsaid(txt, note) {
+  if (!txt || !note) return txt; const words = x => x.toLowerCase().replace(/['’"]/g, '').match(/[\p{L}\p{N}][\p{L}\p{N}:.,-]*/gu) || [], tidy = w => w.replace(/[.,:-]+$/, ''), has = new Set(words(note).map(tidy));
+  return txt.split(/(?<=[.!?])\s+/).filter(x => { const w = words(x).map(tidy); return !w.length || w.some(y => (/\d/.test(y) || /^(no|not|never|dont|cant|closed)$/.test(y)) && !has.has(y)) || w.filter(y => has.has(y)).length / w.length < .6; }).join(' ');
+}
+function nearBox(di, actS, k, shown, inCard) {
   const s = heading(actS, k); if (!s) return '';
   const name = esc(s.title.replace(/ \(.*\)$/, '')), off = '<button ' + act(() => nearOn(false)) + '>Off</button>';
-  const train = actS.slice(Math.max(0, k - 1), actS.indexOf(s) + 1).some(x => prog(x) && !isDone(x) && legRun(x).some(o => o.st.line && o.state !== 'done'));
-  if (shown === s.id && (!S.near || !LOC || train)) return locErr === 'denied' ? '<p class="fnone">Location is blocked. Allow it for this app in the phone’s settings.</p>' : '';
-  if (!S.near) return (locErr === 'denied' ? '<p class="fnone">Location is blocked. Allow it for this app in the phone’s settings.</p>' : '') + '<button class="still far" ' + act(() => nearOn(true)) + '>📏 How far is ' + name + '?</button>';
+  const train = onRide(actS, k, s), denied = locErr === 'denied' ? '<p class="fnone">Location is blocked. Allow it for this app in the phone’s settings.</p>' : '';
+  if (train || inCard === s.id) return denied; // the tile or the card has it
+  if (shown === s.id && (!S.near || !LOC)) return denied;
+  if (!S.near) return denied + '<button class="still far" ' + act(() => nearOn(true)) + '>📏 How far is ' + name + '?</button>';
   if (!LOC || Date.now() - LOC.at > 180000) return '<div class="lb loc"><span><b>📏 ' + (locErr === 'off' ? 'Turn on location on your phone' : locErr === 'none' ? 'Location doesn’t work here' : 'Finding you…') + '</b></span>' + off + '</div>';
   const g = spot(s), m = kmBetween(LOC.p, g) * 1000, r = Math.max(s.radius || 100, Math.min(LOC.acc, 150)), w = Math.ceil(m / 1000 * 1.3 / 4.5 * 60);
-  if (!train && m <= r && canHere(s) && !S.here[s.id]) return '<div class="lb loc"><span><b>📍 You look like you’re at ' + name + '</b><small>' + metres(m) + ' away</small></span><button class="go" ' + act(() => setHere(s, di)) + '>I’m here</button>' + off + '</div>';
+  if (m <= r && canHere(s) && !S.here[s.id]) return '<div class="lb loc"><span><b>📍 You look like you’re at ' + name + '</b><small>' + metres(m) + ' away</small></span><button class="go" ' + act(() => setHere(s, di)) + '>I’m here</button>' + off + '</div>';
   if (shown === s.id) return '';
-  return '<div class="lb loc"><span><b>📏 ' + metres(m) + ' to ' + name + '</b><small>Straight line, ' + dirOf(LOC.p, g) + (m <= 3000 && !train ? '. About ' + w + ' min on foot' : '') + (LOC.acc > 120 ? '. Rough position' : '') + '</small></span>' + off + '</div>';
+  return '<div class="lb loc"><span><b>📏 ' + metres(m) + ' to ' + name + '</b><small>Straight line, ' + dirOf(LOC.p, g) + (m <= 3000 ? '. About ' + w + ' min on foot' : '') + (LOC.acc > 120 ? '. Rough position' : '') + '</small></span>' + off + '</div>';
 }
 
 /* ---------- rain forecast (Open-Meteo, no key) ----------
@@ -1459,8 +1469,10 @@ function viewDay() {
   h += tixBad(selIdx) + swapBar(selIdx) + earlyBar(selIdx) + lateBox(selIdx, isT, now);
   let split = !!(day.choice && day.choice.at);
   if (isT && gone > 0) h += '<button class="collapsed" ' + act(() => set({ expandPast: !S.expandPast })) + '><span>' + (S.expandPast ? 'Hide earlier' : 'Earlier today') + '</span><span class="emos">' + (S.expandPast ? '' : actS.slice(0, gone).map(s => s.emoji || EMO[s.type] || '📍').join(' ')) + '</span>' + icon(S.expandPast ? 'ChevronUp' : 'ChevronDown', 22) + '</button>';
-  if (isT && actS.length && (k === 0 || (curDone && !S.expandPast))) h += '<div class="nowline"><span>' + fmt(now) + '</span><span></span></div>';
-  const nearAt = h.length; let jrId = null;
+  const nxS = isT ? actS[k] : null, nxGo = nxS && !(nxS.travel && now >= hm(nxS.time) - nxS.travel.minutes - (nxS.travel.bufferMinutes || 0));
+  const nowLine = '<div class="nowline"><span class="nt">' + fmt(now) + '</span>' + (nxGo ? '<span class="nn">Next in ' + dur(hm(nxS.time) - now) + '</span>' : '') + '<span class="nl"></span></div>';
+  if (isT && actS.length && (k === 0 || (curDone && !S.expandPast))) h += nowLine;
+  const nearAt = h.length; let jrId = null, hereId = null;
   let lastSlot = null, inSec = false, lastSec = null;
   h += '<div class="secs">';
   const startOf = x => hm(x.time) - (x.travel ? x.travel.minutes + (x.travel.bufferMinutes || 0) : 0);
@@ -1506,24 +1518,24 @@ function viewDay() {
     if (!full) {
       h += '<button class="thin' + (past ? ' past' : '') + '" data-s="' + esc(s.id) + '"' + dn(stopKey(s)) + ' ' + act(() => set({ sheet: { kind: 'stop', di: selIdx, id: s.id } })) + '><span class="tm">' + wasAt(s) + fmt(s.time) + '</span><span class="em">' + (s.emoji || EMO[s.type] || '📍') + '</span><span class="tt">' + (isCur && cur ? '<b>Now</b> ' : '') + nm(stopKey(s)) + esc(s.title) + '</span>'
         + (hl && hl.bad ? '<span class="lv ah">⚠️ ' + esc(hl.txt.split(/ · |\. /)[0]) + '</span>' : ahead ? '<span class="lv ah">Book ahead</span>' : hasLeave && !bigLeave && !arrived && !isPast ? '<span class="lv">' + (MODE[s.travel.mode] || ['➡️'])[0] + ' ' + fmt(startOf(s)) + '</span>' : '') + '</button>';
-      if (isCur) h += '<div class="nowline"><span>' + fmt(now) + '</span><span></span></div>';
+      if (isCur) h += nowLine;
       return;
     }
     const xtra = !F ? '' : F === 'travel' ? flightLine(s) : whereLine(s, prev, isT && !isCur && !isNxt ? hm(s.time) - now : null, isCur);
     const eats = !s.eat ? '' : F === 'food' ? '<span class="el">' + s.eat.map(x => '<span>' + (EKIND[x.kind] || ['🍽️'])[0] + ' ' + esc(x.name) + '</span>').join('') + '</span>' : null;
-    h += '<button data-s="' + esc(s.id) + '"' + dn(stopKey(s)) + ' class="' + cls + '" ' + act(() => set({ sheet: { kind: 'stop', di: selIdx, id: s.id } })) + '><span class="tm">' + wasAt(s) + fmt(s.time) + '<span class="em">' + (s.emoji || EMO[s.type] || '📍') + '</span></span><span class="c">' + (cur || next ? '<span class="tag">' + (next ? 'Next · in ' + dur(hm(s.time) - now) : 'Now') + '</span>' : '') + '<span class="st">' + nm(stopKey(s)) + esc(s.title) + (s.titleJa ? ' <span class="sj" lang="' + (s.titleLang || UI.lang) + '">' + rbh(s.titleJa, s.titleLang) + '</span>' : '') + '</span>' + (rides(s) && !past && !lgR && !isDone(s) && F !== 'food' ? rideLines(s, isT, now, arrivesThen(s) ? hm(s.time) : actS[ia + 1] ? hm(actS[ia + 1].time) : null) : '') + (S.here[s.id] && !isDone(s) ? '<span class="hr">📍 Here since ' + fmt(S.here[s.id].at) + '</span>' : '') + (S.left[s.id] ? '<span class="hr">' + (!isDone(s) && rides(s) ? '⏱️ Running ' + dur(Math.max(0, S.left[s.id].at - (hm(s.time) + planStay(selIdx, s)))) + ' late' : (isDone(s) ? '✓ ' + (rides(s) ? 'Arrived ' : 'Left at ') : '⏱️ Until ') + fmt(S.left[s.id].at)) + '</span>' : '') + (s.sq && !past ? '<span class="hr sq">↔ ' + dur(s.sq[1]) + ' instead of ' + dur(s.sq[0]) + '</span>' : '') + (hl ? '<span class="hr' + (hl.bad ? ' bad' : '') + '">' + (hl.bad ? '⚠️ ' : '🕒 ') + esc(hl.txt) + '</span>' : '') + (ch && !F ? '<span class="hr ch">↻ If you miss it: ' + shortDay(ch.date) + ', ' + wall(ch.time) + '</span>' : '') + xtra + (eats != null ? eats : s.eat ? '<span class="eh">🍽️ ' + s.eat.length + (s.eat.length === 1 ? ' place' : ' places') + (s.inPark ? ' to eat: ' : ' nearby: ') + esc(s.eat.map(x => (EKIND[x.kind] || [''])[0]).join(' ')) + '</span>' : '') + (s.about && !F ? '<span class="ab">' + esc(s.about) + '</span>' : '') + '</span>' + pills + '</button>';
+    h += '<button data-s="' + esc(s.id) + '"' + dn(stopKey(s)) + ' class="' + cls + '" ' + act(() => set({ sheet: { kind: 'stop', di: selIdx, id: s.id } })) + '><span class="tm">' + wasAt(s) + fmt(s.time) + '<span class="em">' + (s.emoji || EMO[s.type] || '📍') + '</span></span><span class="c">' + (cur ? '<span class="tag">Now</span>' : '') + '<span class="st">' + nm(stopKey(s)) + esc(s.title) + (s.titleJa ? ' <span class="sj" lang="' + (s.titleLang || UI.lang) + '">' + rbh(s.titleJa, s.titleLang) + '</span>' : '') + '</span>' + (rides(s) && !past && !lgR && !isDone(s) && F !== 'food' ? rideLines(s, isT, now, arrivesThen(s) ? hm(s.time) : actS[ia + 1] ? hm(actS[ia + 1].time) : null) : '') + (S.here[s.id] && !isDone(s) ? '<span class="hr">📍 Here since ' + fmt(S.here[s.id].at) + '</span>' : '') + (S.left[s.id] ? '<span class="hr">' + (!isDone(s) && rides(s) ? '⏱️ Running ' + dur(Math.max(0, S.left[s.id].at - (hm(s.time) + planStay(selIdx, s)))) + ' late' : (isDone(s) ? '✓ ' + (rides(s) ? 'Arrived ' : 'Left at ') : '⏱️ Until ') + fmt(S.left[s.id].at)) + '</span>' : '') + (s.sq && !past ? '<span class="hr sq">↔ ' + dur(s.sq[1]) + ' instead of ' + dur(s.sq[0]) + '</span>' : '') + (hl ? '<span class="hr' + (hl.bad ? ' bad' : '') + '">' + (hl.bad ? '⚠️ ' : '🕒 ') + esc(hl.txt) + '</span>' : '') + (ch && !F ? '<span class="hr ch">↻ If you miss it: ' + shortDay(ch.date) + ', ' + wall(ch.time) + '</span>' : '') + xtra + (eats != null ? eats : s.eat ? '<span class="eh">🍽️ ' + s.eat.length + (s.eat.length === 1 ? ' place' : ' places') + (s.inPark ? ' to eat: ' : ' nearby: ') + esc(s.eat.map(x => (EKIND[x.kind] || [''])[0]).join(' ')) + '</span>' : '') + (s.about && !F ? '<span class="ab">' + esc(s.about) + '</span>' : '') + '</span>' + pills + '</button>';
     if (F === 'travel' && s.route && TRANSIT[s.type] && !past && !lgR) h += legsHtml(s.route.slice(firstLine(s.route)));
     if (lgR && !isCur) h += legsCard(s, selIdx, now);
     if (isT && ia === k - 1 && !curDone) {
       h += lgR ? legsCard(s, selIdx, now) : doneRow(s, selIdx);
       const pv = actS[ia - 1]; if (pv && !S.left[pv.id] && !S.left[s.id] && !S.here[s.id] && now - hm(s.time) < 45) h += '<button class="still" ' + act(() => set({ sheet: { kind: 'stop', di: selIdx, id: pv.id } })) + '>' + (rides(pv) ? 'Still on the way?' : 'Still at ' + esc(pv.title) + '?') + '</button>';
     }
-    if (isNxt && canHere(s) && (curDone || now >= startOf(s) - 20)) h += '<div class="dr">' + hereBtn(s, selIdx, true) + '</div>';
-    if (isT && ia === k - 1) h += '<div class="nowline"><span>' + fmt(now) + '</span><span></span></div>';
+    if (isNxt && canHere(s) && (curDone || now >= startOf(s) - 20)) { hereId = s.id; h += '<div class="dr hin">' + hereBtn(s, selIdx, true) + (tile || !spot(s) ? '' : S.near ? '<span class="aw">' + awayTxt(s, onRide(actS, k, s)) + '</span><button class="lk" ' + act(() => nearOn(false)) + '>Off</button>' : '<button class="lk" ' + act(() => nearOn(true)) + '>📏 How far?</button>') + '</div>'; }
+    if (isT && ia === k - 1) h += nowLine;
   });
   if (inSec) h += '</div>';
   h += '</div>';
-  if (isT && !F) h = h.slice(0, nearAt) + nearBox(selIdx, actS, k, jrId) + h.slice(nearAt); // last, once it's known which journey is open
+  if (isT && !F) h = h.slice(0, nearAt) + nearBox(selIdx, actS, k, jrId, hereId) + h.slice(nearAt); // last, once it's known which journey is open
   const n = day.night || {};
 
   const nd = days[selIdx + 1];
@@ -1767,7 +1779,7 @@ function sheetHtml() {
     if (s.note) rows.push(['Note', s.note]);
     { const hr = S.here[s.id], lf = S.left[s.id], pl = pv && S.left[pv.id]; if (hr && pl && pl.d && !pl.auto && s.travel) rows.push(['Getting here took', dur(Math.max(0, hr.at - pl.at)) + ' (planned ' + dur(s.travel.minutes) + ')']); if (hr && lf && lf.d) rows.push(['You stayed', dur(Math.max(0, lf.at - hr.at))]); }
     if (e.provider) rows.push(['Booked with', e.provider]);
-    if (e.notes) rows.push([s.stayId ? 'Address' : 'Booking notes', e.notes]);
+    const more = s.stayId ? e.notes : unsaid(e.notes, s.note); if (more) rows.push([s.stayId ? 'Address' : 'Booking notes', more]);
     const links = (s.links || []).concat(e.links.filter(x => !(s.links || []).some(y => y.url === x.url))).concat([{ label: 'Directions in Google Maps', emoji: '🗺️', url: 'https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(destOf(s)) }]);
     const cT = clock(); o = { di0: S.sheet.di, arr: S.sheet.di === cT.todayIdx && hm(s.time) > cT.now && canHere(s) && !S.here[s.id] ? s : null, here: S.here[s.id], swap: swapList(S.sheet.di, s.id).length > 0, late: S.sheet.di === cT.todayIdx && hm(s.time) <= cT.now ? s : null, nk: stopKey(s), codes: s.type === 'hotel' ? e.codes : null, steps: s.type === 'hotel' ? e.steps : null, house: s.type === 'hotel' ? e.house : null, skippable: isPlace && !['flight', 'hotel', 'checkout'].includes(s.type) && e.status !== 'booked', sid: s.id, from: s.from, offer: s, goTo: hasTrv && !s.inPark ? s.id : null, eat: s.eat, route: isPlace ? null : s.route, rs: s, extras: s.extras, stay: s.stayId || s.toStay, drv: s.inPark ? null : driverPlace(s, e), way: null, bja: e.bja, emoji: s.emoji || EMO[s.type] || '📍', when: dp(days[S.sheet.di].date).long + ' · ' + fmt(s.time), title: s.title, ja: s.titleJa, jaLang: s.titleLang, about: s.about, look: s.lookFor, status: e.status, key: e.key, ref: e.ref, rows, links };
   } else {

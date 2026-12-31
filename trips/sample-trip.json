@@ -46,7 +46,10 @@
    "bookingNo": "Número de reserva: ",
    "party": "Personas: ",
    "thanks": "Muchas gracias.",
-   "driver": "Llévenos a esta dirección, por favor."
+   "driver": "Llévenos a esta dirección, por favor.",
+   "seatLine": "Coche {car}, asiento {seats}",
+   "timeLine": "Sale {dep}, llega {arr}",
+   "whereSeat": "¿Dónde está este asiento?"
   },
   "geo": [
    41.4,
@@ -181,8 +184,13 @@
    "status": "booked",
    "ref": "SAMPLE-TR1",
    "date": "2030-06-14",
-   "notes": "Coach 4, seats 7A and 7B.",
-   "links": []
+   "notes": "Two seats together.",
+   "links": [],
+   "bookingJa": {
+    "date": "14 de junio, 9:00",
+    "dateEn": "14 June, 9:00",
+    "party": "2 personas"
+   }
   },
   {
    "id": "tmb",
@@ -204,7 +212,11 @@
      "Sagrada Família (Metro L2, L5)"
     ]
    ],
-   "address": "Carrer de Mallorca, 401"
+   "address": "Carrer de Mallorca, 401, 08013 Barcelona",
+   "geo": [
+    41.4036,
+    2.1744
+   ]
   },
   "guell": {
    "ja": "Park Güell",
@@ -218,6 +230,11 @@
      "Lesseps (L3)",
      "Lesseps (Metro L3)"
     ]
+   ],
+   "address": "Carrer d'Olot, 5, 08024 Barcelona",
+   "geo": [
+    41.4145,
+    2.1527
    ]
   },
   "beach": {
@@ -228,6 +245,11 @@
      "Barceloneta (L4)",
      "Barceloneta (Metro L4)"
     ]
+   ],
+   "address": "Passeig Marítim de la Barceloneta, Barcelona",
+   "geo": [
+    41.3784,
+    2.1925
    ]
   },
   "stay": {
@@ -238,6 +260,56 @@
      "Liceu (L3)",
      "Liceu (Metro L3)"
     ]
+   ],
+   "address": "Carrer de l'Exemple 1, Barcelona",
+   "geo": [
+    41.3805,
+    2.1735
+   ]
+  },
+  "picasso": {
+   "ja": "Museu Picasso",
+   "en": "Picasso Museum",
+   "address": "Carrer de Montcada, 15-23, 08003 Barcelona",
+   "stations": [
+    [
+     "Jaume I (L4)",
+     "Jaume I (Metro L4)"
+    ]
+   ],
+   "geo": [
+    41.3852,
+    2.1809
+   ]
+  },
+  "castle": {
+   "ja": "Castell de Montjuïc",
+   "en": "Montjuïc Castle",
+   "address": "Carretera de Montjuïc, 66, 08038 Barcelona",
+   "stations": [
+    [
+     "Paral·lel (L2, L3)",
+     "Paral·lel (Metro L2, L3), then the funicular"
+    ]
+   ],
+   "geo": [
+    41.3634,
+    2.166
+   ]
+  },
+  "batllo": {
+   "ja": "Casa Batlló",
+   "en": "Casa Batlló",
+   "address": "Passeig de Gràcia, 43, 08007 Barcelona",
+   "stations": [
+    [
+     "Passeig de Gràcia (L2, L3, L4)",
+     "Passeig de Gràcia (Metro L2, L3, L4)"
+    ]
+   ],
+   "geo": [
+    41.3917,
+    2.1649
    ]
   }
  },
@@ -283,7 +355,17 @@
        "frmJa": "Madrid Puerta de Atocha",
        "to": "Barcelona Sants",
        "toJa": "Barcelona Sants",
-       "mins": 150
+       "mins": 150,
+       "seat": "reserved",
+       "car": "4",
+       "seats": "7A, 7B",
+       "depart": "09:00",
+       "arrive": "11:30",
+       "reserved": {
+        "note": "Your coach and seats are on the ticket. Bags go on the racks by the doors.",
+        "showJa": "¿Dónde está el coche 4, por favor?",
+        "showEn": "Where is coach 4, please?"
+       }
       }
      ]
     },
@@ -297,10 +379,23 @@
      "stayId": "stay",
      "placeId": "stay",
      "travel": {
-      "mode": "train",
-      "minutes": 20,
-      "bufferMinutes": 5
-     }
+      "mode": "taxi",
+      "minutes": 15,
+      "bufferMinutes": 10
+     },
+     "route": [
+      {
+       "mode": "walk",
+       "text": "Walk to the taxi rank outside the station.",
+       "mins": 5
+      },
+      {
+       "mode": "taxi",
+       "text": "Taxi to the hostal. Show the driver the address.",
+       "mins": 10
+      }
+     ],
+     "note": "Two suitcases and a lance: taxi, not the metro. The hostal has stairs and no lift."
     },
     {
      "id": "a3",
@@ -326,6 +421,10 @@
        "emoji": "🌐",
        "url": "https://www.boqueria.barcelona/"
       }
+     ],
+     "geo": [
+      41.3816,
+      2.1716
      ]
     },
     {
@@ -353,6 +452,10 @@
        "note": "Bravas, croquetas, pan con tomate.",
        "q": "tapas Barri Gotic"
       }
+     ],
+     "geo": [
+      41.3833,
+      2.1765
      ]
     },
     {
@@ -383,6 +486,21 @@
         "bufferMinutes": 0
        }
       }
+     ],
+     "geo": [
+      41.3839,
+      2.1762
+     ],
+     "radius": 300,
+     "extras": [
+      {
+       "title": "Plaça Sant Felip Neri",
+       "titleJa": "Plaça Sant Felip Neri",
+       "emoji": "⛲",
+       "mins": 15,
+       "note": "A quiet square with a fountain, two minutes from the cathedral.",
+       "q": "Plaça Sant Felip Neri Barcelona"
+      }
      ]
     },
     {
@@ -402,20 +520,62 @@
     {
      "id": "a7",
      "slot": "evening",
-     "time": "19:30",
-     "title": "Sunset on Barceloneta beach",
+     "time": "19:45",
+     "title": "Evening on Barceloneta beach",
      "type": "sight",
      "emoji": "🌅",
      "placeId": "beach",
      "travel": {
       "mode": "train",
-      "minutes": 20,
+      "minutes": 25,
       "bufferMinutes": 5
      },
      "about": "In Part II of the novel, Don Quixote's last duel happens on Barcelona's beach, against the Knight of the White Moon.",
      "lookFor": [
       "The steel 'Wounded Star' sculpture",
       "Anyone in white armour (avoid)"
+     ],
+     "by": "21:00",
+     "radius": 300,
+     "until": "20:45",
+     "note": "The sun sets behind the city around 21:25. The light on the water is best in the hour before.",
+     "route": [
+      {
+       "mode": "walk",
+       "text": "Walk to Drassanes station.",
+       "mins": 5
+      },
+      {
+       "mode": "train",
+       "line": "Metro L3",
+       "lineJa": "Metro L3",
+       "toward": "Trinitat Nova",
+       "towardJa": "Trinitat Nova",
+       "frm": "Drassanes",
+       "frmJa": "Drassanes",
+       "to": "Passeig de Gràcia",
+       "toJa": "Passeig de Gràcia",
+       "stops": 3,
+       "mins": 5
+      },
+      {
+       "mode": "train",
+       "line": "Metro L4",
+       "lineJa": "Metro L4",
+       "toward": "La Pau",
+       "towardJa": "La Pau",
+       "frm": "Passeig de Gràcia",
+       "frmJa": "Passeig de Gràcia",
+       "to": "Barceloneta",
+       "toJa": "Barceloneta",
+       "stops": 3,
+       "mins": 6
+      },
+      {
+       "mode": "walk",
+       "text": "Walk to the beach.",
+       "mins": 9
+      }
      ]
     },
     {
@@ -437,7 +597,25 @@
        "note": "Vegetable paella exists, but ask if the stock is vegetable.",
        "q": "restaurants Barceloneta"
       }
+     ],
+     "geo": [
+      41.3769,
+      2.188
      ]
+    },
+    {
+     "id": "a9",
+     "slot": "evening",
+     "time": "22:30",
+     "title": "Back to the hostal",
+     "type": "taxi",
+     "emoji": "🚕",
+     "toStay": "stay",
+     "travel": {
+      "mode": "taxi",
+      "minutes": 10,
+      "bufferMinutes": 5
+     }
     }
    ],
    "night": {
@@ -463,7 +641,11 @@
      "time": "08:15",
      "title": "Breakfast at a café",
      "type": "food",
-     "emoji": "🥐"
+     "emoji": "🥐",
+     "geo": [
+      41.3812,
+      2.173
+     ]
     },
     {
      "id": "b1",
@@ -538,51 +720,16 @@
        "note": "Relaxed squares, lots of choice.",
        "q": "restaurants Placa del Sol Gracia"
       }
-     ]
-    },
-    {
-     "id": "b5",
-     "slot": "evening",
-     "time": "21:30",
-     "title": "Magic Fountain of Montjuïc",
-     "type": "sight",
-     "emoji": "⛲",
-     "travel": {
-      "mode": "train",
-      "minutes": 25,
-      "bufferMinutes": 10
-     },
-     "about": "A free evening show of light, water and music.",
-     "lookFor": [
-      "Check the show days before you go",
-      "Stand on the steps for the best view"
-     ]
-    },
-    {
-     "id": "b6",
-     "slot": "evening",
-     "time": "22:30",
-     "title": "Late dinner in Poble-sec",
-     "type": "food",
-     "emoji": "🍷",
-     "travel": {
-      "mode": "walk",
-      "minutes": 15,
-      "bufferMinutes": 0
-     },
-     "eat": [
-      {
-       "name": "Carrer de Blai pintxos",
-       "kind": "both",
-       "note": "Pintxos on sticks, priced by the stick.",
-       "q": "Carrer de Blai"
-      }
+     ],
+     "geo": [
+      41.4025,
+      2.157
      ]
     }
    ],
    "choice": {
-    "prompt": "Afternoon: cable car or another Gaudí?",
-    "selected": null,
+    "prompt": "Legs still good? Cable car or another Gaudí",
+    "selected": "cable",
     "options": [
      {
       "key": "cable",
@@ -607,9 +754,95 @@
         "lookFor": [
          "The port and the cruise ships",
          "The castle walls"
+        ],
+        "placeId": "castle"
+       },
+       {
+        "id": "b5c",
+        "slot": "evening",
+        "time": "21:30",
+        "title": "Magic Fountain of Montjuïc",
+        "type": "sight",
+        "emoji": "⛲",
+        "travel": {
+         "mode": "train",
+         "minutes": 25,
+         "bufferMinutes": 10
+        },
+        "about": "A free evening show of light, water and music.",
+        "lookFor": [
+         "Check the show days before you go",
+         "Stand on the steps for the best view"
+        ],
+        "geo": [
+         41.3712,
+         2.1517
+        ],
+        "note": "Runs on some evenings only. Check the day's times."
+       },
+       {
+        "id": "b6c",
+        "slot": "evening",
+        "time": "22:30",
+        "title": "Late dinner in Poble-sec",
+        "type": "food",
+        "emoji": "🍷",
+        "travel": {
+         "mode": "walk",
+         "minutes": 15,
+         "bufferMinutes": 0
+        },
+        "eat": [
+         {
+          "name": "Carrer de Blai pintxos",
+          "kind": "both",
+          "note": "Pintxos on sticks, priced by the stick.",
+          "q": "Carrer de Blai"
+         }
+        ],
+        "geo": [
+         41.3737,
+         2.1624
+        ]
+       },
+       {
+        "id": "b7c",
+        "slot": "evening",
+        "time": "23:45",
+        "title": "Metro back to the hostal",
+        "toStay": "stay",
+        "type": "train",
+        "emoji": "🚇",
+        "travel": {
+         "mode": "walk",
+         "minutes": 5,
+         "bufferMinutes": 5
+        },
+        "route": [
+         {
+          "mode": "train",
+          "line": "Metro L3",
+          "lineJa": "Metro L3",
+          "toward": "Trinitat Nova",
+          "towardJa": "Trinitat Nova",
+          "frm": "Poble Sec",
+          "frmJa": "Poble Sec",
+          "to": "Liceu",
+          "toJa": "Liceu",
+          "stops": 3,
+          "mins": 6
+         },
+         {
+          "mode": "walk",
+          "text": "Walk to the hostal.",
+          "mins": 4
+         }
         ]
        }
-      ]
+      ],
+      "gain": "The best view of the port and the sea",
+      "lose": "More hills, and it stops in strong wind",
+      "labelJa": "Teleférico de Montjuïc"
      },
      {
       "key": "batllo",
@@ -634,11 +867,98 @@
         "lookFor": [
          "The dragon-back roof",
          "The light well's blue tiles"
+        ],
+        "placeId": "batllo"
+       },
+       {
+        "id": "b5b",
+        "slot": "evening",
+        "time": "21:30",
+        "title": "Magic Fountain of Montjuïc",
+        "type": "sight",
+        "emoji": "⛲",
+        "travel": {
+         "mode": "train",
+         "minutes": 25,
+         "bufferMinutes": 10
+        },
+        "about": "A free evening show of light, water and music.",
+        "lookFor": [
+         "Check the show days before you go",
+         "Stand on the steps for the best view"
+        ],
+        "geo": [
+         41.3712,
+         2.1517
+        ],
+        "note": "Runs on some evenings only. Check the day's times."
+       },
+       {
+        "id": "b6b",
+        "slot": "evening",
+        "time": "22:30",
+        "title": "Late dinner in Poble-sec",
+        "type": "food",
+        "emoji": "🍷",
+        "travel": {
+         "mode": "walk",
+         "minutes": 15,
+         "bufferMinutes": 0
+        },
+        "eat": [
+         {
+          "name": "Carrer de Blai pintxos",
+          "kind": "both",
+          "note": "Pintxos on sticks, priced by the stick.",
+          "q": "Carrer de Blai"
+         }
+        ],
+        "geo": [
+         41.3737,
+         2.1624
+        ]
+       },
+       {
+        "id": "b7b",
+        "slot": "evening",
+        "time": "23:45",
+        "title": "Metro back to the hostal",
+        "toStay": "stay",
+        "type": "train",
+        "emoji": "🚇",
+        "travel": {
+         "mode": "walk",
+         "minutes": 5,
+         "bufferMinutes": 5
+        },
+        "route": [
+         {
+          "mode": "train",
+          "line": "Metro L3",
+          "lineJa": "Metro L3",
+          "toward": "Trinitat Nova",
+          "towardJa": "Trinitat Nova",
+          "frm": "Poble Sec",
+          "frmJa": "Poble Sec",
+          "to": "Liceu",
+          "toJa": "Liceu",
+          "stops": 3,
+          "mins": 6
+         },
+         {
+          "mode": "walk",
+          "text": "Walk to the hostal.",
+          "mins": 4
+         }
         ]
        }
-      ]
+      ],
+      "gain": "Indoors, with an easy metro ride",
+      "lose": "The busiest house in the city",
+      "labelJa": "Casa Batlló"
      }
-    ]
+    ],
+    "at": "b3"
    },
    "night": {
     "kind": "stay",
@@ -668,7 +988,11 @@
        "The skylight, shaped like an upside-down sun",
        "Mosaic columns on the balcony, each one different"
       ],
-      "note": "Check tour times for the day."
+      "note": "Check tour times for the day.",
+      "geo": [
+       41.3875,
+       2.1753
+      ]
      }
     ]
    }
@@ -717,7 +1041,8 @@
       "close": "19:00",
       "last": "18:30",
       "usual": true
-     }
+     },
+     "placeId": "picasso"
     },
     {
      "id": "c3",
@@ -738,6 +1063,10 @@
        "note": "Under the wavy tiled roof.",
        "q": "Mercat de Santa Caterina"
       }
+     ],
+     "geo": [
+      41.3863,
+      2.1782
      ]
     },
     {
@@ -751,7 +1080,8 @@
       "mode": "bus",
       "minutes": 35,
       "bufferMinutes": 10
-     }
+     },
+     "must": true
     },
     {
      "id": "c5",

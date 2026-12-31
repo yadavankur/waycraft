@@ -70,6 +70,13 @@ Time zones are IANA names (`Asia/Tokyo`, `Europe/Paris`).
 
 ## Days
 
+### Days with bags
+Arriving, changing hotel and leaving are planned around the luggage, not the sights:
+- Get from door to door with the **fewest stairs and changes**, even if another station is closer on the map. With more bags than hands, use a taxi (two if they won't fit) and put the address in the stay, so it can be shown to the driver.
+- Say where the lift is in the step's `text`, and only if you know there is one.
+- Give the bags their own stops: where they're left, until when, what it costs, and a `must` stop to collect them.
+- Add at least 15 minutes to every change, and count the wake-up time from **leaving the door**, not from the train.
+
 ```json
 { "date": "2027-04-03", "title": "Sintra palaces", "emoji": "🏰",
   "tz": "Europe/Lisbon",
@@ -126,6 +133,9 @@ Time zones are IANA names (`Asia/Tokyo`, `Europe/Paris`).
 | `toStay` | | On the last trip of the day back to where you sleep (train home, groceries on the way): the stay's id. Adds a button to the stay's card, with the address and door codes, and points the map there. Don't use `stayId` for this |
 | `flightLeg` | | Links the stop to a flight leg by its flight number, e.g. `"TP123"` (shows the flight's status and ref) |
 | `placeId` | | Links to `places`, adds a "show this to a local" card |
+| `place` | | Building or area the stop is in, in the local script, when there's no `placeId` for it |
+| `geo` | | `[latitude, longitude]`, four decimals. Used for "how far is it", swaps and spotting that you've arrived. Not needed when the stop's place has one |
+| `titleLang` | | Language of `titleJa` when it isn't `ui.lang`, e.g. `"zh"` on a stopover |
 | `timed` | | A fixed entry slot, `"HH:MM–HH:MM"`. Shows a clock badge and a reminder 15 min before |
 | `eat` | | Places to eat nearby, see below |
 | `story` | | `true`/`false`: include in Story mode (default: sights and walks only) |
@@ -195,6 +205,8 @@ A choice offers two or more alternatives for part of a day. The chosen option's 
     { "key": "castle", "label": "São Jorge castle", "emoji": "🏯", "summary": "…", "stops": [ … ] } ] }
 ```
 
+An option can also have `labelJa`, its name in the local script.
+
 **Deciding on the spot.** Add `"at": "<stop id>"` when the choice is best made there and then (tired legs, weather, queues). `at` is the last stop both versions share, and it sits in the day's `stops`. The card then appears right after it, opens half an hour before you have to leave, shows what each option brings and when you'd be home, and can be changed until you reach the next stop. Set `selected` to the option that goes ahead if nobody chooses, and give each option a short `gain` and `lose`. Each option holds the whole rest of the day, trip home included, and the first stop of each needs a `travel` that works from `at`.
 
 ### Swapping stops
@@ -239,7 +251,7 @@ With `geo` set, the app asks [Open-Meteo](https://open-meteo.com/) for the chanc
   "house": ["Quiet after 22:00", "Leave keys on the table"],
   "links": [], "placeId": "hotel" }
 ```
-`codes` are `[label, value, emoji]`. Only include codes the traveller gave you.
+`codes` are `[label, value, emoji]`. Only include codes the traveller gave you. `notes` is free text shown on the card.
 
 ## Bookings
 ```json
@@ -247,12 +259,16 @@ With `geo` set, the app asks [Open-Meteo](https://open-meteo.com/) for the chanc
   "date": "2027-04-03", "provider": "Official site", "ref": "…",
   "slots": [ ["Entry", "13:30–14:00"] ], "notes": "Timed entry, sells out on weekends.", "links": [ … ] }
 ```
+`bookingJa` (bookings and stays) fills the card to show at the desk, in the local script: `{ "date": "3 de abril, 13:30", "dateEn": "3 Apr, 13:30", "party": "2 pessoas", "extra": [ ["Mensagem de aniversário", "Birthday message"] ] }`. `extra` is more lines for the desk, each as `[local, English]`.
+
+The stop's card shows its own `note` and the booking's `notes` one after the other, so say each thing once: how to use the booking here, what to do on the day in the stop's `note`.
+
 `type`: `ticket`, `transport`, `dining`, `luggage`, `other`. `status`: `booked`, `tbd` (book ahead), `optional`, `pay-on-day`.
 
 ## Places ("show this to a local")
 ```json
 "places": { "pena": { "ja": "Palácio Nacional da Pena", "en": "Pena Palace",
-  "address": "Estrada da Pena, Sintra", "place": "…", "placeEn": "…", "floorAsk": false,
+  "address": "Estrada da Pena, Sintra", "geo": [38.7876, -9.3904], "place": "…", "placeEn": "…", "floorAsk": false,
   "stations": [ ["Sintra", "Sintra station, then bus 434"] ] } }
 ```
 `ja` = name in local script (big text), `en` = English. Give every place an `address` in the local script when there is one, building name included: "Show the taxi driver" fills the screen with it (a stay uses its own `address`). `stations` are `[local name, English]`. `place`/`placeEn` = building or mall the place is inside; `floorAsk: true` adds "Where is the lift?".
@@ -301,7 +317,7 @@ Keyed by language code, one card per language you'll need. Leave `food` out if n
     "show": [ ["🚑", "Ambulância", "Ambulance"], ["🏥", "Hospital", "Hospital"] ] } ],
   "footer": "Your stay: Casa do Rio, Rua … Lisboa." }
 ```
-Group rows are `[emoji, name, number to dial, number to display, note]`. `from`/`to` pick which country tab opens by date (`toTime` ends it at a time on the last day). Use only verified official numbers.
+Group rows are `[emoji, name, number to display, number to dial, note, address]`. The number to dial goes to the phone as it is: digits, `+` and nothing else, or `""` for a row without a call button. `address` (optional) is in the local script and gets a full-screen button. `from`/`to` pick which country tab opens by date (`toTime` ends it at a time on the last day). Use only verified official numbers.
 
 ## Contacts
 ```json
@@ -341,7 +357,7 @@ Waycraft's **Export** can produce the same kind of file for a single day, the bo
 
 ## Reading aids (optional)
 
-For non-Latin scripts the app can show readings above names (romaji/hiragana for Japanese, pinyin for Chinese). These are added by `tools/pack_trip.py`, which writes a `.packed.json`. A trip without them works fine, just without the readings.
+For non-Latin scripts the app can show readings above names (romaji/hiragana for Japanese, pinyin for Chinese). These are added by `tools/pack_trip.py`, which writes a `.packed.json`. A trip without them works fine, just without the readings. `readingOverrides` fixes a reading it gets wrong: `{ "ja": { "箕面": "minoo" }, "hira": { … } }`.
 
 ## When the app says a file is wrong
 

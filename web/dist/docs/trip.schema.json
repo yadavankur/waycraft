@@ -55,7 +55,8 @@
       "type": "string"
      }
     }
-   }
+   },
+   "additionalProperties": false
   },
   "ui": {
    "type": "object",
@@ -118,7 +119,8 @@
      "minItems": 2,
      "maxItems": 2
     }
-   }
+   },
+   "additionalProperties": false
   },
   "days": {
    "type": "array",
@@ -167,7 +169,8 @@
         "label": {
          "type": "string"
         }
-       }
+       },
+       "additionalProperties": false
       }
      },
      "stops": {
@@ -233,13 +236,15 @@
           "lose": {
            "type": "string"
           }
-         }
+         },
+         "additionalProperties": false
         }
        },
        "at": {
         "type": "string"
        }
-      }
+      },
+      "additionalProperties": false
      },
      "night": {
       "type": "object",
@@ -256,7 +261,8 @@
        "label": {
         "type": "string"
        }
-      }
+      },
+      "additionalProperties": false
      },
      "geo": {
       "anyOf": [
@@ -317,15 +323,18 @@
           "label": {
            "type": "string"
           }
-         }
+         },
+         "additionalProperties": false
         }
        },
        "title": {
         "type": "string"
        }
-      }
+      },
+      "additionalProperties": false
      }
-    }
+    },
+    "additionalProperties": false
    }
   },
   "flights": {
@@ -408,10 +417,12 @@
         "to": {
          "$ref": "#/$defs/airport"
         }
-       }
+       },
+       "additionalProperties": false
       }
      }
-    }
+    },
+    "additionalProperties": false
    }
   },
   "stays": {
@@ -505,8 +516,43 @@
       "items": {
        "$ref": "#/$defs/link"
       }
+     },
+     "bookingJa": {
+      "type": "object",
+      "properties": {
+       "date": {
+        "type": "string"
+       },
+       "dateEn": {
+        "type": "string"
+       },
+       "party": {
+        "type": "string"
+       },
+       "extra": {
+        "type": "array",
+        "items": {
+         "type": "array",
+         "items": {
+          "type": "string"
+         },
+         "minItems": 2,
+         "maxItems": 2
+        }
+       }
+      },
+      "additionalProperties": false
+     },
+     "geo": {
+      "type": "array",
+      "items": {
+       "type": "number"
+      },
+      "minItems": 2,
+      "maxItems": 2
      }
-    }
+    },
+    "additionalProperties": false
    }
   },
   "bookings": {
@@ -580,8 +626,35 @@
       "items": {
        "$ref": "#/$defs/link"
       }
+     },
+     "bookingJa": {
+      "type": "object",
+      "properties": {
+       "date": {
+        "type": "string"
+       },
+       "dateEn": {
+        "type": "string"
+       },
+       "party": {
+        "type": "string"
+       },
+       "extra": {
+        "type": "array",
+        "items": {
+         "type": "array",
+         "items": {
+          "type": "string"
+         },
+         "minItems": 2,
+         "maxItems": 2
+        }
+       }
+      },
+      "additionalProperties": false
      }
-    }
+    },
+    "additionalProperties": false
    }
   },
   "places": {
@@ -636,7 +709,8 @@
       "minItems": 2,
       "maxItems": 2
      }
-    }
+    },
+    "additionalProperties": false
    }
   },
   "packing": {
@@ -678,7 +752,8 @@
         "note": {
          "type": "string"
         }
-       }
+       },
+       "additionalProperties": false
       }
      },
      "when": {
@@ -688,7 +763,8 @@
        "land"
       ]
      }
-    }
+    },
+    "additionalProperties": false
    }
   },
   "food": {
@@ -729,20 +805,68 @@
       "type": "string"
      },
      "egg": {
-      "type": "object"
+      "type": "object",
+      "properties": {
+       "local": {
+        "type": "string"
+       },
+       "roman": {
+        "type": "string"
+       },
+       "en": {
+        "type": "string"
+       }
+      },
+      "additionalProperties": false
      },
      "staff": {
       "type": "object",
+      "properties": {
+       "local": {
+        "type": "string"
+       },
+       "roman": {
+        "type": "string"
+       },
+       "en": {
+        "type": "string"
+       }
+      },
       "required": [
        "local",
        "en"
-      ]
+      ],
+      "additionalProperties": false
      },
      "ask": {
-      "type": "object"
+      "type": "object",
+      "properties": {
+       "local": {
+        "type": "string"
+       },
+       "roman": {
+        "type": "string"
+       },
+       "en": {
+        "type": "string"
+       }
+      },
+      "additionalProperties": false
      },
      "thanks": {
-      "type": "object"
+      "type": "object",
+      "properties": {
+       "local": {
+        "type": "string"
+       },
+       "roman": {
+        "type": "string"
+       },
+       "en": {
+        "type": "string"
+       }
+      },
+      "additionalProperties": false
      },
      "hero": {
       "type": "array",
@@ -795,7 +919,40 @@
        "required": [
         "en",
         "local"
-       ]
+       ],
+       "properties": {
+        "e": {
+         "type": "string"
+        },
+        "en": {
+         "type": "string"
+        },
+        "local": {
+         "type": "string"
+        },
+        "roman": {
+         "type": "string"
+        },
+        "askL": {
+         "type": "string"
+        },
+        "askE": {
+         "type": "string"
+        },
+        "askR": {
+         "type": "string"
+        },
+        "not": {
+         "type": "array",
+         "items": {
+          "type": "array",
+          "items": {
+           "type": "string"
+          }
+         }
+        }
+       },
+       "additionalProperties": false
       }
      },
      "phrases": {
@@ -821,10 +978,12 @@
           "maxItems": 4
          }
         }
-       }
+       },
+       "additionalProperties": false
       }
      }
-    }
+    },
+    "additionalProperties": false
    }
   },
   "sos": {
@@ -904,10 +1063,12 @@
          "maxItems": 3
         }
        }
-      }
+      },
+      "additionalProperties": false
      }
     }
-   }
+   },
+   "additionalProperties": false
   },
   "contacts": {
    "type": "array",
@@ -924,7 +1085,8 @@
      "p": {
       "type": "string"
      }
-    }
+    },
+    "additionalProperties": false
    }
   },
   "notes": {
@@ -932,6 +1094,22 @@
    "additionalProperties": {
     "type": "string"
    }
+  },
+  "readingOverrides": {
+   "type": "object",
+   "additionalProperties": {
+    "type": "object",
+    "additionalProperties": {
+     "type": "string"
+    }
+   }
+  },
+  "readings": {
+   "type": "object",
+   "description": "Written by tools/pack_trip.py"
+  },
+  "version": {
+   "description": "Your own version note. The app ignores it"
   }
  },
  "$defs": {
@@ -1081,7 +1259,8 @@
       "note": {
        "type": "string"
       }
-     }
+     },
+     "additionalProperties": false
     },
     "again": {
      "type": "array",
@@ -1125,7 +1304,8 @@
          "pattern": "^\\d{1,2}:\\d{2}$"
         }
        }
-      }
+      },
+      "additionalProperties": false
      }
     },
     "by": {
@@ -1179,13 +1359,18 @@
        "mins": {
         "type": "number"
        }
-      }
+      },
+      "additionalProperties": false
      }
     },
     "radius": {
      "type": "number"
+    },
+    "place": {
+     "type": "string"
     }
-   }
+   },
+   "additionalProperties": false
   },
   "travel": {
    "type": "object",
@@ -1210,7 +1395,8 @@
      "type": "integer",
      "minimum": 0
     }
-   }
+   },
+   "additionalProperties": false
   },
   "routeLeg": {
    "type": "object",
@@ -1297,7 +1483,8 @@
       "showEn": {
        "type": "string"
       }
-     }
+     },
+     "additionalProperties": false
     },
     "unreserved": {
      "type": "object",
@@ -1311,9 +1498,11 @@
       "showEn": {
        "type": "string"
       }
-     }
+     },
+     "additionalProperties": false
     }
-   }
+   },
+   "additionalProperties": false
   },
   "eat": {
    "type": "object",
@@ -1341,7 +1530,8 @@
     "pid": {
      "type": "string"
     }
-   }
+   },
+   "additionalProperties": false
   },
   "link": {
    "type": "object",
@@ -1363,7 +1553,8 @@
      "type": "string",
      "pattern": "^https?://"
     }
-   }
+   },
+   "additionalProperties": false
   },
   "airport": {
    "type": "object",
@@ -1381,7 +1572,9 @@
     "terminal": {
      "type": "string"
     }
-   }
+   },
+   "additionalProperties": false
   }
- }
+ },
+ "additionalProperties": false
 }
