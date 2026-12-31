@@ -357,7 +357,7 @@ Waycraft's **Export** can produce the same kind of file for a single day, the bo
 
 ## Reading aids (optional)
 
-For non-Latin scripts the app can show readings above names (romaji/hiragana for Japanese, pinyin for Chinese). These are added by `tools/pack_trip.py`, which writes a `.packed.json`. A trip without them works fine, just without the readings. `readingOverrides` fixes a reading it gets wrong: `{ "ja": { "箕面": "minoo" }, "hira": { … } }`.
+For non-Latin scripts the app can show readings above names (romaji/hiragana for Japanese, pinyin for Chinese). These are added by `tools/pack_trip.py`, which writes a `.packed.json`. A trip without them works fine, just without the readings. `readingOverrides` fixes a reading it gets wrong: `{ "ja": { "強羅": "gora" }, "hira": { … } }`.
 
 ## When the app says a file is wrong
 

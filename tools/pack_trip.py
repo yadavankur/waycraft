@@ -8,7 +8,7 @@ precomputed here and stored inside the trip file under "readings".
   python3 tools/pack_trip.py trips/my-trip.json -o out.json
 
 Trip-specific pronunciations go in the trip file itself:
-  "readingOverrides": { "ja": { "箕面": "minoo" }, "hira": { "宝塚": "たからづか" } }
+  "readingOverrides": { "ja": { "強羅": "gora" }, "hira": { "熱海": "あたみ" } }
 Scripts without kanji/hanzi (Vietnamese, Thai, …) need no readings; the tool just validates.
 """
 import argparse, json, os, re, sys
