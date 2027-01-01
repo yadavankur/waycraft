@@ -71,6 +71,29 @@ function lastTap(R) {
 }
 const tapAge = R => { const s = R.anchor; if (!s) return 999; const L = lf(s), h = S.here[s.id], a = L && L.d ? L.at : h && !L ? h.at : null; return a == null ? 0 : tripNow().min - a; };
 
+/* ---------- where the map should go ----------
+   Until you're off the last train: that station. After it: the place itself, on foot. So the map never invents its own last leg. */
+function mapTo(di, s) {
+  const L = stopsOf(di).filter(x => !S.skip[x.id]), i = L.findIndex(x => x.id === s.id), pr = L[i - 1], line = x => { let k = -1; (x.route || []).forEach((q, j) => { if (q.line) k = j; }); return k; };
+  const r = !rides(s) && line(s) < 0 && pr && rides(pr) && line(pr) >= 0 && !S.here[s.id] ? pr : s, R = r.route || [], k = line(r), g = prog(r), MO = { walk: 'walking', taxi: 'driving', train: 'transit', bus: 'transit' };
+  const aim = x => { const q = destOf(x), g = spot(x); return q !== x.title ? q : g ? g.join(',') : null; }; // a bare title is often a phrase no map can find
+  const url = (q, m) => q && 'https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(q) + (m ? '&travelmode=' + m : '');
+  if (k >= 0) {
+    const st = R[k], off = g ? g.at[legsOf(r).indexOf(st)] != null : isDone(r) || !!S.here[s.id] || (isToday(r) && tripNow().min >= legRun(r).filter(o => o.st.line).pop().to);
+    if (!off) { const bus = st.mode === 'bus', ja = UI.lang === 'ja' && st.toJa; return { url: url(bus ? st.toJa || st.to : ja ? st.toJa.replace(/駅$/, '') + '駅' : st.to + ' Station', 'transit'), name: st.to + (bus || / station$/i.test(st.to) ? '' : ' Station') }; }
+    const to = r !== s || !rides(s) || s.toStay ? s : L.slice(i + 1).find(x => !rides(x)) || s, nx = R[k + 1];
+    return { url: url(aim(to), (nx && MO[nx.mode]) || 'walking'), name: to.toStay && rides(to) ? 'your stay' : shortT(to) };
+  }
+  return { url: url(aim(s), s.travel && MO[s.travel.mode]), name: shortT(s) };
+}
+const mapBtn = (di, s) => { const m = mapTo(di, s); return !m.url ? '' : '<a href="' + esc(m.url) + '" target="_blank" rel="noopener">🗺️ Map to ' + esc(m.name) + '</a>'; };
+/* The same target for the Directions link inside a stop's or a journey's sheet. */
+{ const old = renderLayer; renderLayer = function () {
+  old(); const q = S.sheet; if (!q || (q.kind !== 'stop' && q.kind !== 'travel')) return;
+  const s = stopsOf(q.di).find(x => x.id === q.id), a = s && document.querySelector('#layer a[href*="/maps/dir/"]'); if (!a) return;
+  const m = mapTo(q.di, s); if (!m.url) return; a.href = m.url; const w = document.createTreeWalker(a, NodeFilter.SHOW_TEXT); let t; while ((t = w.nextNode())) if (t.nodeValue.includes('Directions in Google Maps')) { t.nodeValue = t.nodeValue.replace('Directions in Google Maps', 'Map to ' + m.name); break; }
+}; }
+
 /* ---------- the tile under the now line: what matters this minute ---------- */
 function moveUp(di, R) { // you're ahead: what leaving early would do
   const m = bonusOf(di, R), s = R.anchor; if (m < 5 || S.stayOn[s.id]) return null;
@@ -110,6 +133,7 @@ function rideTile(s, di, now, R, still) {
   h += st.line && !aboard && c.on == null ? bt('go', 'On board', () => legTap(s, di, c.j, 'on')) : c.wait && !gps ? bt('go', 'It’s moving', () => legTap(s, di, c.j, 'mv')) : bt('go', off, () => legTap(s, di, c.j, 'off'));
   const two = []; if ((st.line && !aboard) || (c.wait && !gps)) two.push(bt('', off, () => legTap(s, di, c.j, 'off')));
   if (st.showJa) two.push(bt('', '💬 Ask in ' + esc(UI.langName || 'the local language'), () => set({ show: { lines: [{ l: st.showJa, e: st.showEn, size: 40, lang: UI.lang }] } })));
+  two.push(mapBtn(di, s));
   two.push(bt('', 'All steps', () => rides(s) ? openStop(di, s) : set({ sheet: { kind: 'travel', di, id: s.id } })));
   h += '<div class="b2">' + two.join('') + '</div>';
   if (nx) h += '<p class="s">Then ' + nameOf(nx) + '</p>';
@@ -128,7 +152,7 @@ function nowTile(o) {
   if (n && late) { // time to go, with no steps to show
     const eta = n.travel ? Math.max(hm(n.time), now + (now > lv + (n.travel.bufferMinutes || 0) ? Math.max(0, n.travel.minutes - (now - lv - (n.travel.bufferMinutes || 0))) : n.travel.minutes)) : hm(n.time), t = n.travel, hl = hoursLine(n, eta, null);
     return '<div class="nt2 go2"><p class="k">Time to go</p>' + head(n) + '<p class="s">' + (t ? dur(t.minutes) + ' ' + (MODE[t.mode] || ['', ''])[1] + ', there ' + about(eta, false) : 'Planned for ' + fmt(n.time)) + '</p>' + (n.warn ? '<p class="s">⚠️ ' + esc(n.warn) + '</p>' : '') + (hl ? '<p class="s">' + (hl.bad ? '⚠️ ' : '🕒 ') + esc(hl.txt) + '</p>' : '') + my(n)
-      + (at ? bt('go', 'I’m here', () => setHere(n, di)) : '') + (t ? '<div class="b2">' + bt('', 'Directions', () => set({ sheet: { kind: 'travel', di, id: n.id } })) + '</div>' : '') + distBit(di, actS, k, at && n)
+      + (at ? bt('go', 'I’m here', () => setHere(n, di)) : '') + (t ? '<div class="b2">' + mapBtn(di, n) + (n.route ? bt('', 'Directions', () => set({ sheet: { kind: 'travel', di, id: n.id } })) : '') + '</div>' : '') + distBit(di, actS, k, at && n)
       + (c && !isDone(c) ? '<p class="un"><span>Still at ' + esc(shortT(c)) + '?</span>' + bt('', '+10 min', () => setLeft(c, di, 10)) + '</p>' : '') + lateBit(R) + undoBit(R, S.ed) + foot + '</div>';
   }
   if (c) {
@@ -137,7 +161,7 @@ function nowTile(o) {
     return '<div class="nt2 at"><p class="k">' + (here ? 'Here since ' + fmt(here.at) : rides(c) ? 'On the way now' : 'Now') + '</p>' + head(c)
       + (t != null && t > now ? '<p class="s"><b>' + (rides(c) && !n.travel ? shortT(n) + ' at ' + fmt(n.time) : 'Leave at ' + fmt(t)) + '</b>, in ' + dur(t - now) + '</p>' : '')
       + (rides(c) ? rideLines(c, true, now, n ? hm(n.time) : null) : '') + (hl ? '<p class="s">' + (hl.bad ? '⚠️ ' : '🕒 ') + esc(hl.txt) + '</p>' : '') + (c.sq ? '<p class="s">↔ ' + dur(c.sq[1]) + ' instead of ' + dur(c.sq[0]) + '</p>' : '') + my(c)
-      + (ask ? bt('go', 'I’m here', () => setHere(c, di)) + '<div class="b2">' + bt('', 'Done here', () => setLeft(c, di, null)) + '</div>' : bt('go', rides(c) ? 'Arrived' : 'Done here', () => setLeft(c, di, null)))
+      + (ask ? bt('go', 'I’m here', () => setHere(c, di)) + '<div class="b2">' + bt('', 'Done here', () => setLeft(c, di, null)) + mapBtn(di, c) + '</div>' : bt('go', rides(c) ? 'Arrived' : 'Done here', () => setLeft(c, di, null)))
       + (c.eat && c.eat.length ? '<div class="b2">' + bt('', '🍽️ ' + c.eat.length + (c.eat.length === 1 ? ' place to eat' : ' places to eat'), () => openStop(di, c)) + '</div>' : '') + (fits.length ? '<div class="b2">' + bt('', '⏳ ' + (fits.length === 1 ? esc(fits[0].title) : fits.length + ' things to do here'), () => openStop(di, c)) + '</div>' : '') + upB + distBit(di, actS, k, ask && c)
       + (pv && !S.left[pv.id] && !here && !S.left[c.id] && now - hm(c.time) < 45 ? '<p class="un"><span>Still ' + (rides(pv) ? 'on the way' : 'at ' + esc(shortT(pv))) + '?</span>' + bt('', '+10 min', () => setLeft(pv, di, 10)) + '</p>' : '')
       + (S.ed ? (n ? moreRow(rides(c) || c.type === 'flight' ? 'Delayed' : 'Stay longer', m => setLeft(c, di, m)) : '') + (canSkip(c) ? '<div class="ed1">' + bt('w', 'Skip this', () => skipNow(c)) + '</div>' : '') : '') + lateBit(R) + undoBit(R, false, c) + foot + '</div>';
@@ -145,7 +169,7 @@ function nowTile(o) {
   if (!n) return '<div class="nt2 gap"><p class="k">That’s everything for today</p><p class="big m">Rest up</p>' + undoBit(R, S.ed) + foot + '</div>';
   const first = k === 0;
   return '<div class="nt2 ' + (first ? 'go2' : 'gap') + '"><p class="k">' + (first ? 'First, ' + esc(shortT(n)) + (n.travel ? '. Leave at ' : ' at ') + fmt(lv) : 'Free until ' + (n.travel ? 'you leave at ' : '') + fmt(lv)) + '</p><p class="big">' + (first ? 'In ' : '') + dur(lv - now) + '</p>' + (first ? my(n) : '')
-    + (at && (!first || lv - now <= 20) ? '<div class="b2">' + bt('', 'I’m already at ' + esc(shortT(n)), () => setHere(n, di)) + '</div>' : '') + upB + distBit(di, actS, k, null) + lateBit(R) + undoBit(R, false) + foot + '</div>';
+    + (at && (!first || lv - now <= 20) ? '<div class="b2">' + bt('', 'I’m already at ' + esc(shortT(n)), () => setHere(n, di)) + '</div>' : '') + (n.travel ? '<div class="b2">' + mapBtn(di, n) + '</div>' : '') + upB + distBit(di, actS, k, null) + lateBit(R) + undoBit(R, false) + foot + '</div>';
 }
 
 /* ---------- the day ---------- */
