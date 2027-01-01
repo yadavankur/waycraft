@@ -373,6 +373,7 @@ def with_look(src):
     """Lays web/look/ (day screen, date strip, Trip tab) over app.src.html."""
     read = lambda f: open(os.path.join(HERE, 'look', f), encoding='utf-8').read()
     assert src.count(BOOT) == 1 and src.count('</style>') >= 1
+    assert 'day-v2' not in src, 'the class on <html> must not also style something inside the app'
     return src.replace('</style>', '</style>\n<style>\n' + read('look.css') + '</style>', 1).replace(BOOT, '\n' + read('look.js') + BOOT)
 
 

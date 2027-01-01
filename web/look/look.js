@@ -1,7 +1,7 @@
 /* The Day screen, date strip and Trip tab.
    build_web.py adds this file to app.src.html just before the first render, and it replaces the older versions of these views there.
    The plan, the taps and every sheet live in app.src.html; this file only decides what is drawn. */
-document.documentElement.classList.add('look');
+document.documentElement.classList.add('day-v2');
 Object.assign(S, { ed: false, edT: 0, fl: false, cal: false, sx: null, sxDay: -1, sure: 0 });
 const bt = (cls, label, fn, al) => '<button class="' + cls + '"' + (al ? ' aria-label="' + esc(al) + '"' : '') + ' ' + act(fn) + '>' + label + '</button>';
 const goOff = s => hm(s.time) - (s.travel ? s.travel.minutes + (s.travel.bufferMinutes || 0) : 0);

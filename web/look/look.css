@@ -1,7 +1,7 @@
 /* Day screen, date strip and Trip tab. Comes after the main sheet. */
-.look { --night: #1C2842; --gold2: #F2D9A0; }
+.day-v2 { --night: #1C2842; --gold2: #F2D9A0; }
 .dh2 h1, .dh2 p, .nt2 p, .chg h2, .chg p, .sk3 p, .allc p, .th2, .dl2 h3 { margin: 0; }
-.look #app button { font-family: inherit; cursor: pointer; }
+.day-v2 #app button { font-family: inherit; cursor: pointer; }
 /* date strip */
 #app .strip { padding: calc(8px + env(safe-area-inset-top, 0px)) 8px 8px; gap: 4px; }
 #app .strip button:not(.cal), .allc button { height: 74px; padding: 0; border: 2.5px solid transparent; border-radius: 12px; background: transparent; color: var(--ink); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; }
@@ -25,7 +25,7 @@
 .dh2 { display: flex; align-items: center; gap: 10px; padding: 12px 14px 12px 20px; } .dh2 > div { flex: 1; min-width: 0; } .dh2 h1 { font-family: var(--mincho); font-weight: 800; font-size: 25px; line-height: 1.15; text-wrap: balance; } .dh2 p { font-size: 16px; font-weight: 500; line-height: 1.4; color: var(--body); }
 #app .fb { flex: none; width: 48px; height: 48px; padding: 0; border: 0; border-radius: 50%; background: #E7DFCF; color: var(--ink); display: flex; align-items: center; justify-content: center; } #app .fb.on { background: var(--ink); color: #fff; }
 #app .wp { margin-top: 8px; min-height: 46px; padding: 0 14px; border: 0; border-radius: 999px; background: #1F4A73; color: #fff; font-size: 15px; font-weight: 800; }
-.look #app .fchip { min-height: 46px; }
+.day-v2 #app .fchip { min-height: 46px; }
 /* earlier today */
 .er2 { display: flex; align-items: center; gap: 10px; width: 100%; padding: 10px 18px 10px 20px; border: 0; background: #E9E1CF; color: var(--ink); font-size: 16px; text-align: left; } .er2 > span { flex: 1; min-width: 0; }
 .er2 .em { display: flex; flex-wrap: wrap; gap: 3px 7px; margin-top: 4px; font-size: 21px; line-height: 1.2; } .er2 i { font-style: normal; } .er2 .sk { opacity: .35; }
@@ -33,7 +33,7 @@
 /* the now line and its pencil */
 .nl2 { display: flex; align-items: center; padding: 12px 14px 0; } .nl2 .nt { background: var(--shu); color: #fff; font-size: 16px; font-weight: 800; padding: 5px 13px; border-radius: 999px; font-variant-numeric: tabular-nums; } .nl2 i { flex: 1; height: 3px; background: var(--shu); }
 #app .pen { flex: none; width: 48px; height: 48px; padding: 0; border: 3px solid var(--shu); border-radius: 50%; background: var(--paper); color: var(--shu); display: flex; align-items: center; justify-content: center; } #app .pen.on { width: auto; padding: 0 22px; border-radius: 999px; background: var(--shu); color: #fff; font-size: 17px; font-weight: 800; }
-.look .lb { margin: 10px 14px 0; }
+.day-v2 .lb { margin: 10px 14px 0; }
 /* the tile */
 .nt2 { --bg: var(--paper); --fg: var(--ink); --soft: var(--body); --btn: var(--night); --btf: #fff; --ln: var(--line); margin: 10px 14px 0; padding: 16px 18px 14px; border-radius: 18px; background: var(--bg); color: var(--fg); overflow: hidden; display: flex; flex-direction: column; gap: 8px; }
 .nt2.gap { --bg: var(--green); --fg: #fff; --soft: #fff; --btn: #fff; --btf: var(--green); --ln: rgba(255,255,255,.4); } .nt2.ride, .nt2.go2 { --bg: var(--night); --fg: #fff; --soft: #E6EAF4; --btn: var(--gold2); --btf: #17150F; --ln: rgba(255,255,255,.35); } .nt2.only { padding: 0 18px; }
@@ -52,7 +52,7 @@
 .chg { background: var(--paper); padding: 18px 20px 8px; border-top: 1.5px solid var(--line); } .chg h2 { font-size: 20px; font-weight: 800; } .chg p { padding: 8px 0; font-size: 16px; color: var(--muted); } .cr { display: flex; align-items: center; gap: 12px; min-height: 58px; border-bottom: 1.5px solid var(--line-soft); } .cr span { flex: 1; min-width: 0; font-size: 16px; font-weight: 500; line-height: 1.35; } #app .cr button:not(.sw2), #app .rst { min-height: 50px; border: 0; background: none; color: var(--shu); font-size: 16px; font-weight: 800; padding: 0 4px; } #app .rst { padding: 0; text-align: left; }
 .sw2 { width: 62px; height: 44px; padding: 5px 0; border: 0; background: none; } .sw2 i { display: block; position: relative; height: 34px; border-radius: 17px; background: #6B6353; } .sw2 i::after { content: ''; position: absolute; top: 4px; left: 4px; width: 26px; height: 26px; border-radius: 50%; background: #fff; transition: left .15s; } .sw2[aria-checked=true] i { background: var(--green); } .sw2[aria-checked=true] i::after { left: 32px; }
 /* what's next */
-.look .secs { margin-top: 14px; } .look .psec { padding: 6px 0 8px; }
+.day-v2 .secs { margin-top: 14px; } .day-v2 .psec { padding: 6px 0 8px; }
 .lv2, .st2 > button { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 0 8px; width: 100%; padding: 9px 20px; border: 0; background: none; color: var(--ink); text-align: left; } .lv2 .e, .st2 .e { font-size: 27px; line-height: 1.15; }
 .lv2 b, .lv2 small, .st2 small { display: block; } #app .lv2 b { font-size: 19px; line-height: 1.25; color: var(--night); font-variant-numeric: tabular-nums; } .lv2 s, .st2 .tm s { font-weight: 600; font-size: .82em; opacity: .75; } #app .lv2 small, #app .st2 small { font-size: 15.5px; font-weight: 500; line-height: 1.4; color: var(--body); } #app .st2 small b { display: inline; font-size: inherit; } #app .lv2 small.bad, #app .st2 small.bad { color: var(--shu); font-weight: 800; }
 .st2 .tm { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; font-size: 16px; font-weight: 800; font-variant-numeric: tabular-nums; } .st2 .tm .pill { font-style: normal; margin: 0; align-self: center; } #app .st2 > button > span > b { display: block; font-size: 19px; line-height: 1.28; } .st2 .hr { display: block; font-size: 15.5px; font-weight: 600; color: var(--body); } .st2 .wh { font-size: 15.5px; color: var(--body); font-weight: 600; }
@@ -60,7 +60,7 @@
 /* tomorrow */
 .ngt { display: flex; align-items: center; gap: 12px; padding: 16px 16px 18px 20px; background: var(--night); color: #FFFDF8; } #app .ngt .g { flex: 1; min-width: 0; min-height: 48px; padding: 0; border: 0; background: none; color: inherit; text-align: left; font-size: 16px; font-weight: 600; } .ngt b { display: block; font-family: var(--mincho); font-weight: 800; font-size: 28px; line-height: 1.2; color: var(--gold2); } .ngt b.t { font-size: 22px; } .ngt small { display: block; font-size: 15px; font-weight: 500; } #app .ngt .a { flex: none; min-height: 50px; padding: 0 20px; border: 0; border-radius: 999px; background: var(--gold2); color: #17150F; font-size: 17px; font-weight: 800; }
 /* Trip tab */
-.look .trip .kanji { white-space: nowrap; }
+.day-v2 .trip .kanji { white-space: nowrap; }
 #app .sos2 { display: flex; align-items: center; gap: 16px; width: calc(100% - 28px); min-height: 76px; margin: 14px 14px 0; padding: 12px 18px; border: 0; border-radius: 18px; background: #B3261E; color: #fff; text-align: left; font-size: 18px; font-weight: 800; } .sos2 b { font-size: 26px; } .sos2 small { display: block; font-size: 15px; font-weight: 600; }
 .th2 { padding: 20px 20px 8px; font-size: 20px; font-weight: 800; } .dl2 { background: var(--paper); border-block: 1.5px solid var(--line); } .dl2 h3 { padding: 12px 20px 6px; font-size: 16px; color: var(--muted); } #app .dl2 button { display: grid; grid-template-columns: 74px 34px minmax(0, 1fr); align-items: center; width: 100%; min-height: 50px; padding: 6px 20px; border: 0; border-bottom: 1px solid var(--line-soft); background: none; color: var(--ink); text-align: left; font-size: 17px; font-weight: 500; } #app .dl2 .past { color: #665E4F; } #app .dl2 .today { background: var(--shu); color: #fff; } .dl2 span[aria-hidden] { font-size: 20px; }
 .tb2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; padding: 16px 14px 0; } .tb2 > * { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 72px; border: 0; border-radius: 18px; background: #E7DFCF; font-size: 17px; font-weight: 800; } #app .tb2 .d { background: var(--night); color: #fff; }
@@ -68,4 +68,4 @@
 .seg2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 6px 20px 12px; } #app .seg2 button { min-height: 48px; border: 2px solid var(--line); border-radius: 12px; background: var(--paper); color: var(--ink); font-size: 16px; font-weight: 800; } #app .seg2 .on { background: var(--night); border-color: var(--night); color: #fff; }
 /* strong contrast */
 html.hc .nt2.at { border: 3px solid #000; } html.hc .nt2.gap { --green: #0B3F27; } html.hc .nt2.ride, html.hc .nt2.go2 { --bg: #000; } html.hc .st2 small.ab { color: #000 !important; }
-@media (min-width: 1000px) { .look #app.wide .nt2, .look #app.wide .lb { max-width: 620px; margin-inline: auto; } .look #app.wide .nl2 { max-width: 660px; margin-inline: auto; } }
+@media (min-width: 1000px) { .day-v2 #app.wide .nt2, .day-v2 #app.wide .lb { max-width: 620px; margin-inline: auto; } .day-v2 #app.wide .nl2 { max-width: 660px; margin-inline: auto; } }
