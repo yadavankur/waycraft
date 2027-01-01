@@ -2,7 +2,7 @@
 """Build the trip app.
 
   python3 web/build_web.py                      -> web/dist/ (generic app, no trip data; safe to publish)
-  python3 web/build_web.py --embed TRIP.json --out FILE.html [--beta]
+  python3 web/build_web.py --embed TRIP.json --out FILE.html
                                                 -> one private file with a trip baked in (never commit it)
 
 The generic app gets its trip from (in order): the Android app, an embedded trip, or a file the
@@ -369,17 +369,15 @@ LLMS = """# Waycraft
 BOOT = '\nrender();\ncheckHash();'
 
 
-def with_beta(src):
-    """Waycraft Beta: the same app with web/beta/ laid over it. The main build never includes it."""
-    read = lambda f: open(os.path.join(HERE, 'beta', f), encoding='utf-8').read()
+def with_look(src):
+    """Lays web/look/ (day screen, date strip, Trip tab) over app.src.html."""
+    read = lambda f: open(os.path.join(HERE, 'look', f), encoding='utf-8').read()
     assert src.count(BOOT) == 1 and src.count('</style>') >= 1
-    return src.replace('</style>', '</style>\n<style>\n' + read('beta.css') + '</style>', 1).replace(BOOT, '\n' + read('beta.js') + BOOT)
+    return src.replace('</style>', '</style>\n<style>\n' + read('look.css') + '</style>', 1).replace(BOOT, '\n' + read('look.js') + BOOT)
 
 
-def page(embed_json=None, beta=False):
-    src = open(os.path.join(HERE, 'app.src.html'), encoding='utf-8').read()
-    if beta:
-        src = with_beta(src)
+def page(embed_json=None):
+    src = with_look(open(os.path.join(HERE, 'app.src.html'), encoding='utf-8').read())
     icons = json.load(open(os.path.join(HERE, 'icons.json'), encoding='utf-8'))
     js = lambda o: json.dumps(o, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
     src = src.replace('__ICONS__', js(icons))
@@ -393,12 +391,11 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--embed', help='trip JSON to bake in (private output only)')
     ap.add_argument('--out', help='output HTML file when embedding')
-    ap.add_argument('--beta', action='store_true', help='with --embed: use the Waycraft Beta look')
     ap.add_argument('--fragment', action='store_true', help='omit <html>/<head> (for hosts that add their own)')
     a = ap.parse_args()
     if a.embed:
         trip = json.load(open(a.embed, encoding='utf-8'))
-        body = page(trip, a.beta)
+        body = page(trip)
         title = (trip.get('ui') or {}).get('appTitle', 'Trip')
         html = ('<title>' + title + '</title>\n' + body) if a.fragment else HEAD.replace('<title>Trip</title>', '<title>' + title + '</title>') + body + '\n</body>\n</html>\n'
         html = html.replace('<link rel="manifest" href="manifest.webmanifest">\n', '').replace('<link rel="icon" href="icon.png" type="image/png">\n', '')
@@ -434,10 +431,6 @@ def main():
     if os.path.isdir(os.path.dirname(os.path.dirname(assets))):
         os.makedirs(assets, exist_ok=True)
         shutil.copy(os.path.join(app, 'index.html'), os.path.join(assets, 'index.html'))
-    # Waycraft Beta: a second app that installs next to the first
-    beta = os.path.join(root, 'android', 'app', 'src', 'beta', 'assets', 'web')
-    os.makedirs(beta, exist_ok=True)
-    open(os.path.join(beta, 'index.html'), 'w', encoding='utf-8').write(HEAD + page(beta=True) + '\n</body>\n</html>\n')
     print('wrote', dist)
 
 

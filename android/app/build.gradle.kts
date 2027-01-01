@@ -42,22 +42,6 @@ android {
         }
     }
 
-    // "beta" is a second app that installs next to the first, to try a new look without touching the one in use.
-    flavorDimensions += "look"
-    productFlavors {
-        create("stable") {
-            dimension = "look"
-            isDefault = true
-            buildConfigField("boolean", "REMINDERS", "true")
-        }
-        create("beta") {
-            dimension = "look"
-            applicationIdSuffix = ".beta"
-            versionNameSuffix = "-beta"
-            buildConfigField("boolean", "REMINDERS", "false")   // the first app already sends them
-        }
-    }
-
     buildTypes {
         release {
             isMinifyEnabled = false

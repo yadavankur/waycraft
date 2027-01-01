@@ -45,7 +45,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: waycraft-apk
-          path: android/app/build/outputs/apk/*/release/*.apk
+          path: android/app/build/outputs/apk/release/*.apk
 
       # Public download that always points at the newest build: <repo>/releases/latest/download/waycraft.apk
       - name: Publish as the latest release
@@ -53,8 +53,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          cp android/app/build/outputs/apk/stable/release/*.apk waycraft.apk
-          cp android/app/build/outputs/apk/beta/release/*.apk waycraft-beta.apk
-          gh release create "build-$GITHUB_RUN_NUMBER" waycraft.apk waycraft-beta.apk --target "$GITHUB_SHA" --latest \
+          cp android/app/build/outputs/apk/release/*.apk waycraft.apk
+          gh release create "build-$GITHUB_RUN_NUMBER" waycraft.apk --target "$GITHUB_SHA" --latest \
             --title "Waycraft build $GITHUB_RUN_NUMBER" \
-            --notes "Android 8 or newer. Open waycraft.apk on the phone to install; it installs over an earlier build and keeps the loaded trip. The app contains no trip data. waycraft-beta.apk is a second app with a new look on trial; it installs next to the first."
+            --notes "Android 8 or newer. Open waycraft.apk on the phone to install; it installs over an earlier build and keeps the loaded trip. The app contains no trip data."
