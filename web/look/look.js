@@ -80,7 +80,7 @@ function mapTo(di, s) {
   const url = dirUrl;
   if (k >= 0) {
     const st = R[k], off = g ? g.at[legsOf(r).indexOf(st)] != null : isDone(r) || !!S.here[s.id] || (isToday(r) && tripNow().min >= legRun(r).filter(o => o.st.line).pop().to);
-    if (!off) { const bus = st.mode === 'bus', ja = UI.lang === 'ja' && st.toJa; return { url: url(bus ? st.toJa || st.to : ja ? st.toJa.replace(/駅$/, '') + '駅' : st.to + ' Station', 'transit'), name: st.to + (bus || / station$/i.test(st.to) ? '' : ' Station') }; }
+    if (!off) { const bus = st.mode === 'bus', ja = UI.lang === 'ja' && st.toJa; return { url: url(bus ? st.toJa || st.to : ja ? st.toJa.replace(/駅$/, '') + '駅' : st.to + ' Station', 'transit'), name: st.to + (bus || / station$/i.test(st.to) ? '' : ' Station'), via: true }; }
     const to = r !== s || !rides(s) || s.toStay ? s : L.slice(i + 1).find(x => !rides(x)) || s, nx = R[k + 1];
     return { url: url(aim(to), (nx && MO[nx.mode]) || 'walking'), name: to.toStay && rides(to) ? 'your stay' : shortT(to) };
   }

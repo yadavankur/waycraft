@@ -336,9 +336,9 @@ html.hc .pill.timed { background: #fff; color: #000; border: 2px solid #000; }
 .staff hr { border: 0; border-top: 1.5px solid var(--line); margin: 2px 0; width: 100%; }
 .bigbtn { min-height: 52px; border: 0; border-radius: 14px; background: var(--ai); color: #fff; font-size: 17px; font-weight: 800; cursor: pointer; padding: 0 18px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; width: 100%; }
 .adr .nb, .show .ln b .nb { display: inline-block; max-width: 100%; font-size: inherit; color: inherit; margin: 0; } .bigbtn.adr { flex-direction: column; gap: 4px; padding: 14px 16px; } .bigbtn.adr b { font-size: 26px; line-height: 1.35; overflow-wrap: anywhere; }
-.obs { display: flex; gap: 4px; margin: 2px 14px 14px; } .story .obs { margin: 4px 0; width: 100%; }
-.ob { flex: 0 1 25%; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 5px; padding: 6px 2px; border: 0; border-radius: 14px; background: none; color: var(--ink); text-align: center; text-decoration: none; font: inherit; cursor: pointer; } .ob:active { background: var(--line-soft); }
-.ob .e { display: grid; place-items: center; width: 54px; height: 54px; border-radius: 50%; background: var(--washi); border: 1.5px solid var(--line); font-size: 27px; line-height: 1; } html.hc .ob .e { border: 2px solid #000; } .ob b { font-size: 15px; line-height: 1.2; } .ob small { font-size: 13px; line-height: 1.25; color: var(--body); overflow-wrap: anywhere; }
+.obs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 4px 16px 14px; } .story .obs { margin: 4px 0; width: 100%; } .ob:last-child:nth-child(odd) { grid-column: 1 / -1; }
+.ob { display: flex; align-items: center; gap: 10px; min-width: 0; min-height: 58px; box-sizing: border-box; padding: 6px 12px; border: 2px solid var(--night, #1D2742); border-radius: 12px; background: #fff; color: var(--ink); text-align: left; text-decoration: none; font: inherit; cursor: pointer; } .ob:active { background: var(--line-soft); } html.hc .ob { border-color: #000; }
+.ob .e { flex: none; font-size: 22px; line-height: 1; } .ob b { min-width: 0; font-size: 16px; font-weight: 700; line-height: 1.25; overflow-wrap: anywhere; }
 .bigbtn.shu { background: var(--shu); }
 .bigbtn.sec { background: var(--paper); color: var(--ink); border: 2px solid var(--ink); }
 .rules { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 14px 14px 0; }
@@ -1796,11 +1796,11 @@ const dirUrl = (q, m) => q && 'https://www.google.com/maps/dir/?api=1&destinatio
 const openOf = (di, s) => ({ map: mapTo(di, s), ride: !!TRANSIT[s.type], photo: TRANSIT[s.type] || ['hotel', 'checkout', 'rest', 'layover', 'flight'].includes(s.type) ? null : s.titleJa || s.place || (['sight', 'walk'].includes(s.type) ? s.title : null) });
 function openBox(o) {
   const L = o.links || [], web = L.filter(l => !MAIL.test(l.url || '')), off = web.find(l => /\bofficial\b/i.test(l.label) && !/unofficial/i.test(l.label)), site = off || (o.open.ride ? null : web[0]), M = o.open.map || {};
-  const a = (e, t, sub, url, al) => '<a class="ob" href="' + esc(url) + '" target="_blank" rel="noopener"' + (al ? ' aria-label="' + esc(al) + '"' : '') + '><span class="e" aria-hidden="true">' + e + '</span><b>' + t + '</b>' + (sub ? '<small>' + esc(sub) + '</small>' : '') + '</a>', B = [], sta = / station$/i.test(M.name || '') ? M.name.replace(/ station$/i, '') : '';
-  if (M.url) B.push(a('🗺️', 'Maps', sta && 'to ' + sta, M.url, 'Maps: directions' + (sta ? ' to ' + M.name : '')));
-  if (o.open.photo) B.push(a('📷', 'Photos', '', 'https://www.google.com/search?udm=2&q=' + encodeURIComponent(o.open.photo), 'Photos on Google Images'));
-  if (o.drv) B.push('<button class="ob" aria-label="Show the taxi driver" ' + act(() => set({ show: driverShow(o.drv) })) + '><span class="e" aria-hidden="true">🚕</span><b>Taxi</b></button>');
-  if (site) B.push(a('🌐', off ? 'Official site' : 'Website', '', site.url, off ? 'Official site' : 'Website: ' + site.label));
+  const t = (e, x) => '<span class="e" aria-hidden="true">' + e + '</span><b>' + esc(x) + '</b>', a = (e, x, url, al) => '<a class="ob" href="' + esc(url) + '" target="_blank" rel="noopener" aria-label="' + esc(al) + '">' + t(e, x) + '</a>', B = [], to = M.via || M.name === 'your stay' ? 'To ' + M.name : o.open.trip ? 'Directions there' : 'Directions here';
+  if (M.url) B.push(a('🗺️', to, M.url, to + ', in Google Maps'));
+  if (o.open.photo) B.push(a('📷', 'Google Images', 'https://www.google.com/search?udm=2&q=' + encodeURIComponent(o.open.photo), 'Photos on Google Images'));
+  if (o.drv) B.push('<button class="ob" ' + act(() => set({ show: driverShow(o.drv) })) + '>' + t('🚕', 'Address for taxi') + '</button>');
+  if (site) B.push(a('🌐', off ? 'Official site' : site.label.length > 26 ? site.label.split(/: | \(/)[0] : site.label, site.url, (off ? 'Official site' : site.label) + ', website'));
   return { html: B.length ? '<div class="obs">' + B.join('') + '</div>' : '', rest: L.filter(l => l !== site) };
 }
 /* Every road to the place you sleep leads to the same card: its page in Bookings. */
@@ -2200,8 +2200,8 @@ function travelSheet(di, id) {
   const t = s.travel, m = MODE[t.mode] || ['➡️', ''], buf = t.bufferMinutes || 0, arrive = hm(s.time), leave = arrive - t.minutes - buf;
   const all = stopsOf(di), prev = all[all.indexOf(s) - 1];
   const ent = entityOf(s);
-  return { nk: goKey(s), stay: s.stayId || s.toStay, drv: s.inPark ? null : driverPlace(s, ent), open: { map: mapTo(di, s), ride: true }, way: placeOf(s.placeId || ent.placeId), emoji: m[0], when: dp(days[di].date).long + ' · leave ' + fmt(leave) + ' → arrive ' + fmt(arrive), title: TRANSIT[s.type] && stayMap[s.toStay] ? 'Back to ' + stayMap[s.toStay].name : 'Travel to ' + s.title, ja: s.titleJa, jaLang: s.titleLang,
-    route: s.route, rs: s, rows: [['From', prev ? prev.title : ''], ['Journey', dur(t.minutes) + ' ' + m[1] + (buf ? ', plus ' + buf + ' min spare' : '') + (t.guess ? '. This is a guess from the distance: check Google Maps' : '')], ['Leave by', fmt(leave)]].concat(s.route ? [] : [['Route', t.guess ? 'Not in the trip file.' + (mapTo(di, s).url ? ' Use Maps above.' : '') : 'Short hop' + (mapTo(di, s).url ? ': use Maps above.' : ', follow the signs.')]]),
+  return { nk: goKey(s), stay: s.stayId || s.toStay, drv: s.inPark ? null : driverPlace(s, ent), open: { map: mapTo(di, s), ride: true, trip: true }, way: placeOf(s.placeId || ent.placeId), emoji: m[0], when: dp(days[di].date).long + ' · leave ' + fmt(leave) + ' → arrive ' + fmt(arrive), title: TRANSIT[s.type] && stayMap[s.toStay] ? 'Back to ' + stayMap[s.toStay].name : 'Travel to ' + s.title, ja: s.titleJa, jaLang: s.titleLang,
+    route: s.route, rs: s, rows: [['From', prev ? prev.title : ''], ['Journey', dur(t.minutes) + ' ' + m[1] + (buf ? ', plus ' + buf + ' min spare' : '') + (t.guess ? '. This is a guess from the distance: check Google Maps' : '')], ['Leave by', fmt(leave)]].concat(s.route ? [] : [['Route', t.guess ? 'Not in the trip file.' + (mapTo(di, s).url ? ' Use the directions above.' : '') : 'Short hop' + (mapTo(di, s).url ? ': use the directions above.' : ', follow the signs.')]]),
     links: [] };
 }
 
@@ -2370,7 +2370,7 @@ function mapTo(di, s) {
   const url = dirUrl;
   if (k >= 0) {
     const st = R[k], off = g ? g.at[legsOf(r).indexOf(st)] != null : isDone(r) || !!S.here[s.id] || (isToday(r) && tripNow().min >= legRun(r).filter(o => o.st.line).pop().to);
-    if (!off) { const bus = st.mode === 'bus', ja = UI.lang === 'ja' && st.toJa; return { url: url(bus ? st.toJa || st.to : ja ? st.toJa.replace(/駅$/, '') + '駅' : st.to + ' Station', 'transit'), name: st.to + (bus || / station$/i.test(st.to) ? '' : ' Station') }; }
+    if (!off) { const bus = st.mode === 'bus', ja = UI.lang === 'ja' && st.toJa; return { url: url(bus ? st.toJa || st.to : ja ? st.toJa.replace(/駅$/, '') + '駅' : st.to + ' Station', 'transit'), name: st.to + (bus || / station$/i.test(st.to) ? '' : ' Station'), via: true }; }
     const to = r !== s || !rides(s) || s.toStay ? s : L.slice(i + 1).find(x => !rides(x)) || s, nx = R[k + 1];
     return { url: url(aim(to), (nx && MO[nx.mode]) || 'walking'), name: to.toStay && rides(to) ? 'your stay' : shortT(to) };
   }
