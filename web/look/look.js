@@ -77,7 +77,7 @@ function mapTo(di, s) {
   const L = stopsOf(di).filter(x => !S.skip[x.id]), i = L.findIndex(x => x.id === s.id), pr = L[i - 1], line = x => { let k = -1; (x.route || []).forEach((q, j) => { if (q.line) k = j; }); return k; };
   const r = !rides(s) && line(s) < 0 && pr && rides(pr) && line(pr) >= 0 && !S.here[s.id] ? pr : s, R = r.route || [], k = line(r), g = prog(r), MO = { walk: 'walking', taxi: 'driving', train: 'transit', bus: 'transit' };
   const aim = x => { const q = destOf(x), g = spot(x); return q !== x.title ? q : g ? g.join(',') : null; }; // a bare title is often a phrase no map can find
-  const url = (q, m) => q && 'https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(q) + (m ? '&travelmode=' + m : '');
+  const url = dirUrl;
   if (k >= 0) {
     const st = R[k], off = g ? g.at[legsOf(r).indexOf(st)] != null : isDone(r) || !!S.here[s.id] || (isToday(r) && tripNow().min >= legRun(r).filter(o => o.st.line).pop().to);
     if (!off) { const bus = st.mode === 'bus', ja = UI.lang === 'ja' && st.toJa; return { url: url(bus ? st.toJa || st.to : ja ? st.toJa.replace(/駅$/, '') + '駅' : st.to + ' Station', 'transit'), name: st.to + (bus || / station$/i.test(st.to) ? '' : ' Station') }; }
@@ -87,12 +87,6 @@ function mapTo(di, s) {
   return { url: url(aim(s), s.travel && MO[s.travel.mode]), name: shortT(s) };
 }
 const mapBtn = (di, s) => { const m = mapTo(di, s); return !m.url ? '' : '<a href="' + esc(m.url) + '" target="_blank" rel="noopener">🗺️ Map to ' + esc(m.name) + '</a>'; };
-/* The same target for the Directions link inside a stop's or a journey's sheet. */
-{ const old = renderLayer; renderLayer = function () {
-  old(); const q = S.sheet; if (!q || (q.kind !== 'stop' && q.kind !== 'travel')) return;
-  const s = stopsOf(q.di).find(x => x.id === q.id), a = s && document.querySelector('#layer a[href*="/maps/dir/"]'); if (!a) return;
-  const m = mapTo(q.di, s); if (!m.url) return; a.href = m.url; const w = document.createTreeWalker(a, NodeFilter.SHOW_TEXT); let t; while ((t = w.nextNode())) if (t.nodeValue.includes('Directions in Google Maps')) { t.nodeValue = t.nodeValue.replace('Directions in Google Maps', 'Map to ' + m.name); break; }
-}; }
 
 /* ---------- the tile under the now line: what matters this minute ---------- */
 function moveUp(di, R) { // you're ahead: what leaving early would do
