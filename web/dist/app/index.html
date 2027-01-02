@@ -127,10 +127,12 @@ html.hc .wxb { background: #000; border: 2px solid #000; } html.hc .wxb button {
 .note.has { padding: 12px 14px; border: 0; border-left: 5px solid #E0A526; border-radius: 4px 12px 12px 4px; background: #FFF3CF; cursor: pointer; }
 .note.has b { display: flex; justify-content: space-between; font-size: 14px; color: #5E4708; } .note.has b span { text-decoration: underline; }
 .note.has .t { display: block; margin-top: 4px; font-size: 18px; font-weight: 600; white-space: pre-wrap; overflow-wrap: anywhere; }
+.nc { display: inline-flex; align-items: flex-start; gap: 6px; max-width: 100%; box-sizing: border-box; width: fit-content; margin: 5px 0 3px; padding: 3px 11px 3px 8px; border-radius: 9px; background: #FFF3CF; color: #1a1a1a; font-size: 16px; font-weight: 700; line-height: 1.4; white-space: pre-wrap; overflow-wrap: anywhere; } .nc i { font-style: normal; font-size: .85em; } .nc svg { flex: none; margin-top: 2px; } .nc.x { min-height: 32px; padding-right: 8px; cursor: pointer; } .nc.on { font-weight: 600; }
+.nmore { display: block; min-height: 44px; margin: -12px 20px 6px; padding: 0 4px; border: 0; background: none; color: var(--ai); font: inherit; font-size: 16px; font-weight: 800; text-decoration: underline; cursor: pointer; } .note label small { font-weight: 500; color: var(--muted); display: block; font-size: 14px; }
 .note label { display: block; font-size: 14px; font-weight: 700; margin-bottom: 6px; }
 .note textarea { width: 100%; box-sizing: border-box; padding: 12px; border: 2.5px solid var(--ink); border-radius: 12px; font: inherit; font-size: 18px; background: #fff; color: var(--ink); resize: vertical; }
 .note div { display: flex; gap: 10px; margin-top: 8px; } .note div button { min-height: 44px; padding: 0 20px; border: 0; border-radius: 999px; background: var(--ink); color: #fff; font: inherit; font-size: 16px; font-weight: 800; cursor: pointer; } .note div .del { background: none; color: var(--shu); }
-.npw { position: fixed; inset: 0; z-index: 90; display: flex; align-items: center; justify-content: center; padding: 28px; background: rgba(20, 18, 14, .35); }
+.npw { position: fixed; inset: 0; z-index: 90; display: flex; align-items: flex-end; justify-content: center; padding: 28px; background: rgba(20, 18, 14, .35); }
 .np { max-width: 420px; width: 100%; box-sizing: border-box; padding: 20px 22px; background: #FFF3CF; color: #1a1a1a; clip-path: polygon(16px 0, calc(100% - 16px) 0, 100% 16px, 100% calc(100% - 16px), calc(100% - 16px) 100%, 16px 100%, 0 calc(100% - 16px), 0 16px); }
 .np small { font-size: 14px; font-weight: 700; color: #5E4708; } .np p { margin: 6px 0 0; font-size: 22px; font-weight: 700; line-height: 1.35; white-space: pre-wrap; overflow-wrap: anywhere; max-height: 60vh; overflow-y: auto; }
 .eat .enote { justify-self: start; min-height: 40px; padding: 0 12px; margin: 4px 8px 0 0; border: 2px solid var(--line); border-radius: 999px; background: none; font: inherit; font-size: 14px; font-weight: 700; color: var(--body); cursor: pointer; } .eat .n.mynote { background: #FFF3CF; padding: 6px 10px; border-radius: 6px; color: #1a1a1a; font-weight: 600; }
@@ -334,11 +336,9 @@ html.hc .pill.timed { background: #fff; color: #000; border: 2px solid #000; }
 .staff hr { border: 0; border-top: 1.5px solid var(--line); margin: 2px 0; width: 100%; }
 .bigbtn { min-height: 52px; border: 0; border-radius: 14px; background: var(--ai); color: #fff; font-size: 17px; font-weight: 800; cursor: pointer; padding: 0 18px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; width: 100%; }
 .adr .nb, .show .ln b .nb { display: inline-block; max-width: 100%; font-size: inherit; color: inherit; margin: 0; } .bigbtn.adr { flex-direction: column; gap: 4px; padding: 14px 16px; } .bigbtn.adr b { font-size: 26px; line-height: 1.35; overflow-wrap: anywhere; }
-.obox { margin: 4px 20px 14px; padding: 14px; border-radius: 18px; background: var(--ai); color: #fff; } .obox h3 { margin: 0 0 10px 2px; font-size: 24px; font-weight: 800; line-height: 1.2; color: #fff; letter-spacing: 0; text-transform: none; }
-.story .obox { margin: 4px 0; width: 100%; box-sizing: border-box; text-align: left; }
-.obs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; } .ob:last-child:nth-child(odd) { grid-column: 1 / -1; }
-.ob { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 10px; align-content: center; align-items: center; min-height: 64px; padding: 8px 12px; border: 0; border-radius: 12px; background: var(--paper); color: var(--ink); text-align: left; text-decoration: none; font: inherit; cursor: pointer; }
-.ob .e { grid-row: span 2; font-size: 26px; line-height: 1; } .ob b { font-size: 17px; line-height: 1.2; } .ob small { font-size: 13px; line-height: 1.25; color: var(--muted); overflow-wrap: anywhere; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; } .ob b:last-child { grid-row: span 2; }
+.obs { display: flex; gap: 4px; margin: 2px 14px 14px; } .story .obs { margin: 4px 0; width: 100%; }
+.ob { flex: 0 1 25%; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 5px; padding: 6px 2px; border: 0; border-radius: 14px; background: none; color: var(--ink); text-align: center; text-decoration: none; font: inherit; cursor: pointer; } .ob:active { background: var(--line-soft); }
+.ob .e { display: grid; place-items: center; width: 54px; height: 54px; border-radius: 50%; background: var(--washi); border: 1.5px solid var(--line); font-size: 27px; line-height: 1; } html.hc .ob .e { border: 2px solid #000; } .ob b { font-size: 15px; line-height: 1.2; } .ob small { font-size: 13px; line-height: 1.25; color: var(--body); overflow-wrap: anywhere; }
 .bigbtn.shu { background: var(--shu); }
 .bigbtn.sec { background: var(--paper); color: var(--ink); border: 2px solid var(--ink); }
 .rules { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 14px 14px 0; }
@@ -721,7 +721,7 @@ rt { padding: 0 .1em; }
 #app .nt2 .go { width: 100%; min-height: 56px; margin-top: 4px; padding: 8px 14px; border: 0; border-radius: 14px; background: var(--btn); color: var(--btf); font-size: 19px; font-weight: 800; }
 .b2:empty { display: none; } .b2 { display: flex; flex-wrap: wrap; gap: 8px; } #app .b2 button, #app .b2 a { display: flex; align-items: center; justify-content: center; text-align: center; text-decoration: none; flex: 1 1 auto; min-height: 48px; padding: 6px 14px; border: 2px solid var(--ln); border-radius: 14px; background: transparent; color: var(--fg); font-size: 16px; font-weight: 700; } .nt2.at .b2 button, .nt2.at .b2 a { border-color: var(--night); }
 #app .un, #app .ds { display: flex; align-items: center; gap: 10px; font-size: 16px; font-weight: 500; } .un span, .ds span { flex: 1; min-width: 0; } #app .un button, #app .ds button { flex: none; max-width: 100%; min-height: 46px; padding: 0 2px; border: 0; background: none; color: var(--fg); font-size: 16px; font-weight: 800; text-decoration: underline; text-underline-offset: 3px; text-align: left; }
-#app .nt2 .lt { padding: 8px 12px; border-radius: 10px; background: #FFF3CF; color: #5E4708; font-size: 15px; font-weight: 700; } #app .nt2 .mn { padding: 8px 12px; border-radius: 10px; background: #FFF3CF; color: #1a1a1a; font-size: 18px; font-weight: 700; white-space: pre-wrap; overflow-wrap: anywhere; }
+#app .nt2 .lt { padding: 8px 12px; border-radius: 10px; background: #FFF3CF; color: #5E4708; font-size: 15px; font-weight: 700; } #app .nt2 .nc { align-self: flex-start; font-size: 18px; padding: 6px 12px; }
 .pg2 { display: flex; gap: 5px; margin-top: 6px; } .pg2 i { flex: 1; height: 8px; border-radius: 4px; background: #6F7DA3; } .pg2 .done { background: #9FD8B4; } .pg2 .cur { background: var(--gold2); } .sts { display: flex; justify-content: space-between; gap: 8px; font-size: 14px; font-weight: 700; } .sts span:last-child { text-align: right; } .sts span:not(:first-child):not(:last-child) { text-align: center; }
 .sk2 { display: flex; align-items: center; gap: 12px; margin: 0 -18px; padding: 10px 10px 10px 18px; background: var(--green-soft); color: var(--ink); } .nt2 > .sk2:last-child { margin-bottom: -14px; } .nt2.only > .sk2:last-child { margin-bottom: 0; } .sk2 span { flex: 1; min-width: 0; font-size: 16px; font-weight: 500; line-height: 1.35; } .sk2 b { display: block; } #app .sk2 button { flex: none; min-height: 48px; padding: 0 16px; border: 2.5px solid var(--green); border-radius: 999px; background: #fff; color: var(--green); font-size: 16px; font-weight: 800; }
 .sk3 { margin: 4px 14px 8px; border: 2px dashed var(--muted); border-radius: 14px; overflow: hidden; } .sk3 .sk2 { margin: 0; background: rgba(255,255,255,.55); } .sk3 p { padding: 0 18px 10px; background: rgba(255,255,255,.55); font-size: 15px; font-weight: 700; color: var(--green); }
@@ -816,7 +816,7 @@ const dayLabel = n => UI.stamp === 'kanji' ? (n <= 10 ? (n === 10 ? '十' : KNUM
 const KEY = TRIP.stateKey || ('trip-state-' + (TRIP.id || 'default'));
 let saved = {};
 try { saved = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { saved = {}; }
-const S = { contacts: saved.contacts || [], tab: saved.tab || 'day', dayIdx: null, filter: '', expandPast: false, choice: saved.choice || {}, status: saved.status || {}, packed: saved.packed || {}, lang: saved.lang || Object.keys(FOOD)[0], sz: saved.sz != null ? saved.sz : (saved.hc ? 2 : 1), hc: !!saved.hc, skip: saved.skip || {}, again: saved.again || {}, wet: saved.wet || {}, notes: saved.notes || {}, mine: saved.mine || [], shop: saved.shop || {}, left: saved.left || {}, here: saved.here || {}, swap: saved.swap || {}, tix: saved.tix || {}, legs: saved.legs || {}, near: !!saved.near, early: saved.early || {}, stayOn: saved.stayOn || {}, lgOpen: {}, lgLt: {}, td: null, dcOpen: {}, okSq: saved.okSq || {}, doneOpen: {}, edit: null, np: null, q: '', find: false, peek: {}, story: null, sheet: null, show: null, toast: null, slide: '' };
+const S = { nx: {}, contacts: saved.contacts || [], tab: saved.tab || 'day', dayIdx: null, filter: '', expandPast: false, choice: saved.choice || {}, status: saved.status || {}, packed: saved.packed || {}, lang: saved.lang || Object.keys(FOOD)[0], sz: saved.sz != null ? saved.sz : (saved.hc ? 2 : 1), hc: !!saved.hc, skip: saved.skip || {}, again: saved.again || {}, wet: saved.wet || {}, notes: saved.notes || {}, mine: saved.mine || [], shop: saved.shop || {}, left: saved.left || {}, here: saved.here || {}, swap: saved.swap || {}, tix: saved.tix || {}, legs: saved.legs || {}, near: !!saved.near, early: saved.early || {}, stayOn: saved.stayOn || {}, lgOpen: {}, lgLt: {}, td: null, dcOpen: {}, okSq: saved.okSq || {}, doneOpen: {}, edit: null, np: null, q: '', find: false, peek: {}, story: null, sheet: null, show: null, toast: null, slide: '' };
 const persist = () => { try { localStorage.setItem(KEY, JSON.stringify({ contacts: S.contacts, tab: S.tab, choice: S.choice, status: S.status, packed: S.packed, lang: S.lang, hc: S.hc, sz: S.sz, skip: S.skip, again: S.again, wet: S.wet, notes: S.notes, mine: S.mine, shop: S.shop, left: S.left, here: S.here, swap: S.swap, tix: S.tix, legs: S.legs, near: S.near, early: S.early, stayOn: S.stayOn, okSq: S.okSq })); } catch (e) {} };
 const D = TRIP, days = D.days;
 const legMap = {}; D.flights.forEach(f => f.legs.forEach(l => { legMap[l.flight] = { f, l }; }));
@@ -1415,11 +1415,22 @@ const goKey = s => 'go:' + String(s.id).split('@')[0];
 const nm = k => noteOf(k).trim() ? '<i class="nb" role="img" aria-label="Has a note">📝</i> ' : '';
 const dn = k => ' data-n="' + esc(k) + '"';
 function editNote(k) { S.edit = k; renderLayer(); const el = document.getElementById('nt'); if (el) { el.focus(); el.setSelectionRange(el.value.length, el.value.length); } }
-function noteBox(k) {
-  const t = noteOf(k);
-  if (S.edit === k) return '<div class="note"><label for="nt">📝 My note</label><textarea id="nt" rows="3" data-k="' + esc(k) + '" placeholder="Gate, seat, a reminder…">' + esc(t) + '</textarea><div><button ' + act(() => { S.edit = null; render(); }) + '>Done</button>' + (t.trim() ? '<button class="del" ' + act(() => { S.edit = null; set({ notes: Object.assign({}, S.notes, { [k]: '' }) }); flash('Note deleted'); }) + '>Delete</button>' : '') + '</div></div>';
-  return t.trim() ? '<button class="note has" ' + act(() => editNote(k)) + '><b>📝 My note <span>Edit</span></b><span class="t">' + esc(t.trim()) + '</span></button>' : '<button class="note add" ' + act(() => editNote(k)) + '>📝 Add a note</button>';
+/* A note on the day itself: up to SHORT letters in full, anything longer cut, with a tap to open it in place. */
+const SHORT = 10, chars = t => Array.from(t).length, cut = (t, n) => Array.from(t).slice(0, n).join('').trimEnd() + '…';
+function noteChip(k, max) {
+  const t = noteOf(k).trim(), n = max || SHORT; if (!t) return '';
+  if (chars(t) <= n && !t.includes('\n')) return '<span class="nc"><i aria-hidden="true">📝</i>' + esc(t) + '</span>';
+  const on = !!S.nx[k];
+  return '<span class="nc x' + (on ? ' on' : '') + '" role="button" tabindex="0" aria-expanded="' + on + '" ' + act(() => { S.nx[k] = !on; render(); }) + '><i aria-hidden="true">📝</i><span>' + esc(on ? t : cut(t.replace(/\s+/g, ' '), n)) + '</span>' + icon(on ? 'ChevronUp' : 'ChevronDown', 18, 2.6) + '</span>';
 }
+const NOTE_MAX = 120;
+/* In a stop's details. Empty: nothing here, the small Note button (noteAdd) is enough. */
+function noteBox(k) {
+  const t = noteOf(k).trim(), long = chars(t) > NOTE_MAX, on = !!S.nx[k];
+  if (S.edit === k) return '<div class="note"><label for="nt">📝 My note <small>' + SHORT + ' letters or fewer show in full on the day</small></label><textarea id="nt" rows="2" data-k="' + esc(k) + '" placeholder="Gate 25B">' + esc(noteOf(k)) + '</textarea><div><button ' + act(() => { S.edit = null; render(); }) + '>Done</button>' + (t ? '<button class="del" ' + act(() => { S.edit = null; set({ notes: Object.assign({}, S.notes, { [k]: '' }) }); flash('Note deleted'); }) + '>Delete</button>' : '') + '</div></div>';
+  return t ? '<button class="note has" ' + act(() => editNote(k)) + '><b>📝 My note <span>Edit</span></b><span class="t">' + esc(long && !on ? cut(t, NOTE_MAX) : t) + '</span></button>' + (long ? '<button class="nmore" ' + act(() => { S.nx[k] = !on; render(); }) + '>' + (on ? 'Show less' : 'Show all') + '</button>' : '') : '';
+}
+const noteAdd = k => k && S.edit !== k && !noteOf(k).trim() ? '<button class="na" ' + act(() => editNote(k)) + '>📝 Note</button>' : '';
 function noteFor(k) {
   const i = k.indexOf(':'), p = k.slice(0, i), id = k.slice(i + 1);
   if (p === 'stop' || p === 'go') { const b = baseStop[id]; return b ? { e: b.s.emoji || EMO[b.s.type] || '📍', t: (p === 'go' ? 'Travel to ' : '') + b.s.title } : null; }
@@ -1434,7 +1445,7 @@ const lpStop = () => { clearTimeout(lpT); lpT = null; };
 document.addEventListener('pointerdown', ev => {
   lpHit = false; lpStop(); const el = ev.target.closest('[data-n]'); if (!el || ev.button) return;
   lpX = ev.clientX; lpY = ev.clientY; const k = el.getAttribute('data-n');
-  lpT = setTimeout(() => { lpT = null; lpHit = true; tx = null; if (noteOf(k).trim()) { S.np = k; renderLayer(); } }, 480);
+  lpT = setTimeout(() => { lpT = null; lpHit = true; tx = null; if (noteOf(k).trim()) { if (el.querySelector('.nc')) { S.nx[k] = !S.nx[k]; render(); } else { S.np = k; renderLayer(); } } }, 480);
 });
 document.addEventListener('pointermove', ev => { if (lpT && Math.hypot(ev.clientX - lpX, ev.clientY - lpY) > 10) lpStop(); });
 ['pointerup', 'pointercancel'].forEach(e => document.addEventListener(e, lpStop));
@@ -1785,12 +1796,12 @@ const dirUrl = (q, m) => q && 'https://www.google.com/maps/dir/?api=1&destinatio
 const openOf = (di, s) => ({ map: mapTo(di, s), ride: !!TRANSIT[s.type], photo: TRANSIT[s.type] || ['hotel', 'checkout', 'rest', 'layover', 'flight'].includes(s.type) ? null : s.titleJa || s.place || (['sight', 'walk'].includes(s.type) ? s.title : null) });
 function openBox(o) {
   const L = o.links || [], web = L.filter(l => !MAIL.test(l.url || '')), off = web.find(l => /\bofficial\b/i.test(l.label) && !/unofficial/i.test(l.label)), site = off || (o.open.ride ? null : web[0]), M = o.open.map || {};
-  const a = (e, t, sub, url) => '<a class="ob" href="' + esc(url) + '" target="_blank" rel="noopener"><span class="e" aria-hidden="true">' + e + '</span><b>' + t + '</b>' + (sub ? '<small>' + esc(sub) + '</small>' : '') + '</a>', B = [];
-  if (M.url) B.push(a('🗺️', 'Maps', / station$/i.test(M.name || '') ? 'To ' + M.name : 'Directions', M.url));
-  if (o.open.photo) B.push(a('📷', 'Photos', 'Google Images', 'https://www.google.com/search?udm=2&q=' + encodeURIComponent(o.open.photo)));
-  if (o.drv) B.push('<button class="ob" ' + act(() => set({ show: driverShow(o.drv) })) + '><span class="e" aria-hidden="true">🚕</span><b>Taxi</b><small>Show the driver</small></button>');
-  if (site) B.push(a('🌐', off ? 'Official site' : 'Website', off ? '' : site.label, site.url));
-  return { html: B.length ? '<div class="obox"><h3>Open</h3><div class="obs">' + B.join('') + '</div></div>' : '', rest: L.filter(l => l !== site) };
+  const a = (e, t, sub, url, al) => '<a class="ob" href="' + esc(url) + '" target="_blank" rel="noopener"' + (al ? ' aria-label="' + esc(al) + '"' : '') + '><span class="e" aria-hidden="true">' + e + '</span><b>' + t + '</b>' + (sub ? '<small>' + esc(sub) + '</small>' : '') + '</a>', B = [], sta = / station$/i.test(M.name || '') ? M.name.replace(/ station$/i, '') : '';
+  if (M.url) B.push(a('🗺️', 'Maps', sta && 'to ' + sta, M.url, 'Maps: directions' + (sta ? ' to ' + M.name : '')));
+  if (o.open.photo) B.push(a('📷', 'Photos', '', 'https://www.google.com/search?udm=2&q=' + encodeURIComponent(o.open.photo), 'Photos on Google Images'));
+  if (o.drv) B.push('<button class="ob" aria-label="Show the taxi driver" ' + act(() => set({ show: driverShow(o.drv) })) + '><span class="e" aria-hidden="true">🚕</span><b>Taxi</b></button>');
+  if (site) B.push(a('🌐', off ? 'Official site' : 'Website', '', site.url, off ? 'Official site' : 'Website: ' + site.label));
+  return { html: B.length ? '<div class="obs">' + B.join('') + '</div>' : '', rest: L.filter(l => l !== site) };
 }
 /* Every road to the place you sleep leads to the same card: its page in Bookings. */
 const stayBtn = id => stayMap[id] ? '<div class="btns" style="padding-top:4px;padding-bottom:12px"><button class="bigbtn sec staylink" ' + act(() => { const b = S.sheet; set({ sheet: { kind: 'entity', key: 's:' + id, back: b } }); }) + '>🏨 ' + esc(stayMap[id].name) + ': address and door codes</button></div>' : '';
@@ -1896,15 +1907,17 @@ function sheetHtml() {
   let h = '<div class="scrim" ' + act(() => set({ sheet: null })) + '></div><div class="sheet" role="dialog" aria-modal="true" aria-label="' + esc(o.title) + '"><div class="grab"></div><button class="x" aria-label="Close" ' + act(() => set({ sheet: null })) + '>' + icon('X', 22, 2.5) + '</button>';
   h += '<div class="sh-head"><span class="e">' + o.emoji + '</span><span class="w">' + esc(o.when) + '</span><h2>' + esc(o.title) + '</h2>' + (o.ja ? '<span class="ja" lang="' + (o.jaLang || UI.lang) + '" ' + act(() => set({ show: { lines: [{ l: o.ja, e: o.title, size: 42, lang: o.jaLang || UI.lang, hira: true }] } })) + '>' + rbh(o.ja, o.jaLang) + '</span>' : '') + (o.status === 'booked' ? '<span class="pill booked" style="align-self:flex-start;margin-top:6px">Booked</span>' : '') + '</div>';
   if (o.status === 'tbd' && o.key) h += '<div class="aheadnote">Book ahead: this is better reserved before the day.</div>';
+  if (o.about) h += '<p class="sh-about">' + esc(o.about) + '</p>';
   if (o.late) h += S.left[o.late.id] ? '<div class="lb"><span><b>' + (isDone(o.late) ? '✓ ' + (rides(o.late) ? 'Arrived ' : 'Left at ') : '⏱️ Until ') + fmt(S.left[o.late.id].at) + '</b></span><button ' + act(() => unLeft([o.late.id])) + '>Undo</button></div>' + (isDone(o.late) ? '' : doneRow(o.late, S.sheet.di)) : doneRow(o.late, S.sheet.di);
   if (o.here) h += '<div class="lb"><span><b>📍 Here since ' + fmt(o.here.at) + '</b></span>' + (S.left[o.sid] ? '' : '<button ' + act(() => unHere(o.sid)) + '>Undo</button>') + '</div>';
-  if (o.arr) h += '<div class="dr">' + hereBtn(o.arr, o.di0, true) + '</div>';
-  if (o.html) h += o.html;
+  const na = o.nk ? noteAdd(o.nk) : '';
+  if (o.arr) h += '<div class="dr">' + hereBtn(o.arr, o.di0, true) + na + '</div>';
+  else if (na) h += h.endsWith('</div>') && o.late && !isDone(o.late) ? (h = h.slice(0, -6), na + '</div>') : '<div class="dr">' + na + '</div>';
   if (o.nk) h += noteBox(o.nk);
+  if (o.html) h += o.html;
   if (o.open) { const ob = openBox(o); h += ob.html; o.links = ob.rest; }
   h += stayBtn(o.stay);
   h += jaButtons(o.way, o.ref, o.bja, o.title);
-  if (o.about) h += '<p class="sh-about">' + esc(o.about) + '</p>';
   if (o.look && o.look.length) h += '<div class="look"><h3><span class="mincho" lang="' + UI.lang + '">' + esc(LX('lookFor')) + '</span> Look for</h3><ul>' + o.look.map(x => '<li><span>' + esc(x) + '</span></li>').join('') + '</ul></div>';
   h += extrasHtml(o.extras);
   if (o.goTo) h += '<div class="btns" style="padding-top:0;padding-bottom:12px"><button class="bigbtn" ' + act(() => set({ sheet: { kind: 'travel', di: S.sheet.di, id: o.goTo } })) + '>🚆 How to get here</button></div>';
@@ -2398,6 +2411,7 @@ function rideTile(s, di, now, R, still) {
     + '<p class="s"><b>' + (c.wait ? mins + ' once it’s moving' : c.over >= 2 ? 'Should be there by now. Check the station signs' : c.to - now < 2 ? 'Nearly there' : 'In ' + (c.exact ? '' : 'about ') + mins) + '</b></p>';
   else if (st.line) h += '<p class="k">' + (c.x.depart ? fmt(c.x.depart) + ' train' : 'Take the') + '</p><p class="big m">' + esc(st.line) + jnB(st.lineJa) + '</p>' + (c.x.train ? '<p class="s"><b>' + esc(c.x.train) + '</b></p>' : '') + (st.toward ? '<p class="s">Towards ' + esc(st.toward) + jnB(st.towardJa) + '</p>' : '') + '<p class="s">Get off at <b>' + esc(st.to) + '</b>' + jnB(st.toJa) + (st.mins ? ', ' + dur(st.mins) : '') + '</p>' + (tixNote(s, st) ? '<p class="s">⚠️ ' + esc(tixNote(s, st)) + '</p>' : '');
   else h += (g || now >= lv ? '<p class="k">Now</p>' : '') + '<p class="big m">' + esc(st.text || '') + '</p>' + (st.mins ? '<p class="s">' + dur(st.mins) + '</p>' : '');
+  h += noteChip(stopKey(s), 60) + noteChip(goKey(s), 60);
   if (seatTxt(c.x)) h += '<p class="s">🎟️ <b>' + esc(seatTxt(c.x)) + '</b></p>';
   const N = L.filter(o => o.st.line).map(o => o.st.to), fr = (L.find(o => o.st.line) || { st: {} }).st.frm, ns = fr ? [fr].concat(N) : N, lab = ns.length > 1 && ns.length < 5 && ns.join('').length < 44; // stations on the line, or plain steps if they don't fit
   if (L.length > 1) h += '<div class="pg2" aria-label="Step ' + (c.j + 1) + ' of ' + L.length + '">' + (lab ? L.filter(o => o.st.line) : L).map(o => '<i class="' + o.state + '"></i>').join('') + '</div>' + (lab ? '<div class="sts">' + ns.map(x => '<span>' + esc(x) + '</span>').join('') + '</div>' : '');
@@ -2416,7 +2430,7 @@ function rideTile(s, di, now, R, still) {
 function nowTile(o) {
   const { di, now, actS, k, c, n, jr, R, sk } = o, foot = skippedBits(sk);
   if (jr) return rideTile(jr, di, now, R, c && c !== jr && !rides(c) ? c : null) + (foot ? '<div class="nt2 only">' + foot + '</div>' : '');
-  const my = s => { const t = noteOf(stopKey(s)).trim(); return t ? '<p class="mn">📝 ' + esc(t) + '</p>' : ''; };
+  const my = s => noteChip(stopKey(s), 60);
   const head = (s, big) => '<button class="hd" ' + act(() => openStop(di, s)) + '><span class="e">' + emoOf(s) + '</span><span><b>' + esc(s.title) + '</b>' + (s.titleJa ? '<small lang="' + (s.titleLang || UI.lang) + '">' + rbh(s.titleJa, s.titleLang) + '</small>' : '') + '</span>' + icon('ChevronRight', 22) + '</button>' + (s.flightLeg ? '<p class="s">' + flightLine(s) + '</p>' : '');
   const lv = n ? goOff(n) : null, late = n && now >= lv && (n.travel || !c), up = moveUp(di, R), upB = up ? '<div class="b2">' + bt('', 'Go early: ' + esc(shortT(up.n)) + ' at ' + fmt(up.n.time), () => { set(up.q); flash('Moved up'); }) + '</div>' : '';
   const at = n && canHere(n) && !S.here[n.id];
@@ -2489,10 +2503,10 @@ viewDay = function () {
       if (SK(s.id)) { const nx = stops.slice(i + 1).find(x => !SK(x.id)), a = goOff(s), z = nx ? goOff(nx) : null; h += '<div class="sk3">' + skippedBits([s]) + (z == null ? '' : z - a >= 10 ? '<p>Free ' + fmt(a) + ' to ' + fmt(z) + '</p>' : '') + '</div>'; return; }
       const ia = actS.indexOf(s), e = entityOf(s), isN = s === n, keep = !F || fKeep(F, s) || isN, t = s.travel;
       if (!keep) { h += '<button class="thin" data-s="' + esc(s.id) + '" ' + act(() => openStop(selIdx, s)) + '><span class="tm">' + fmt(s.time) + '</span><span class="em">' + emoOf(s) + '</span><span class="tt">' + esc(s.title) + '</span></button>'; return; }
-      if (hasLv(s) && s !== jr && !(isN && now >= goOff(s))) { const m = MODE[t.mode] || ['➡️', ''], ls = lineSummary(s.route), l = goOff(s), f0 = rides(s) && (s.route || [])[0], veh = f0 && !f0.line && (f0.mode === 'taxi' || f0.mode === 'bus') ? f0 : null; /* a taxi or bus to the train comes first, not the walk to its stop */ h += '<button class="lv2"' + dn(goKey(s)) + ' ' + act(() => set({ sheet: { kind: 'travel', di: selIdx, id: s.id } })) + '><span class="e" aria-hidden="true">' + (veh ? MODE[veh.mode][0] : m[0]) + '</span><span><b>' + nm(goKey(s)) + 'Leave ' + (s.planLeave != null && s.planLeave !== l ? '<s>' + fmt(s.planLeave) + '</s> ' : '') + fmt(l) + '</b><small>' + (veh ? esc(brief(veh.text)) + (ls ? ', then ' + esc(ls) : '') + '</small><small>' : '') + dur(t.minutes) + ' ' + m[1] + (veh ? ' to the ' + veh.mode : '') + (t.guess ? ', a guess' : '') + (ls && !veh ? (rides(s) && t.mode === 'walk' ? ', then ' : ', ') + esc(ls) : '') + '</small>' + (s.warn ? '<small class="bad">⚠️ ' + esc(s.warn) + '</small>' : '') + '</span></button>' + (F === 'travel' && s.route && !rides(s) ? legsHtml(s.route) : ''); }
+      if (hasLv(s) && s !== jr && !(isN && now >= goOff(s))) { const m = MODE[t.mode] || ['➡️', ''], ls = lineSummary(s.route), l = goOff(s), f0 = rides(s) && (s.route || [])[0], veh = f0 && !f0.line && (f0.mode === 'taxi' || f0.mode === 'bus') ? f0 : null; /* a taxi or bus to the train comes first, not the walk to its stop */ h += '<button class="lv2"' + dn(goKey(s)) + ' ' + act(() => set({ sheet: { kind: 'travel', di: selIdx, id: s.id } })) + '><span class="e" aria-hidden="true">' + (veh ? MODE[veh.mode][0] : m[0]) + '</span><span><b>Leave ' + (s.planLeave != null && s.planLeave !== l ? '<s>' + fmt(s.planLeave) + '</s> ' : '') + fmt(l) + '</b><small>' + (veh ? esc(brief(veh.text)) + (ls ? ', then ' + esc(ls) : '') + '</small><small>' : '') + dur(t.minutes) + ' ' + m[1] + (veh ? ' to the ' + veh.mode : '') + (t.guess ? ', a guess' : '') + (ls && !veh ? (rides(s) && t.mode === 'walk' ? ', then ' : ', ') + esc(ls) : '') + '</small>' + noteChip(goKey(s)) + (s.warn ? '<small class="bad">⚠️ ' + esc(s.warn) + '</small>' : '') + '</span></button>' + (F === 'travel' && s.route && !rides(s) ? legsHtml(s.route) : ''); }
       const eta = isN && t && !s.inPark ? Math.max(hm(s.time), now + t.minutes) : hm(s.time), hl = hoursLine(s, eta, null), ch = S.again[s.id] ? null : chances(s)[0], ahead = e.status === 'tbd', sm = x => '<small>' + x + '</small>';
       h += '<div class="st2' + (ahead ? ' ahead' : '') + '"><button data-s="' + esc(s.id) + '"' + dn(stopKey(s)) + ' ' + act(() => openStop(selIdx, s)) + '><span class="e" aria-hidden="true">' + emoOf(s) + '</span><span><span class="tm">' + (s.plan ? '<s>' + fmt(s.plan) + '</s> ' : '') + fmt(s.time) + (ahead ? '<i class="pill ahead">Book ahead</i>' : e.status === 'booked' ? '<i class="pill booked">Booked</i>' : e.status === 'optional' ? '<i class="pill opt">Optional</i>' : '') + (s.timed ? '<i class="pill timed">' + clockFace(s.timed) + ' ' + esc(t12(s.timed)) + '</i>' : '') + '</span>'
-        + '<b>' + nm(stopKey(s)) + esc(s.title) + '</b>' + (s.titleJa ? '<small lang="' + (s.titleLang || UI.lang) + '">' + rbh(s.titleJa, s.titleLang) + '</small>' : '')
+        + '<b>' + esc(s.title) + '</b>' + (s.titleJa ? '<small lang="' + (s.titleLang || UI.lang) + '">' + rbh(s.titleJa, s.titleLang) + '</small>' : '') + noteChip(stopKey(s))
         + (s.type === 'hotel' && e.codes ? sm(e.codes.map(x => x[2] + ' <b>' + esc(x[1]) + '</b>').join(' ')) : '') + (rides(s) ? rideLines(s, isT, now, arrivesThen(s) ? hm(s.time) : actS[ia + 1] ? hm(actS[ia + 1].time) : null) : '') + (s.flightLeg ? sm(flightLine(s)) : '')
         + (s.sq ? sm('↔ ' + dur(s.sq[1]) + ' instead of ' + dur(s.sq[0])) : '') + (hl ? '<small' + (hl.bad ? ' class="bad">⚠️ ' : '>🕒 ') + esc(hl.txt) + '</small>' : '') + (ch && !F ? sm('↻ If you miss it: ' + shortDay(ch.date) + ', ' + wall(ch.time)) : '') + (s.eat && s.eat.length ? sm('🍽️ ' + (F === 'food' ? s.eat.map(x => esc(x.name)).join(', ') : s.eat.length + (s.eat.length === 1 ? ' place to eat' : ' places to eat'))) : '')
         + (s.about && !F && (!isT || isN) ? '<small class="ab">' + esc(s.about) + '</small>' : '') + '</span></button>'
